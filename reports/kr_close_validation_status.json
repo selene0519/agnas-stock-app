@@ -6,16 +6,8 @@
       "mode": "conservative",
       "horizon": "mid",
       "file": "mone_v36_final_trade_validation_kr_conservative_mid_20261130.csv",
-      "rows": 5,
-      "normalRows": 3
-    },
-    {
-      "market": "kr",
-      "mode": "aggressive",
-      "horizon": "mid",
-      "file": "mone_v36_final_trade_validation_kr_aggressive_mid_20261130.csv",
-      "rows": 8,
-      "normalRows": 4
+      "rows": 1,
+      "normalRows": 1
     }
   ],
   "skipped": [
@@ -51,7 +43,7 @@
       "market": "kr",
       "mode": "balanced",
       "horizon": "mid",
-      "rows": 1,
+      "rows": 0,
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
@@ -69,49 +61,56 @@
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
-      "market": "us",
-      "mode": "conservative",
-      "horizon": "short",
-      "rows": 0,
-      "reason": "no_today_ohlcv_or_no_recommendations"
-    },
-    {
-      "market": "us",
-      "mode": "conservative",
-      "horizon": "swing",
-      "rows": 1,
-      "reason": "no_today_ohlcv_or_no_recommendations"
-    },
-    {
-      "market": "us",
-      "mode": "conservative",
+      "market": "kr",
+      "mode": "aggressive",
       "horizon": "mid",
-      "rows": 35,
+      "rows": 0,
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
       "market": "us",
-      "mode": "balanced",
+      "mode": "conservative",
       "horizon": "short",
       "rows": 0,
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
       "market": "us",
-      "mode": "balanced",
+      "mode": "conservative",
       "horizon": "swing",
-      "rows": 0,
+      "rows": 1,
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
       "market": "us",
-      "mode": "balanced",
+      "mode": "conservative",
       "horizon": "mid",
       "rows": 31,
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
       "market": "us",
+      "mode": "balanced",
+      "horizon": "short",
+      "rows": 0,
+      "reason": "no_today_ohlcv_or_no_recommendations"
+    },
+    {
+      "market": "us",
+      "mode": "balanced",
+      "horizon": "swing",
+      "rows": 0,
+      "reason": "no_today_ohlcv_or_no_recommendations"
+    },
+    {
+      "market": "us",
+      "mode": "balanced",
+      "horizon": "mid",
+      "rows": 23,
+      "reason": "no_today_ohlcv_or_no_recommendations"
+    },
+    {
+      "market": "us",
       "mode": "aggressive",
       "horizon": "short",
       "rows": 0,
@@ -121,16 +120,16 @@
       "market": "us",
       "mode": "aggressive",
       "horizon": "swing",
-      "rows": 1,
+      "rows": 0,
       "reason": "no_today_ohlcv_or_no_recommendations"
     },
     {
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
-      "rows": 37,
+      "rows": 31,
       "reason": "no_today_ohlcv_or_no_recommendations"
     }
   ],
-  "updatedAt": "2026-11-30T13:07:01"
+  "updatedAt": "2026-11-30T16:32:42"
 }

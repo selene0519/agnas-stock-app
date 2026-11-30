@@ -1,13 +1,195 @@
 {
   "version": "relative-strength-v1",
   "market": "kr",
-  "asOf": "2026-11-27",
-  "regime": "BEAR",
-  "status": "BEAR_DEFENSIVE",
-  "lensNote": "Bear: RS dispersion is gone; rotate to low-volatility defensives (halve the drawdown) instead of chasing returns.",
-  "universeCount": 0,
-  "leaders": [],
-  "laggardsToAvoid": [],
+  "asOf": "2026-11-30",
+  "regime": "SIDE",
+  "status": "OK",
+  "lensNote": "Long the RS leaders, avoid the laggards. RS edge holds in BULL/SIDE.",
+  "universeCount": 243,
+  "leaders": [
+    {
+      "symbol": "180640",
+      "rs60Pct": 111.48,
+      "relToIndexPp": 136.26,
+      "vol60Pct": 5.8
+    },
+    {
+      "symbol": "121600",
+      "rs60Pct": 52.87,
+      "relToIndexPp": 77.66,
+      "vol60Pct": 5.78
+    },
+    {
+      "symbol": "041510",
+      "rs60Pct": 39.92,
+      "relToIndexPp": 64.7,
+      "vol60Pct": 5.2
+    },
+    {
+      "symbol": "293490",
+      "rs60Pct": 34.72,
+      "relToIndexPp": 59.5,
+      "vol60Pct": 3.49
+    },
+    {
+      "symbol": "028050",
+      "rs60Pct": 33.41,
+      "relToIndexPp": 58.19,
+      "vol60Pct": 4.29
+    },
+    {
+      "symbol": "008930",
+      "rs60Pct": 31.44,
+      "relToIndexPp": 56.23,
+      "vol60Pct": 5.23
+    },
+    {
+      "symbol": "000650",
+      "rs60Pct": 30.87,
+      "relToIndexPp": 55.65,
+      "vol60Pct": 8.06
+    },
+    {
+      "symbol": "035900",
+      "rs60Pct": 30.73,
+      "relToIndexPp": 55.52,
+      "vol60Pct": 4.72
+    },
+    {
+      "symbol": "277810",
+      "rs60Pct": 27.7,
+      "relToIndexPp": 52.48,
+      "vol60Pct": 5.71
+    },
+    {
+      "symbol": "012750",
+      "rs60Pct": 26.04,
+      "relToIndexPp": 50.83,
+      "vol60Pct": 2.12
+    },
+    {
+      "symbol": "000400",
+      "rs60Pct": 20.42,
+      "relToIndexPp": 45.2,
+      "vol60Pct": 2.35
+    },
+    {
+      "symbol": "031980",
+      "rs60Pct": 20.29,
+      "relToIndexPp": 45.08,
+      "vol60Pct": 7.86
+    },
+    {
+      "symbol": "108490",
+      "rs60Pct": 19.29,
+      "relToIndexPp": 44.08,
+      "vol60Pct": 6.84
+    },
+    {
+      "symbol": "068270",
+      "rs60Pct": 18.09,
+      "relToIndexPp": 42.87,
+      "vol60Pct": 2.08
+    },
+    {
+      "symbol": "000250",
+      "rs60Pct": 16.64,
+      "relToIndexPp": 41.42,
+      "vol60Pct": 5.79
+    }
+  ],
+  "laggardsToAvoid": [
+    {
+      "symbol": "006260",
+      "rs60Pct": -41.16,
+      "relToIndexPp": -16.38,
+      "vol60Pct": 4.9
+    },
+    {
+      "symbol": "267260",
+      "rs60Pct": -41.16,
+      "relToIndexPp": -16.37,
+      "vol60Pct": 4.83
+    },
+    {
+      "symbol": "062040",
+      "rs60Pct": -41.41,
+      "relToIndexPp": -16.63,
+      "vol60Pct": 6.13
+    },
+    {
+      "symbol": "034020",
+      "rs60Pct": -41.89,
+      "relToIndexPp": -17.11,
+      "vol60Pct": 4.73
+    },
+    {
+      "symbol": "267250",
+      "rs60Pct": -42.37,
+      "relToIndexPp": -17.59,
+      "vol60Pct": 3.7
+    },
+    {
+      "symbol": "000880",
+      "rs60Pct": -42.63,
+      "relToIndexPp": -17.85,
+      "vol60Pct": 3.58
+    },
+    {
+      "symbol": "066970",
+      "rs60Pct": -42.99,
+      "relToIndexPp": -18.2,
+      "vol60Pct": 5.46
+    },
+    {
+      "symbol": "329180",
+      "rs60Pct": -43.49,
+      "relToIndexPp": -18.7,
+      "vol60Pct": 3.38
+    },
+    {
+      "symbol": "011070",
+      "rs60Pct": -45.85,
+      "relToIndexPp": -21.06,
+      "vol60Pct": 5.73
+    },
+    {
+      "symbol": "440110",
+      "rs60Pct": -46.04,
+      "relToIndexPp": -21.25,
+      "vol60Pct": 7.36
+    },
+    {
+      "symbol": "000150",
+      "rs60Pct": -47.01,
+      "relToIndexPp": -22.23,
+      "vol60Pct": 7.04
+    },
+    {
+      "symbol": "042660",
+      "rs60Pct": -47.21,
+      "relToIndexPp": -22.43,
+      "vol60Pct": 3.95
+    },
+    {
+      "symbol": "082740",
+      "rs60Pct": -47.44,
+      "relToIndexPp": -22.65,
+      "vol60Pct": 5.42
+    },
+    {
+      "symbol": "064350",
+      "rs60Pct": -48.89,
+      "relToIndexPp": -24.1,
+      "vol60Pct": 3.85
+    },
+    {
+      "symbol": "001210",
+      "rs60Pct": -51.11,
+      "relToIndexPp": -26.32,
+      "vol60Pct": 7.13
+    }
+  ],
   "defensiveHolds": [],
-  "note": "Research/paper only. Capital preservation, not return."
+  "note": "Research/paper only."
 }
