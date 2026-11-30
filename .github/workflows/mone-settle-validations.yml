@@ -51,7 +51,9 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install "pandas>=2.2,<3" "numpy>=1.26,<3" 2>/dev/null || true
+          # update_self_correction_shadow imports VTJ, whose data loader requires
+          # requests and python-dotenv even in settlement-only mode.
+          python -m pip install "pandas>=2.2,<3" "numpy>=1.26,<3" requests python-dotenv pandas_market_calendars
 
       - name: Settle pending validations
         run: |
@@ -168,10 +170,10 @@ jobs:
               # critical만 뽑으면 비critical ERROR(예: clean_window_samples=0,
               # 정산 적체)일 때 본문이 비어서 "무슨 일인지 없는" 알람이 간다.
               # 사유를 detail까지 붙여 그대로 보낸다.
-              detail=$(python -c "import json; d=json.load(open('reports/data_freshness_status.json',encoding='utf-8')); print(' / '.join(f\"{c['name']}:{c['status']}({c.get('detail','')[:60]})\" for c in d['checks'] if c['status']!='OK') or '사유 없음')" 2>/dev/null || echo "파싱 실패")
+              detail=$(python -c "import json; d=json.load(open('reports/data_freshness_status.json',encoding='utf-8')); print(' / '.join(f\"{c['name']}:{c['status']}({c.get('detail','')[:120]})\" for c in d['alertChecks']) or '검사 실행 실패')" 2>/dev/null || echo "검사 결과 읽기 실패")
               curl -sf -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-                -H "Content-Type: application/json" \
-                -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"text\":\"⚠️ MONE 데이터 신선도 경보 (조용한 실패 탐지)\n${detail}\nrun: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
+                --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+                --data-urlencode "text=$(printf '⚠️ MONE 데이터 신선도 경보\n%s\nrun: %s/%s/actions/runs/%s' "$detail" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")" \
                 || echo "텔레그램 전송 실패 (무시)"
             fi
           fi

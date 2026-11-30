@@ -32,6 +32,7 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # Windows 콘솔 기본 코드페이지(cp949)는 em-dash 등을 못 찍고 UnicodeEncodeError로
 # 죽는다. 로그 한 줄 때문에 캡처 결과가 유실되지 않게 치환 출력으로 낮춘다.
@@ -130,8 +131,36 @@ def _count_today(rows: list[dict], today: str) -> int:
     return sum(1 for r in rows if str(r.get("createdAt") or "")[:10] == today)
 
 
+def _save_status(result: dict) -> None:
+    """Persist one audit receipt per market and KST day, including healthy zero rows."""
+    try:
+        previous = json.loads(STATUS_JSON.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        previous = {}
+    history = {
+        (row["date"], row["market"]): row
+        for row in previous.get("runHistory", [])
+        if isinstance(row, dict) and row.get("date") and row.get("market")
+    }
+    if not result.get("forced"):
+        day = result["runAt"][:10]
+        for market in result["markets"]:
+            market_steps = [step for step in result.get("steps", []) if step["combo"].startswith(f"{market}_")]
+            failures = sum(step["status"] == "ERROR" for step in market_steps)
+            receipt = {
+                "date": day, "market": market, "runAt": result["runAt"],
+                "status": ("ERROR" if failures else "OK") if market_steps else result["status"],
+                "eligible": sum(step.get("eligible", 0) for step in market_steps),
+                "skipReason": result.get("skipReason", ""),
+            }
+            history[(day, market)] = receipt
+    result["runHistory"] = [history[key] for key in sorted(history)[-90:]]
+    STATUS_JSON.parent.mkdir(parents=True, exist_ok=True)
+    STATUS_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def run(markets: tuple[str, ...], force: bool = False) -> dict:
-    now = datetime.now()
+    now = datetime.now(ZoneInfo("Asia/Seoul"))
     today = now.date().isoformat()
     allowed, reason = _capture_precondition(now)
     if not allowed and not force:
@@ -139,12 +168,12 @@ def run(markets: tuple[str, ...], force: bool = False) -> dict:
             "runAt": now.isoformat(),
             "status": "SKIPPED",
             "skipReason": reason,
+            "forced": False,
             "markets": list(markets),
             "rowsAdded": 0,
             "capturedToday": _count_today(_ledger_rows(), today),
         }
-        STATUS_JSON.parent.mkdir(parents=True, exist_ok=True)
-        STATUS_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        _save_status(result)
         return result
 
     from app.engine import mone_v65_api_stabilizer as stab
@@ -153,6 +182,7 @@ def run(markets: tuple[str, ...], force: bool = False) -> dict:
     before_total, before_today = len(before), _count_today(before, today)
 
     steps: list[dict] = []
+    expected_by_combo: dict[str, set[str]] = {}
     for market in markets:
         for mode in MODES:
             for horizon in HORIZONS:
@@ -160,22 +190,32 @@ def run(markets: tuple[str, ...], force: bool = False) -> dict:
                 try:
                     # 서빙 경로 그대로 호출 → 내부에서 _record_virtual_ledger 실행.
                     payload = stab._recommendations_payload(
-                        market, mode, horizon, cash=0.0, limit=50, watch_only=False
+                        market, mode, horizon, cash=0.0, limit=50, watch_only=False, strict_ledger=True,
                     )
                     items = payload.get("items") or []
-                    steps.append({"combo": label, "status": "OK", "items": len(items)})
+                    ids = payload.get("ledgerPredictionIds")
+                    if ids is None and not (payload.get("observationFallback") or payload.get("status") == "NO_DATA"):
+                        raise RuntimeError("추천 원장 저장 확인값 없음")
+                    expected_by_combo[label] = set(ids or [])
+                    steps.append({"combo": label, "status": "OK", "items": len(items),
+                                  "eligible": len(expected_by_combo[label])})
                 except Exception as exc:  # 한 조합 실패가 나머지를 막지 않게
                     steps.append({"combo": label, "status": "ERROR", "error": f"{type(exc).__name__}: {exc}"})
 
     after = _ledger_rows()
     after_total, after_today = len(after), _count_today(after, today)
+    actual_ids = {row.get("predictionId") for row in after}
+    for step in steps:
+        missing = expected_by_combo.get(step["combo"], set()) - actual_ids
+        if missing:
+            step.update(status="ERROR", error=f"추천 원장 저장 누락 {len(missing)}건")
     errors = [s for s in steps if s["status"] == "ERROR"]
 
     result = {
         "runAt": now.isoformat(),
         # 캡처가 0건이면 그날 후보가 없었던 건지 파이프라인이 죽은 건지 구분해야
         # 하므로 조합별 결과를 그대로 남긴다.
-        "status": "ERROR" if errors and not (after_total - before_total) else "OK",
+        "status": "ERROR" if errors else "OK",
         "precondition": reason,
         "forced": force,
         "markets": list(markets),
@@ -188,8 +228,7 @@ def run(markets: tuple[str, ...], force: bool = False) -> dict:
         "errorCount": len(errors),
         "steps": steps,
     }
-    STATUS_JSON.parent.mkdir(parents=True, exist_ok=True)
-    STATUS_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    _save_status(result)
     return result
 
 

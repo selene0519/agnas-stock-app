@@ -155,9 +155,6 @@ _NON_ADMISSIBLE = {
 
 # CI 캡처가 처음으로 성공한 날. 이 이전 구간은 캡처 스텝이 아예 없었거나
 # (스크립트 생성 2026-07-26, 51577cc) 루트 app.py가 백엔드 app 패키지를 가려
-# 매 실행 죽던 구간이라(aafd943, 8c310be) 연속성 위반으로 세면 영영 빨간불이 된다.
-# 새 결손이 생기면 그건 이 날 이후의 진짜 회귀다.
-CAPTURE_CI_EPOCH = "2026-07-28"
 # 연속성을 볼 창. 짧으면 한 번의 휴장/지연에 과민해지고, 길면 회귀를 늦게 잡는다.
 CAPTURE_CONTINUITY_WINDOW_DAYS = 21
 
@@ -185,42 +182,27 @@ def _trading_days_since(start: str, sample: int = 5) -> list[str]:
     return sorted(days)
 
 
-def _capture_continuity_check() -> tuple:
-    """캡처가 **매 거래일** 잡혔는지. (name, status, detail, critical)
+def _capture_continuity_check(capture: dict | None = None) -> tuple:
+    """Measure completed KR capture runs rather than rows added to the prediction ledger."""
+    capture = capture if capture is not None else (_load_json("reports/recommendation_capture_status.json") or {})
+    receipts = {row["date"]: row for row in capture.get("runHistory", [])
+                if isinstance(row, dict) and row.get("date") and row.get("market") == "kr"}
+    if not receipts:
+        return ("capture_continuity", "WARN", "일별 캡처 실행 이력 수집 전 · 과거 무표본일은 판정 보류", False)
 
-    `prediction_capture`는 최신 캡처가 며칠 전인지만 본다. 그래서 어제 22건이
-    들어왔으면 중간에 9일이 비어도 OK를 찍는다 — 2026-07-28에 배운 교훈
-    ("파일 mtime은 새것이었다")과 똑같은 함정을 감시 장치 쪽에서 반복한 것이다.
-    표본 축적 속도가 곧 엣지 판정의 분모라서, 결손일은 지연이 아니라 손실이다.
-    """
     window_start = (NOW - timedelta(days=CAPTURE_CONTINUITY_WINDOW_DAYS)).strftime("%Y-%m-%d")
-    start = max(CAPTURE_CI_EPOCH, window_start)
-    expected = _trading_days_since(start)
+    expected = [day for day in _trading_days_since(window_start)[:-1] if day >= min(receipts)]
     if not expected:
-        return ("capture_continuity", "OK",
-                f"판정 구간 없음 (기준일 {start} 이후 거래일 0일)", False)
-    # 최신 거래일은 장마감 수집과 캡처 사이의 경합이 있으므로 1일 유예.
-    # (accumulator는 KST 07:30 장전 / 16:30 장후에 도는데, 장후 실행에서
-    #  OHLCV 갱신이 캡처보다 늦으면 그날 봉은 있는데 캡처는 아직 없을 수 있다.)
-    expected = expected[:-1]
-    if not expected:
-        return ("capture_continuity", "OK",
-                f"판정 구간 없음 (기준일 {start} 이후 확정 거래일 0일)", False)
+        return ("capture_continuity", "OK", "확정 거래일 없음 · 최근 거래일 1일 유예", False)
 
-    ledger = _read_csv_rows("reports/virtual_prediction_ledger.csv")
-    captured = {str(r.get("createdAt") or "")[:10] for r in ledger if r.get("createdAt")}
-    missing = [d for d in expected if d not in captured]
-    detail = (f"거래일 {len(expected)}일 중 캡처 {len(expected) - len(missing)}일"
-              f" (기준일 {start}~, 유예 1일)")
-    if not missing:
-        return ("capture_continuity", "OK", detail, True)
-    detail += f" — 결손 {len(missing)}일: {', '.join(missing[:5])}"
-    if len(missing) > 5:
-        detail += f" 외 {len(missing) - 5}일"
-    # 1일 결손은 CI 지연/일시 장애로도 생긴다. 2일부터는 캡처가 멈춘 것으로 본다.
-    if len(missing) >= 2:
-        return ("capture_continuity", "ERROR", detail + " — 캡처가 멈춘 것으로 보임", True)
-    return ("capture_continuity", "WARN", detail, True)
+    missing = [day for day in expected if receipts.get(day, {}).get("status") != "OK"]
+    zero = sum(receipts.get(day, {}).get("status") == "OK" and receipts[day].get("eligible") == 0
+               for day in expected)
+    detail = f"확정 거래일 {len(expected)}일 중 정상 실행 {len(expected) - len(missing)}일 (저장 대상 0건 {zero}일)"
+    if missing:
+        detail += f" · 미실행/실패 {len(missing)}일: {', '.join(missing[:5])}"
+    return ("capture_continuity", "ERROR" if len(missing) >= 2 else "WARN" if missing else "OK",
+            detail, len(missing) >= 2)
 
 
 def _learning_loop_stats() -> dict:
@@ -465,9 +447,25 @@ def run(max_stale_days: float = 3.0) -> dict:
     #    표본이 안 쌓이므로 "시간이 해결해준다"가 성립하지 않는다.
     #    주말(최대 2일)을 흡수하려고 +2일 여유를 준다.
     loop = _learning_loop_stats()
-    check_date("prediction_capture", loop["newestCapture"], max_stale_days + 2, True)
+    capture = _load_json("reports/recommendation_capture_status.json") or {}
+    execution = str(capture.get("status") or "").upper()
+    run_at = capture.get("runAt")
+    if capture.get("forced") or execution == "SKIPPED" and str(capture.get("skipReason", "")).startswith("WEEKEND"):
+        run_at = max((row["runAt"] for row in capture.get("runHistory", [])
+                      if row.get("status") == "OK" and row.get("runAt")), default=None)
+        execution = "OK" if run_at else ""
+    if execution in {"ERROR", "SKIPPED"}:
+        errors = [step["combo"] for step in capture.get("steps", [])
+                  if step.get("status") == "ERROR" and step.get("combo")]
+        detail = capture.get("skipReason") or f"실패 조합 {', '.join(errors[:5]) or '확인 필요'}"
+        add("prediction_capture", "ERROR", detail, True)
+    elif run_at:
+        parsed = _parse_collector_dt(run_at)
+        check_date("prediction_capture", parsed.isoformat() if parsed else run_at, max_stale_days + 2, True)
+    else:
+        check_date("prediction_capture", loop["newestCapture"], max_stale_days + 2, True)
     # 7-b) 캡처 **연속성**. 위 검사는 최신성만 보므로 중간 결손을 못 본다.
-    add(*_capture_continuity_check())
+    add(*_capture_continuity_check(capture))
 
     # 8) 정산 적체 — **만기가 지났는데도** PENDING인 건수만 센다.
     overdue = loop["overduePending"]
@@ -500,7 +498,7 @@ def run(max_stale_days: float = 3.0) -> dict:
     #     라이브 보정 셀 중 게이트 승격 기준(effN)을 넘긴 게 몇 개인지 보여준다.
     add(*_live_gate_promotion_check())
 
-    crit_bad = [c for c in checks if c["critical"] and c["status"] != "OK"]
+    crit_bad = [c for c in checks if c["critical"] and c["status"] in {"STALE", "ERROR", "MISSING"}]
     # ERROR는 critical 여부와 무관하게 알람을 띄운다.
     #
     # 예전엔 critical 항목만 exit 1을 냈다. 그래서 clean_window_samples가
@@ -517,6 +515,7 @@ def run(max_stale_days: float = 3.0) -> dict:
         "overall": overall,
         "criticalFailures": len(crit_bad),
         "hardFailures": len(hard_bad),
+        "alertChecks": [c for c in checks if c in crit_bad or c in hard_bad],
         "maxStaleDays": max_stale_days,
         "checks": checks,
     }

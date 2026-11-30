@@ -3424,7 +3424,8 @@ def _precomputed_observation_fallback(market: str, mode: str, horizon: str, limi
     }
 
 
-def _recommendations_payload(market: str, mode: str, horizon: str, cash: float, limit: int, watch_only: bool, *, record_ledger: bool = True) -> dict[str, Any]:
+def _recommendations_payload(market: str, mode: str, horizon: str, cash: float, limit: int, watch_only: bool,
+                             *, record_ledger: bool = True, strict_ledger: bool = False) -> dict[str, Any]:
     normalized_market = _market_norm(market)
     normalized_mode = _mode_norm(mode)
     normalized_horizon = _horizon_norm(horizon)
@@ -3484,9 +3485,12 @@ def _recommendations_payload(market: str, mode: str, horizon: str, cash: float, 
         return attach_execution_plans(json.loads(json.dumps(payload, ensure_ascii=False)))
     try:
         if record_ledger and not payload.get("observationFallback"):
-            _record_virtual_ledger(payload.get("items", []), "api/final/recommendations")
+            prediction_ids = _record_virtual_ledger(payload.get("items", []), "api/final/recommendations")
+            if strict_ledger:
+                payload["ledgerPredictionIds"] = prediction_ids
     except Exception:
-        pass
+        if strict_ledger:
+            raise
     _inject_pattern_strategy(payload.get("items", []), normalized_market)
     if normalized_market in {"kr", "us"}:
         payload = _apply_recommendation_trade_safety(payload, normalized_market)
@@ -3886,13 +3890,14 @@ def _is_valid_market_symbol(market: str, symbol: Any) -> bool:
     return bool(re.fullmatch(r"[A-Z][A-Z0-9.-]{0,9}", text))
 
 
-def _record_virtual_ledger(items: list[dict[str, Any]], source: str = "recommendations") -> None:
+def _record_virtual_ledger(items: list[dict[str, Any]], source: str = "recommendations") -> list[str]:
     if not items:
-        return
+        return []
     path = _ledger_path()
     existing = _read_csv(path, 100000)
     keyed = {str(row.get("predictionId") or ""): row for row in existing if row.get("predictionId")}
     today = datetime.now().date().isoformat()
+    prediction_ids: set[str] = set()
     for item in items:
         market = str(item.get("market") or "").lower()
         symbol = str(item.get("symbol") or "").strip().upper()
@@ -3907,6 +3912,7 @@ def _record_virtual_ledger(items: list[dict[str, Any]], source: str = "recommend
         window = _horizon_window_days(horizon)
         ledger_item = {**item, "market": market, "symbol": symbol}
         prediction_id = _prediction_id(ledger_item, today)
+        prediction_ids.add(prediction_id)
         record = keyed.setdefault(prediction_id, {
             "predictionId": prediction_id,
             "createdAt": today,
@@ -3935,12 +3941,15 @@ def _record_virtual_ledger(items: list[dict[str, Any]], source: str = "recommend
         })
         record["validationWindowDays"] = window
         record["validationDueDate"] = _date_add_trading_days(str(record.get("createdAt") or today), window)
+    if not prediction_ids:
+        return []
     _write_csv_rows(path, [
         "predictionId", "createdAt", "market", "symbol", "name", "mode", "horizon",
         "entryPrice", "stopPrice", "targetPrice", "expectedPrice", "probability",
         "finalScore", "regime",
         "validationWindowDays", "validationDueDate", "status", "source",
     ], list(keyed.values()))
+    return sorted(prediction_ids)
 
 
 def _ohlcv_rows_for(market: str, symbol: str) -> list[dict[str, Any]]:

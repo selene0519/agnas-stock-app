@@ -10,12 +10,26 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 LEDGER_FIELDS = ["predictionId", "createdAt", "market", "symbol", "status"]
 RESULT_FIELDS = ["predictionId", "createdAt", "market", "symbol", "result"]
+
+
+def test_capture_continuity_counts_successful_zero_candidate_days(monkeypatch):
+    hc = _load_module()
+    monkeypatch.setattr(hc, "NOW", datetime(2026, 11, 30, tzinfo=timezone.utc))
+    days = ["2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30"]
+    monkeypatch.setattr(hc, "_trading_days_since", lambda _start: days)
+    rows = [{"date": day, "market": "kr", "status": "OK", "eligible": 0} for day in days[:-1]]
+    assert hc._capture_continuity_check({"runHistory": rows})[1:3] == (
+        "OK", "확정 거래일 4일 중 정상 실행 4일 (저장 대상 0건 4일)",
+    )
+    assert hc._capture_continuity_check({"runHistory": rows[:1] + rows[-1:]})[1] == "ERROR"
+    assert hc._capture_continuity_check({})[1::2] == ("WARN", False)
 
 
 def _load_module():
