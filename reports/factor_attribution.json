@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-30 08:45:19",
-  "totalRows": 4170,
-  "olsSampleSize": 3505,
+  "updatedAt": "2026-11-30 13:09:16",
+  "totalRows": 4175,
+  "olsSampleSize": 3510,
   "byStrategy": {
     "conservative_short": {
       "total": 317,
@@ -48,15 +48,15 @@
       "probAccuracy": -0.332
     },
     "balanced_swing": {
-      "total": 772,
-      "wins": 262,
-      "losses": 510,
-      "winRate": 0.3394,
-      "avgWinPct": 8.156,
-      "avgLossPct": 6.19,
-      "payoffRatio": 1.318,
+      "total": 777,
+      "wins": 265,
+      "losses": 512,
+      "winRate": 0.3411,
+      "avgWinPct": 8.128,
+      "avgLossPct": 6.183,
+      "payoffRatio": 1.315,
       "avgProbability": 65.8,
-      "probAccuracy": -0.318
+      "probAccuracy": -0.317
     },
     "balanced_mid": {
       "total": 493,
@@ -112,11 +112,11 @@
       "payoffRatio": 1.479
     },
     "us": {
-      "total": 2942,
-      "winRate": 0.2311,
-      "avgWinPct": 10.005,
-      "avgLossPct": 6.345,
-      "payoffRatio": 1.577
+      "total": 2947,
+      "winRate": 0.2318,
+      "avgWinPct": 9.986,
+      "avgLossPct": 6.344,
+      "payoffRatio": 1.574
     }
   },
   "byProbBand": {
@@ -125,52 +125,52 @@
       "actualWinRate": 0.1301
     },
     "mid_60-75": {
-      "count": 1437,
-      "actualWinRate": 0.2784
+      "count": 1439,
+      "actualWinRate": 0.2787
     },
     "high_75+": {
-      "count": 1227,
-      "actualWinRate": 0.3154
+      "count": 1230,
+      "actualWinRate": 0.3163
     }
   },
   "regressionFactors": {
     "intercept": {
-      "coefficient": -15.2241,
-      "r2": 0.0456
+      "coefficient": -15.2387,
+      "r2": 0.0458
     },
     "rsi": {
-      "coefficient": 0.116,
-      "r2": 0.0456,
+      "coefficient": 0.1161,
+      "r2": 0.0458,
       "description": "RSI14 — 높을수록 과매수 (보통 음의 계수)"
     },
     "volumeRatio": {
-      "coefficient": 0.5576,
-      "r2": 0.0456,
+      "coefficient": 0.5591,
+      "r2": 0.0458,
       "description": "거래량비율 — 높을수록 모멘텀 강함 (보통 양의 계수)"
     },
     "distToMa20": {
-      "coefficient": -0.2412,
-      "r2": 0.0456,
+      "coefficient": -0.2411,
+      "r2": 0.0458,
       "description": "MA20 이격도% — 너무 높으면 리스크 증가"
     },
     "probability": {
-      "coefficient": 11.2316,
-      "r2": 0.0456,
+      "coefficient": 11.2508,
+      "r2": 0.0458,
       "description": "확률 (0~1) — 모델 신뢰도"
     },
     "momentum5": {
-      "coefficient": -0.0582,
-      "r2": 0.0456,
+      "coefficient": -0.0586,
+      "r2": 0.0458,
       "description": "5일 모멘텀% — 단기 추세"
     },
     "_winRateRegression": {
-      "r2": 0.0474,
-      "sampleSize": 3505,
+      "r2": 0.0478,
+      "sampleSize": 3510,
       "factors": {
         "rsi": 0.0088,
-        "volumeRatio": 0.0288,
+        "volumeRatio": 0.0289,
         "distToMa20": -0.0133,
-        "probability": 0.4909,
+        "probability": 0.493,
         "momentum5": 0.0021
       }
     }
@@ -189,21 +189,21 @@
     },
     "us": {
       "status": "OK",
-      "n": 2585,
-      "r2": 0.0595,
-      "intercept": -16.3111,
-      "rsi": 0.126,
-      "volumeRatio": 0.8478,
-      "distToMa20": -0.3002,
-      "probability": 12.2303,
-      "momentum5": -0.0844
+      "n": 2590,
+      "r2": 0.0598,
+      "intercept": -16.328,
+      "rsi": 0.1259,
+      "volumeRatio": 0.8508,
+      "distToMa20": -0.2992,
+      "probability": 12.2657,
+      "momentum5": -0.0852
     }
   },
   "insight": [
     "호라이즌: swing 전략 평균 승률 27.0%로 최고",
     "모드: conservative 전략 평균 payoff 1.66x로 최고",
     "마켓: KR 승률 24.7%로 우위",
-    "회귀분석: intercept 낮을수록 수익률 향상 (β=-15.224)",
+    "회귀분석: intercept 낮을수록 수익률 향상 (β=-15.239)",
     "전체 팩터 설명력 R²=0.046 (0~1, 높을수록 예측력 강함)",
     "Kelly 최대: conservative_short → 포트폴리오 0.0% 권장"
   ]
