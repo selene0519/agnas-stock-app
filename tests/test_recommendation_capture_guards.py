@@ -10,6 +10,7 @@ import importlib.util
 import sys
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -79,3 +80,27 @@ def test_skipped_run_writes_status_and_captures_nothing(monkeypatch, tmp_path) -
     assert result["status"] == "SKIPPED"
     assert result["rowsAdded"] == 0
     assert status.exists()
+
+
+def test_capture_receipt_separates_zero_rows_from_failed_write(monkeypatch, tmp_path):
+    cap = _load_module()
+    monkeypatch.setattr(cap, "STATUS_JSON", tmp_path / "status.json")
+    monkeypatch.setattr(cap, "_capture_precondition", lambda _now: (True, "OK"))
+    monkeypatch.setattr(cap, "_ledger_rows", lambda: [])
+    monkeypatch.setattr(cap, "MODES", ("balanced",))
+    monkeypatch.setattr(cap, "HORIZONS", ("swing",))
+    from app import engine
+
+    def payload(*_args, strict_ledger, **_kwargs):
+        assert strict_ledger is True
+        return {"items": [], "status": "NO_DATA"}
+
+    target = SimpleNamespace(_recommendations_payload=payload)
+    monkeypatch.setattr(engine, "mone_v65_api_stabilizer", target, raising=False)
+    result = cap.run(("kr",))
+    assert result["status"] == "OK"
+    assert result["runHistory"][0]["eligible"] == 0
+    target._recommendations_payload = lambda *_args, **_kwargs: {"ledgerPredictionIds": ["absent"]}
+    result = cap.run(("kr",))
+    assert result["status"] == "ERROR"
+    assert result["runHistory"][0]["status"] == "ERROR"
