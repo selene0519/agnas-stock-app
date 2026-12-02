@@ -1,7 +1,7 @@
 {
-  "runAt": "2026-12-02T23:20:52.102269+09:00",
+  "runAt": "2026-12-03T07:14:20.333001+09:00",
   "status": "OK",
-  "precondition": "OK — 최신 봉 2026-12-02 (0일 전)",
+  "precondition": "OK — 최신 봉 2026-12-02 (1일 전)",
   "forced": false,
   "markets": [
     "kr",
@@ -10,8 +10,8 @@
   "ledgerRowsBefore": 3750,
   "ledgerRowsAfter": 3750,
   "rowsAdded": 0,
-  "capturedToday": 1,
-  "capturedTodayBefore": 1,
+  "capturedToday": 0,
+  "capturedTodayBefore": 0,
   "comboCount": 18,
   "errorCount": 0,
   "steps": [
@@ -30,8 +30,8 @@
     {
       "combo": "kr_conservative_mid",
       "status": "OK",
-      "items": 1,
-      "eligible": 1
+      "items": 50,
+      "eligible": 0
     },
     {
       "combo": "kr_balanced_short",
@@ -169,6 +169,22 @@
       "date": "2026-12-02",
       "market": "us",
       "runAt": "2026-12-02T23:20:52.102269+09:00",
+      "status": "OK",
+      "eligible": 0,
+      "skipReason": ""
+    },
+    {
+      "date": "2026-12-03",
+      "market": "kr",
+      "runAt": "2026-12-03T07:14:20.333001+09:00",
+      "status": "OK",
+      "eligible": 0,
+      "skipReason": ""
+    },
+    {
+      "date": "2026-12-03",
+      "market": "us",
+      "runAt": "2026-12-03T07:14:20.333001+09:00",
       "status": "OK",
       "eligible": 0,
       "skipReason": ""

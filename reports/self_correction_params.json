@@ -1,8 +1,8 @@
 {
-  "version": 1492,
-  "generatedAt": "2026-12-02T14:21:17.175594+00:00",
+  "version": 1494,
+  "generatedAt": "2026-12-02T22:14:43.333692+00:00",
   "market": "us",
-  "totalSamples": 15542,
+  "totalSamples": 15573,
   "markets": {
     "us_aggressive_short": {
       "market": "us",
@@ -33,7 +33,7 @@
         "GOOD_SIGNAL_WEAK_EXIT": 2,
         "DATA_STALE": 711
       },
-      "appliedAt": "2026-12-02T14:21:17.169596+00:00"
+      "appliedAt": "2026-12-02T22:14:43.326872+00:00"
     },
     "us_balanced_swing": {
       "market": "us",
@@ -66,14 +66,14 @@
         "GOOD": 7,
         "DATA_STALE": 599
       },
-      "appliedAt": "2026-12-02T14:21:17.169900+00:00"
+      "appliedAt": "2026-12-02T22:14:43.327222+00:00"
     },
     "us_conservative_mid": {
       "market": "us",
       "mode": "conservative",
       "horizon": "mid",
-      "sampleCount": 3130,
-      "learnableSampleCount": 479,
+      "sampleCount": 3140,
+      "learnableSampleCount": 489,
       "confidence": 0.9,
       "weightAdjustments": {},
       "priceAdjustments": {
@@ -82,7 +82,7 @@
         "stopAtrMultiplier": 0.0
       },
       "filterAdjustments": {
-        "maxDistanceToEntryPct": 1.925,
+        "maxDistanceToEntryPct": 1.926,
         "minRiskRewardRatio": 0.0
       },
       "topFailureReasons": [
@@ -92,19 +92,19 @@
       ],
       "reasonCounts": {
         "ENTRY_TOO_AGGRESSIVE": 11,
-        "MISS_ENTRY_TOO_LOW": 461,
+        "MISS_ENTRY_TOO_LOW": 471,
         "GOOD_SIGNAL_WEAK_EXIT": 6,
         "GOOD": 1,
         "DATA_STALE": 2651
       },
-      "appliedAt": "2026-12-02T14:21:17.171164+00:00"
+      "appliedAt": "2026-12-02T22:14:43.328616+00:00"
     },
     "us_aggressive_mid": {
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
-      "sampleCount": 4023,
-      "learnableSampleCount": 812,
+      "sampleCount": 4038,
+      "learnableSampleCount": 827,
       "confidence": 0.9,
       "weightAdjustments": {},
       "priceAdjustments": {
@@ -113,7 +113,7 @@
         "stopAtrMultiplier": 0.0
       },
       "filterAdjustments": {
-        "maxDistanceToEntryPct": 1.938,
+        "maxDistanceToEntryPct": 1.94,
         "minRiskRewardRatio": 0.0
       },
       "topFailureReasons": [
@@ -123,11 +123,11 @@
       ],
       "reasonCounts": {
         "ENTRY_TOO_AGGRESSIVE": 13,
-        "MISS_ENTRY_TOO_LOW": 787,
+        "MISS_ENTRY_TOO_LOW": 802,
         "GOOD_SIGNAL_WEAK_EXIT": 12,
         "DATA_STALE": 3211
       },
-      "appliedAt": "2026-12-02T14:21:17.172875+00:00"
+      "appliedAt": "2026-12-02T22:14:43.330539+00:00"
     },
     "us_aggressive_swing": {
       "market": "us",
@@ -158,7 +158,7 @@
         "GOOD_SIGNAL_WEAK_EXIT": 11,
         "DATA_STALE": 642
       },
-      "appliedAt": "2026-12-02T14:21:17.173160+00:00"
+      "appliedAt": "2026-12-02T22:14:43.330895+00:00"
     },
     "us_conservative_short": {
       "market": "us",
@@ -189,7 +189,7 @@
         "MISS_ENTRY_TOO_LOW": 193,
         "DATA_STALE": 677
       },
-      "appliedAt": "2026-12-02T14:21:17.173533+00:00"
+      "appliedAt": "2026-12-02T22:14:43.331287+00:00"
     },
     "us_conservative_swing": {
       "market": "us",
@@ -220,7 +220,7 @@
         "GOOD_SIGNAL_WEAK_EXIT": 4,
         "DATA_STALE": 816
       },
-      "appliedAt": "2026-12-02T14:21:17.173919+00:00"
+      "appliedAt": "2026-12-02T22:14:43.331641+00:00"
     },
     "us_mid_1566.2100": {
       "market": "us",
@@ -245,14 +245,14 @@
       "reasonCounts": {
         "MISS_ENTRY_TOO_LOW": 1
       },
-      "appliedAt": "2026-12-02T14:21:17.173931+00:00"
+      "appliedAt": "2026-12-02T22:14:43.331654+00:00"
     },
     "us_balanced_mid": {
       "market": "us",
       "mode": "balanced",
       "horizon": "mid",
-      "sampleCount": 3063,
-      "learnableSampleCount": 465,
+      "sampleCount": 3069,
+      "learnableSampleCount": 471,
       "confidence": 0.9,
       "weightAdjustments": {},
       "priceAdjustments": {
@@ -261,7 +261,7 @@
         "stopAtrMultiplier": 0.0
       },
       "filterAdjustments": {
-        "maxDistanceToEntryPct": 1.892,
+        "maxDistanceToEntryPct": 1.894,
         "minRiskRewardRatio": 0.0
       },
       "topFailureReasons": [
@@ -272,10 +272,10 @@
       "reasonCounts": {
         "ENTRY_TOO_AGGRESSIVE": 18,
         "GOOD_SIGNAL_WEAK_EXIT": 7,
-        "MISS_ENTRY_TOO_LOW": 440,
+        "MISS_ENTRY_TOO_LOW": 446,
         "DATA_STALE": 2598
       },
-      "appliedAt": "2026-12-02T14:21:17.175170+00:00"
+      "appliedAt": "2026-12-02T22:14:43.333015+00:00"
     },
     "us_balanced_short": {
       "market": "us",
@@ -304,12 +304,12 @@
         "MISS_ENTRY_TOO_LOW": 221,
         "DATA_STALE": 794
       },
-      "appliedAt": "2026-12-02T14:21:17.175591+00:00"
+      "appliedAt": "2026-12-02T22:14:43.333682+00:00"
     }
   },
-  "savedAt": "2026-12-02T14:21:17.176795+00:00",
+  "savedAt": "2026-12-02T22:14:43.335901+00:00",
   "paramsIntegrity": {
     "version": "self-correction-params-integrity-v1",
-    "payloadHash": "4bc4cd3fb31ef9ebaec162eb5d5a8a454e6be8c0c35be04bd60e0a49cff61abc"
+    "payloadHash": "0065129ab69949298a20bb29ab3a92bbebd998132e99acffbb67d67370df0b50"
   }
 }
