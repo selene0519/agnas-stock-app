@@ -1,52 +1,52 @@
 {
-  "updatedAt": "2026-12-02 21:24:15",
-  "totalSamples": 2630,
-  "totalWins": 1044,
-  "overallWinRate": 0.397,
+  "updatedAt": "2026-12-03 03:14:44",
+  "totalSamples": 2651,
+  "totalWins": 1050,
+  "overallWinRate": 0.3961,
   "minSamplesForUpdate": 20,
   "sampleCounts": {
     "conservative_short": 215,
     "conservative_swing": 187,
-    "conservative_mid": 381,
+    "conservative_mid": 386,
     "balanced_short": 236,
     "balanced_swing": 208,
-    "balanced_mid": 435,
+    "balanced_mid": 441,
     "aggressive_short": 215,
     "aggressive_swing": 147,
-    "aggressive_mid": 606
+    "aggressive_mid": 616
   },
   "winRates": {
     "conservative_short": 0.3814,
     "conservative_swing": 0.3529,
-    "conservative_mid": 0.2625,
+    "conservative_mid": 0.2617,
     "balanced_short": 0.4576,
     "balanced_swing": 0.2404,
-    "balanced_mid": 0.5241,
+    "balanced_mid": 0.5193,
     "aggressive_short": 0.4047,
     "aggressive_swing": 0.3265,
-    "aggressive_mid": 0.4538
+    "aggressive_mid": 0.4529
   },
   "observedWinRates": {
     "conservative_short": 0.3814,
     "conservative_swing": 0.3529,
-    "conservative_mid": 0.2625,
+    "conservative_mid": 0.2617,
     "balanced_short": 0.4576,
     "balanced_swing": 0.2404,
-    "balanced_mid": 0.5241,
+    "balanced_mid": 0.5193,
     "aggressive_short": 0.4047,
     "aggressive_swing": 0.3265,
-    "aggressive_mid": 0.4538
+    "aggressive_mid": 0.4529
   },
   "averageReturnPct": {
     "conservative_short": -0.4734,
     "conservative_swing": -1.1626,
-    "conservative_mid": -0.9221,
+    "conservative_mid": -0.9157,
     "balanced_short": -0.5231,
     "balanced_swing": -3.622,
-    "balanced_mid": -0.9205,
+    "balanced_mid": -0.953,
     "aggressive_short": -0.7236,
     "aggressive_swing": -2.8775,
-    "aggressive_mid": -1.056
+    "aggressive_mid": -1.0521
   },
   "byMarket": {
     "kr": {
@@ -99,52 +99,52 @@
       }
     },
     "us": {
-      "totalSamples": 2170,
-      "totalWins": 940,
-      "overallWinRate": 0.4332,
+      "totalSamples": 2191,
+      "totalWins": 946,
+      "overallWinRate": 0.4318,
       "sampleCounts": {
         "conservative_short": 183,
         "conservative_swing": 134,
-        "conservative_mid": 343,
+        "conservative_mid": 348,
         "balanced_short": 204,
         "balanced_swing": 120,
-        "balanced_mid": 383,
+        "balanced_mid": 389,
         "aggressive_short": 179,
         "aggressive_swing": 112,
-        "aggressive_mid": 512
+        "aggressive_mid": 522
       },
       "winRates": {
         "conservative_short": 0.4044,
         "conservative_swing": 0.3582,
-        "conservative_mid": 0.2624,
+        "conservative_mid": 0.2615,
         "balanced_short": 0.5,
         "balanced_swing": 0.2917,
-        "balanced_mid": 0.5666,
+        "balanced_mid": 0.5604,
         "aggressive_short": 0.4525,
         "aggressive_swing": 0.3661,
-        "aggressive_mid": 0.4922
+        "aggressive_mid": 0.4904
       },
       "observedWinRates": {
         "conservative_short": 0.4044,
         "conservative_swing": 0.3582,
-        "conservative_mid": 0.2624,
+        "conservative_mid": 0.2615,
         "balanced_short": 0.5,
         "balanced_swing": 0.2917,
-        "balanced_mid": 0.5666,
+        "balanced_mid": 0.5604,
         "aggressive_short": 0.4525,
         "aggressive_swing": 0.3661,
-        "aggressive_mid": 0.4922
+        "aggressive_mid": 0.4904
       },
       "averageReturnPct": {
         "conservative_short": -0.4895,
         "conservative_swing": -1.1662,
-        "conservative_mid": -0.8059,
+        "conservative_mid": -0.8004,
         "balanced_short": -0.1845,
         "balanced_swing": -3.1043,
-        "balanced_mid": -0.5107,
+        "balanced_mid": -0.5537,
         "aggressive_short": -0.2518,
         "aggressive_swing": -2.0695,
-        "aggressive_mid": -0.6267
+        "aggressive_mid": -0.6303
       }
     }
   },
@@ -152,9 +152,9 @@
     "source": "reports/virtual_validation_results.csv",
     "requiresRealizedReturn": true,
     "excludedRows": {
-      "NON_EXECUTED_OR_PENDING": 244,
+      "NON_EXECUTED_OR_PENDING": 246,
       "MISSING_REALIZED_RETURN": 0,
-      "SAME_DAY_CLOSE_PLACEHOLDER": 708
+      "SAME_DAY_CLOSE_PLACEHOLDER": 718
     },
     "signalLedgerRowsExcluded": 0
   },
@@ -166,5 +166,5 @@
     "swing_scale": 0.14,
     "mid_scale": 0.15
   },
-  "note": "샘플 20건 미만 전략은 기본값 사용. 전체 2630건 검증됨."
+  "note": "샘플 20건 미만 전략은 기본값 사용. 전체 2651건 검증됨."
 }
