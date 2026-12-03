@@ -1,7 +1,7 @@
 {
   "version": "leader-breakout-v1",
   "market": "us",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "status": "US_BACKDROP_UNFAVORABLE",
   "usBackdropFavorable": false,
   "scanned": 133,
@@ -9,6 +9,43 @@
     "note": "leader breakout only holds up on SPY>MA50; deep 2014-2026 train+OOS forward-return, not cost/trade-sim"
   },
   "candidates": [],
-  "heldForUnfavorableBackdrop": [],
+  "heldForUnfavorableBackdrop": [
+    {
+      "symbol": "PANW",
+      "asOf": "2026-12-03",
+      "entry": 461.91,
+      "stop": 337.23,
+      "target": 711.27,
+      "rrRatio": 2.0,
+      "ret60Pct": 37.84,
+      "posRange250": 1.0,
+      "volRatio50": 2.9,
+      "setup": "LEADER_BREAKOUT"
+    },
+    {
+      "symbol": "CRWD",
+      "asOf": "2026-12-03",
+      "entry": 271.62,
+      "stop": 194.7,
+      "target": 425.46,
+      "rrRatio": 2.0,
+      "ret60Pct": 30.71,
+      "posRange250": 0.962,
+      "volRatio50": 2.22,
+      "setup": "LEADER_BREAKOUT"
+    },
+    {
+      "symbol": "NET",
+      "asOf": "2026-12-03",
+      "entry": 373.65,
+      "stop": 265.74,
+      "target": 589.47,
+      "rrRatio": 2.0,
+      "ret60Pct": 18.93,
+      "posRange250": 1.0,
+      "volRatio50": 2.65,
+      "setup": "LEADER_BREAKOUT"
+    }
+  ],
   "note": "Research/paper only. Feed the paper loop for live proof before promotion."
 }

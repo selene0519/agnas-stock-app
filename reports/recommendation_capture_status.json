@@ -1,16 +1,16 @@
 {
-  "runAt": "2026-12-03T23:22:14.861534+09:00",
+  "runAt": "2026-12-04T07:11:49.098285+09:00",
   "status": "OK",
-  "precondition": "OK — 최신 봉 2026-12-03 (0일 전)",
+  "precondition": "OK — 최신 봉 2026-12-03 (1일 전)",
   "forced": false,
   "markets": [
     "kr",
     "us"
   ],
   "ledgerRowsBefore": 3750,
-  "ledgerRowsAfter": 3750,
-  "rowsAdded": 0,
-  "capturedToday": 0,
+  "ledgerRowsAfter": 3761,
+  "rowsAdded": 11,
+  "capturedToday": 11,
   "capturedTodayBefore": 0,
   "comboCount": 18,
   "errorCount": 0,
@@ -72,38 +72,38 @@
     {
       "combo": "us_conservative_short",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_conservative_swing",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_conservative_mid",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_balanced_short",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_balanced_swing",
       "status": "OK",
-      "items": 5,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_balanced_mid",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_aggressive_short",
@@ -114,14 +114,14 @@
     {
       "combo": "us_aggressive_swing",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 1,
+      "eligible": 1
     },
     {
       "combo": "us_aggressive_mid",
       "status": "OK",
-      "items": 50,
-      "eligible": 0
+      "items": 4,
+      "eligible": 4
     }
   ],
   "runHistory": [
@@ -187,6 +187,22 @@
       "runAt": "2026-12-03T23:22:14.861534+09:00",
       "status": "OK",
       "eligible": 0,
+      "skipReason": ""
+    },
+    {
+      "date": "2026-12-04",
+      "market": "kr",
+      "runAt": "2026-12-04T07:11:49.098285+09:00",
+      "status": "OK",
+      "eligible": 0,
+      "skipReason": ""
+    },
+    {
+      "date": "2026-12-04",
+      "market": "us",
+      "runAt": "2026-12-04T07:11:49.098285+09:00",
+      "status": "OK",
+      "eligible": 11,
       "skipReason": ""
     }
   ]
