@@ -1,129 +1,14 @@
 {
-  "runAt": "2026-12-04T23:18:31.079146+09:00",
-  "status": "OK",
-  "precondition": "OK — 최신 봉 2026-12-04 (0일 전)",
+  "runAt": "2026-12-05T01:39:46.241275+09:00",
+  "status": "SKIPPED",
+  "skipReason": "WEEKEND (Saturday) — 직전 거래일 가격이 재캡처되어 표본이 중복된다",
   "forced": false,
   "markets": [
     "kr",
     "us"
   ],
-  "ledgerRowsBefore": 3762,
-  "ledgerRowsAfter": 3762,
   "rowsAdded": 0,
-  "capturedToday": 12,
-  "capturedTodayBefore": 12,
-  "comboCount": 18,
-  "errorCount": 0,
-  "steps": [
-    {
-      "combo": "kr_conservative_short",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_conservative_swing",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_conservative_mid",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_balanced_short",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_balanced_swing",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_balanced_mid",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_aggressive_short",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_aggressive_swing",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "kr_aggressive_mid",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "us_conservative_short",
-      "status": "OK",
-      "items": 1,
-      "eligible": 1
-    },
-    {
-      "combo": "us_conservative_swing",
-      "status": "OK",
-      "items": 1,
-      "eligible": 1
-    },
-    {
-      "combo": "us_conservative_mid",
-      "status": "OK",
-      "items": 1,
-      "eligible": 1
-    },
-    {
-      "combo": "us_balanced_short",
-      "status": "OK",
-      "items": 1,
-      "eligible": 1
-    },
-    {
-      "combo": "us_balanced_swing",
-      "status": "OK",
-      "items": 5,
-      "eligible": 0
-    },
-    {
-      "combo": "us_balanced_mid",
-      "status": "OK",
-      "items": 1,
-      "eligible": 1
-    },
-    {
-      "combo": "us_aggressive_short",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0
-    },
-    {
-      "combo": "us_aggressive_swing",
-      "status": "OK",
-      "items": 1,
-      "eligible": 1
-    },
-    {
-      "combo": "us_aggressive_mid",
-      "status": "OK",
-      "items": 4,
-      "eligible": 4
-    }
-  ],
+  "capturedToday": 0,
   "runHistory": [
     {
       "date": "2026-11-30",
@@ -204,6 +89,22 @@
       "status": "OK",
       "eligible": 10,
       "skipReason": ""
+    },
+    {
+      "date": "2026-12-05",
+      "market": "kr",
+      "runAt": "2026-12-05T01:39:46.241275+09:00",
+      "status": "SKIPPED",
+      "eligible": 0,
+      "skipReason": "WEEKEND (Saturday) — 직전 거래일 가격이 재캡처되어 표본이 중복된다"
+    },
+    {
+      "date": "2026-12-05",
+      "market": "us",
+      "runAt": "2026-12-05T01:39:46.241275+09:00",
+      "status": "SKIPPED",
+      "eligible": 0,
+      "skipReason": "WEEKEND (Saturday) — 직전 거래일 가격이 재캡처되어 표본이 중복된다"
     }
   ]
 }
