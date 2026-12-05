@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:08:10.544471+00:00",
+  "generatedAt": "2026-12-05T03:13:37.921622+00:00",
   "asOfDate": "2026-11-20",
   "sources": {
     "live": "reports/lens_live_journal_kr.csv",
@@ -20,6 +20,36 @@
     "BEAR": []
   },
   "calibration": {
+    "BOTTOM_CATCH|BEAR": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -1.995,
+      "blendedWinRate": 23.5,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 707.7,
+      "liveRawSamples": 789,
+      "liveNetAvgPct": -2.055,
+      "priorNetAvgPct": -0.933,
+      "priorRawSamples": 5178,
+      "liveFraction": 0.947,
+      "profitFactor": 0.45
+    },
+    "BOTTOM_CATCH|SIDE": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "SIDE",
+      "blendedNetAvgPct": -0.887,
+      "blendedWinRate": 35.6,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 0.8,
+      "liveRawSamples": 1,
+      "liveNetAvgPct": -2.739,
+      "priorNetAvgPct": -0.848,
+      "priorRawSamples": 3149,
+      "liveFraction": 0.021,
+      "profitFactor": 0.0
+    },
     "BREAKOUT|BULL": {
       "setup": "BREAKOUT",
       "regime": "BULL",
@@ -94,36 +124,6 @@
       "priorRawSamples": 2268,
       "liveFraction": 0.491,
       "profitFactor": 1.01
-    },
-    "BOTTOM_CATCH|SIDE": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "SIDE",
-      "blendedNetAvgPct": -0.887,
-      "blendedWinRate": 35.6,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 0.8,
-      "liveRawSamples": 1,
-      "liveNetAvgPct": -2.739,
-      "priorNetAvgPct": -0.848,
-      "priorRawSamples": 3149,
-      "liveFraction": 0.021,
-      "profitFactor": 0.0
-    },
-    "BOTTOM_CATCH|BEAR": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.995,
-      "blendedWinRate": 23.5,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 707.7,
-      "liveRawSamples": 789,
-      "liveNetAvgPct": -2.055,
-      "priorNetAvgPct": -0.933,
-      "priorRawSamples": 5178,
-      "liveFraction": 0.947,
-      "profitFactor": 0.45
     }
   }
 }
