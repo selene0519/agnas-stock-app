@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T16:57:16.381151+00:00",
+  "generatedAt": "2026-12-05T17:22:57.834450+00:00",
   "market": "us",
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-06",
   "windowMonths": 3,
   "combos": {
     "us_conservative_short": {
@@ -9,9 +9,9 @@
       "market": "us",
       "mode": "conservative",
       "horizon": "short",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -4858,16 +4858,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:35:11.634238+00:00"
+      "generatedAt": "2026-12-05T16:52:21.819328+00:00"
     },
     "us_conservative_swing": {
       "status": "OK",
       "market": "us",
       "mode": "conservative",
       "horizon": "swing",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -9964,16 +9964,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:38:19.615182+00:00"
+      "generatedAt": "2026-12-05T16:56:39.832729+00:00"
     },
     "us_conservative_mid": {
       "status": "OK",
       "market": "us",
       "mode": "conservative",
       "horizon": "mid",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -15046,22 +15046,22 @@
             "expiredCount": 5,
             "missEntryCount": 24,
             "missEntryRate": 43.6,
-            "avgNetPnlPct": -1.717,
-            "cumulativeNetPnlPct": -53.237,
-            "mddPct": -55.32,
+            "avgNetPnlPct": -1.942,
+            "cumulativeNetPnlPct": -60.216,
+            "mddPct": -60.59,
             "mddMethod": "fixed_notional_equity_100",
             "avgHoldingDays": 22.0,
-            "profitLossRatio": 1.47,
+            "profitLossRatio": 1.29,
             "reasonCounts": {
               "GOOD_SIGNAL_WEAK_EXIT": 2,
-              "VOLATILITY_TOO_HIGH": 21,
+              "VOLATILITY_TOO_HIGH": 22,
               "MISS_ENTRY_TOO_LOW": 19,
-              "ENTRY_TOO_AGGRESSIVE": 4,
+              "ENTRY_TOO_AGGRESSIVE": 3,
               "GOOD": 4,
               "DATA_STALE": 5
             },
             "regimeAvgPnl": {
-              "SIDE": -1.717
+              "SIDE": -1.942
             }
           },
           "corrected": {
@@ -15076,31 +15076,31 @@
             "expiredCount": 5,
             "missEntryCount": 26,
             "missEntryRate": 47.3,
-            "avgNetPnlPct": -2.288,
-            "cumulativeNetPnlPct": -66.35,
-            "mddPct": -69.82,
+            "avgNetPnlPct": -2.579,
+            "cumulativeNetPnlPct": -74.796,
+            "mddPct": -75.71,
             "mddMethod": "fixed_notional_equity_100",
             "avgHoldingDays": 22.0,
-            "profitLossRatio": 1.02,
+            "profitLossRatio": 1.03,
             "reasonCounts": {
               "GOOD_SIGNAL_WEAK_EXIT": 2,
-              "VOLATILITY_TOO_HIGH": 20,
+              "VOLATILITY_TOO_HIGH": 21,
               "MISS_ENTRY_TOO_LOW": 21,
-              "ENTRY_TOO_AGGRESSIVE": 4,
+              "ENTRY_TOO_AGGRESSIVE": 3,
               "GOOD": 3,
               "DATA_STALE": 5
             },
             "regimeAvgPnl": {
-              "SIDE": -2.288
+              "SIDE": -2.579
             }
           },
           "diff": {
             "winRateDiff": -5.8,
             "stopHitRateDiff": 4.7,
             "missEntryRateDiff": 3.7,
-            "avgNetPnlPctDiff": -0.571,
-            "cumulativeNetPnlPctDiff": -13.113,
-            "mddPctDiff": -14.5,
+            "avgNetPnlPctDiff": -0.637,
+            "cumulativeNetPnlPctDiff": -14.58,
+            "mddPctDiff": -15.12,
             "executionRateDiff": -3.7
           }
         }
@@ -15116,13 +15116,13 @@
         "stopCount": 389,
         "stopHitRate": 51.867,
         "missEntryRate": 35.76,
-        "avgNetPnlPct": 0.561,
-        "cumulativeNetPnlPct": 1532.88,
+        "avgNetPnlPct": 0.558,
+        "cumulativeNetPnlPct": 1525.901,
         "mddPct": -100.0,
-        "profitLossRatio": 1.757,
+        "profitLossRatio": 1.755,
         "reasonCounts": {
-          "VOLATILITY_TOO_HIGH": 1089,
-          "ENTRY_TOO_AGGRESSIVE": 452,
+          "VOLATILITY_TOO_HIGH": 1090,
+          "ENTRY_TOO_AGGRESSIVE": 451,
           "MISS_ENTRY_TOO_LOW": 1512,
           "GOOD": 354,
           "TARGET_TOO_FAR": 134,
@@ -15143,13 +15143,13 @@
         "stopCount": 398,
         "stopHitRate": 53.79,
         "missEntryRate": 35.738,
-        "avgNetPnlPct": 0.542,
-        "cumulativeNetPnlPct": 1481.818,
+        "avgNetPnlPct": 0.539,
+        "cumulativeNetPnlPct": 1473.372,
         "mddPct": -100.0,
         "profitLossRatio": 1.836,
         "reasonCounts": {
-          "VOLATILITY_TOO_HIGH": 1090,
-          "ENTRY_TOO_AGGRESSIVE": 452,
+          "VOLATILITY_TOO_HIGH": 1091,
+          "ENTRY_TOO_AGGRESSIVE": 451,
           "MISS_ENTRY_TOO_LOW": 1511,
           "GOOD": 342,
           "TARGET_TOO_FAR": 129,
@@ -15164,7 +15164,7 @@
         "stopHitRateDiff": 1.923,
         "missEntryRateDiff": -0.022,
         "avgNetPnlPctDiff": -0.019,
-        "cumulativeNetPnlPctDiff": -51.062,
+        "cumulativeNetPnlPctDiff": -52.529,
         "mddPctDiff": 0.0,
         "executionRateDiff": 0.022
       },
@@ -15178,16 +15178,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:41:32.201651+00:00"
+      "generatedAt": "2026-12-05T17:01:16.950548+00:00"
     },
     "us_balanced_short": {
       "status": "OK",
       "market": "us",
       "mode": "balanced",
       "horizon": "short",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -19525,16 +19525,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:44:06.319558+00:00"
+      "generatedAt": "2026-12-05T17:04:48.282095+00:00"
     },
     "us_balanced_swing": {
       "status": "OK",
       "market": "us",
       "mode": "balanced",
       "horizon": "swing",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -24314,16 +24314,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:46:54.713956+00:00"
+      "generatedAt": "2026-12-05T17:08:41.005479+00:00"
     },
     "us_balanced_mid": {
       "status": "OK",
       "market": "us",
       "mode": "balanced",
       "horizon": "mid",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -29379,22 +29379,22 @@
             "expiredCount": 5,
             "missEntryCount": 20,
             "missEntryRate": 43.5,
-            "avgNetPnlPct": -1.681,
-            "cumulativeNetPnlPct": -43.702,
-            "mddPct": -45.79,
+            "avgNetPnlPct": -1.949,
+            "cumulativeNetPnlPct": -50.681,
+            "mddPct": -51.05,
             "mddMethod": "fixed_notional_equity_100",
             "avgHoldingDays": 22.0,
-            "profitLossRatio": 1.35,
+            "profitLossRatio": 1.13,
             "reasonCounts": {
               "GOOD_SIGNAL_WEAK_EXIT": 2,
-              "VOLATILITY_TOO_HIGH": 19,
+              "VOLATILITY_TOO_HIGH": 20,
               "MISS_ENTRY_TOO_LOW": 16,
-              "ENTRY_TOO_AGGRESSIVE": 2,
+              "ENTRY_TOO_AGGRESSIVE": 1,
               "GOOD": 3,
               "DATA_STALE": 4
             },
             "regimeAvgPnl": {
-              "SIDE": -1.681
+              "SIDE": -1.949
             }
           },
           "corrected": {
@@ -29409,31 +29409,31 @@
             "expiredCount": 5,
             "missEntryCount": 21,
             "missEntryRate": 45.7,
-            "avgNetPnlPct": -1.872,
-            "cumulativeNetPnlPct": -46.791,
-            "mddPct": -50.45,
+            "avgNetPnlPct": -2.21,
+            "cumulativeNetPnlPct": -55.238,
+            "mddPct": -56.21,
             "mddMethod": "fixed_notional_equity_100",
             "avgHoldingDays": 22.0,
             "profitLossRatio": 1.08,
             "reasonCounts": {
               "GOOD_SIGNAL_WEAK_EXIT": 3,
-              "VOLATILITY_TOO_HIGH": 17,
+              "VOLATILITY_TOO_HIGH": 18,
               "MISS_ENTRY_TOO_LOW": 17,
-              "ENTRY_TOO_AGGRESSIVE": 2,
+              "ENTRY_TOO_AGGRESSIVE": 1,
               "GOOD": 3,
               "DATA_STALE": 4
             },
             "regimeAvgPnl": {
-              "SIDE": -1.872
+              "SIDE": -2.21
             }
           },
           "diff": {
             "winRateDiff": -3.4,
             "stopHitRateDiff": 2.6,
             "missEntryRateDiff": 2.2,
-            "avgNetPnlPctDiff": -0.191,
-            "cumulativeNetPnlPctDiff": -3.089,
-            "mddPctDiff": -4.66,
+            "avgNetPnlPctDiff": -0.261,
+            "cumulativeNetPnlPctDiff": -4.557,
+            "mddPctDiff": -5.16,
             "executionRateDiff": -2.2
           }
         }
@@ -29449,14 +29449,14 @@
         "stopCount": 315,
         "stopHitRate": 49.682,
         "missEntryRate": 35.342,
-        "avgNetPnlPct": 0.576,
-        "cumulativeNetPnlPct": 1418.272,
+        "avgNetPnlPct": 0.573,
+        "cumulativeNetPnlPct": 1411.293,
         "mddPct": -100.0,
-        "profitLossRatio": 1.768,
+        "profitLossRatio": 1.766,
         "reasonCounts": {
-          "VOLATILITY_TOO_HIGH": 980,
+          "VOLATILITY_TOO_HIGH": 981,
           "MISS_ENTRY_TOO_LOW": 1339,
-          "ENTRY_TOO_AGGRESSIVE": 402,
+          "ENTRY_TOO_AGGRESSIVE": 401,
           "GOOD": 319,
           "TARGET_TOO_FAR": 130,
           "GOOD_SIGNAL_WEAK_EXIT": 395,
@@ -29476,14 +29476,14 @@
         "stopCount": 325,
         "stopHitRate": 51.593,
         "missEntryRate": 35.183,
-        "avgNetPnlPct": 0.564,
-        "cumulativeNetPnlPct": 1394.452,
+        "avgNetPnlPct": 0.56,
+        "cumulativeNetPnlPct": 1386.005,
         "mddPct": -100.0,
         "profitLossRatio": 1.853,
         "reasonCounts": {
-          "VOLATILITY_TOO_HIGH": 984,
+          "VOLATILITY_TOO_HIGH": 985,
           "MISS_ENTRY_TOO_LOW": 1330,
-          "ENTRY_TOO_AGGRESSIVE": 407,
+          "ENTRY_TOO_AGGRESSIVE": 406,
           "GOOD": 311,
           "TARGET_TOO_FAR": 126,
           "GOOD_SIGNAL_WEAK_EXIT": 404,
@@ -29496,8 +29496,8 @@
         "winRateDiff": -0.938,
         "stopHitRateDiff": 1.911,
         "missEntryRateDiff": -0.159,
-        "avgNetPnlPctDiff": -0.012,
-        "cumulativeNetPnlPctDiff": -23.82,
+        "avgNetPnlPctDiff": -0.013,
+        "cumulativeNetPnlPctDiff": -25.288,
         "mddPctDiff": 0.0,
         "executionRateDiff": 0.232
       },
@@ -29511,16 +29511,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:50:02.996765+00:00"
+      "generatedAt": "2026-12-05T17:13:05.742445+00:00"
     },
     "us_aggressive_short": {
       "status": "OK",
       "market": "us",
       "mode": "aggressive",
       "horizon": "short",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -33511,16 +33511,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:52:18.135216+00:00"
+      "generatedAt": "2026-12-05T17:16:01.832146+00:00"
     },
     "us_aggressive_swing": {
       "status": "OK",
       "market": "us",
       "mode": "aggressive",
       "horizon": "swing",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -37890,16 +37890,16 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:54:40.451493+00:00"
+      "generatedAt": "2026-12-05T17:19:16.781153+00:00"
     },
     "us_aggressive_mid": {
       "status": "OK",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "excludedFutureRows": 0,
-      "dataRange": "2010-02-16 ~ 2026-11-27",
+      "dataRange": "2010-02-16 ~ 2026-12-04",
       "windowCount": 67,
       "windows": [
         {
@@ -42311,22 +42311,22 @@
             "expiredCount": 5,
             "missEntryCount": 18,
             "missEntryRate": 41.9,
-            "avgNetPnlPct": -1.553,
-            "cumulativeNetPnlPct": -38.825,
-            "mddPct": -45.64,
+            "avgNetPnlPct": -1.832,
+            "cumulativeNetPnlPct": -45.804,
+            "mddPct": -46.18,
             "mddMethod": "fixed_notional_equity_100",
             "avgHoldingDays": 22.0,
-            "profitLossRatio": 1.38,
+            "profitLossRatio": 1.15,
             "reasonCounts": {
               "GOOD_SIGNAL_WEAK_EXIT": 2,
-              "VOLATILITY_TOO_HIGH": 18,
+              "VOLATILITY_TOO_HIGH": 19,
               "MISS_ENTRY_TOO_LOW": 14,
-              "ENTRY_TOO_AGGRESSIVE": 2,
+              "ENTRY_TOO_AGGRESSIVE": 1,
               "GOOD": 3,
               "DATA_STALE": 4
             },
             "regimeAvgPnl": {
-              "SIDE": -1.553
+              "SIDE": -1.832
             }
           },
           "corrected": {
@@ -42341,31 +42341,31 @@
             "expiredCount": 5,
             "missEntryCount": 19,
             "missEntryRate": 44.2,
-            "avgNetPnlPct": -1.743,
-            "cumulativeNetPnlPct": -41.842,
-            "mddPct": -45.74,
+            "avgNetPnlPct": -2.095,
+            "cumulativeNetPnlPct": -50.289,
+            "mddPct": -51.35,
             "mddMethod": "fixed_notional_equity_100",
             "avgHoldingDays": 22.0,
             "profitLossRatio": 1.1,
             "reasonCounts": {
               "GOOD_SIGNAL_WEAK_EXIT": 3,
-              "VOLATILITY_TOO_HIGH": 16,
+              "VOLATILITY_TOO_HIGH": 17,
               "MISS_ENTRY_TOO_LOW": 15,
-              "ENTRY_TOO_AGGRESSIVE": 2,
+              "ENTRY_TOO_AGGRESSIVE": 1,
               "GOOD": 3,
               "DATA_STALE": 4
             },
             "regimeAvgPnl": {
-              "SIDE": -1.743
+              "SIDE": -2.095
             }
           },
           "diff": {
             "winRateDiff": -3.5,
             "stopHitRateDiff": 2.7,
             "missEntryRateDiff": 2.3,
-            "avgNetPnlPctDiff": -0.19,
-            "cumulativeNetPnlPctDiff": -3.017,
-            "mddPctDiff": -0.1,
+            "avgNetPnlPctDiff": -0.263,
+            "cumulativeNetPnlPctDiff": -4.485,
+            "mddPctDiff": -5.17,
             "executionRateDiff": -2.3
           }
         }
@@ -42381,14 +42381,14 @@
         "stopCount": 257,
         "stopHitRate": 49.418,
         "missEntryRate": 34.061,
-        "avgNetPnlPct": 0.621,
-        "cumulativeNetPnlPct": 1334.712,
+        "avgNetPnlPct": 0.618,
+        "cumulativeNetPnlPct": 1327.733,
         "mddPct": -100.0,
-        "profitLossRatio": 1.761,
+        "profitLossRatio": 1.758,
         "reasonCounts": {
-          "VOLATILITY_TOO_HIGH": 869,
+          "VOLATILITY_TOO_HIGH": 870,
           "MISS_ENTRY_TOO_LOW": 1102,
-          "ENTRY_TOO_AGGRESSIVE": 328,
+          "ENTRY_TOO_AGGRESSIVE": 327,
           "GOOD": 284,
           "TARGET_TOO_FAR": 122,
           "GOOD_SIGNAL_WEAK_EXIT": 370,
@@ -42408,14 +42408,14 @@
         "stopCount": 263,
         "stopHitRate": 50.772,
         "missEntryRate": 34.3,
-        "avgNetPnlPct": 0.618,
-        "cumulativeNetPnlPct": 1322.627,
+        "avgNetPnlPct": 0.614,
+        "cumulativeNetPnlPct": 1314.18,
         "mddPct": -100.0,
         "profitLossRatio": 1.837,
         "reasonCounts": {
-          "VOLATILITY_TOO_HIGH": 872,
+          "VOLATILITY_TOO_HIGH": 873,
           "MISS_ENTRY_TOO_LOW": 1110,
-          "ENTRY_TOO_AGGRESSIVE": 329,
+          "ENTRY_TOO_AGGRESSIVE": 328,
           "GOOD": 276,
           "TARGET_TOO_FAR": 115,
           "GOOD_SIGNAL_WEAK_EXIT": 368,
@@ -42428,8 +42428,8 @@
         "winRateDiff": -0.664,
         "stopHitRateDiff": 1.354,
         "missEntryRateDiff": 0.239,
-        "avgNetPnlPctDiff": -0.003,
-        "cumulativeNetPnlPctDiff": -12.085,
+        "avgNetPnlPctDiff": -0.004,
+        "cumulativeNetPnlPctDiff": -13.553,
         "mddPctDiff": 0.0,
         "executionRateDiff": -0.239
       },
@@ -42443,7 +42443,7 @@
         "universeSource": "OHLCV_glob(market_*_daily.csv)",
         "note": "backtest winRate는 생존편향으로 낙관. 실측 신뢰는 live_calibration 참조."
       },
-      "generatedAt": "2026-11-28T16:57:16.369723+00:00"
+      "generatedAt": "2026-12-05T17:22:57.821661+00:00"
     }
   }
 }
