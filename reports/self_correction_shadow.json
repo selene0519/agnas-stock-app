@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-07T21:33:34.980922+00:00",
+  "generatedAt": "2026-12-07T22:08:47.051634+00:00",
   "policy": {
     "version": "self-correction-shadow-v1.5.0",
     "inputContractVersion": "correction-shadow-input-v1",
@@ -102,18 +102,24 @@
     "appended": 0,
     "conflicts": 0,
     "total": 0,
-    "recordMarket": "all"
+    "recordMarket": "all",
+    "skippedInputContract": 0,
+    "skippedForwardSeal": 0,
+    "skippedBeforeSignalClose": 0,
+    "skippedAfterNextSessionOpen": 0,
+    "runAt": "2026-12-07T22:08:47.051413+00:00",
+    "candidateDiagnostics": []
   },
   "lastRecordingRun": {
     "appended": 0,
     "conflicts": 0,
     "total": 0,
-    "recordMarket": "us",
+    "recordMarket": "all",
     "skippedInputContract": 0,
     "skippedForwardSeal": 0,
     "skippedBeforeSignalClose": 0,
     "skippedAfterNextSessionOpen": 0,
-    "runAt": "2026-12-07T21:23:07.489000+00:00",
+    "runAt": "2026-12-07T22:08:47.051413+00:00",
     "candidateDiagnostics": [
       {
         "candidateFingerprint": "776f38cd63fa6335313a54bdc8cc7512035aceb368fba7e95ac46873ba0a9f47",
@@ -133,7 +139,6 @@
   "settlementRun": {
     "appended": 0,
     "pending": 0,
-    "invalidPredictions": 0,
     "total": 0
   },
   "candidateGate": {
