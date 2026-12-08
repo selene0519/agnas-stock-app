@@ -177,11 +177,6 @@ jobs:
           ET_ZONE=$(TZ=America/New_York date +%Z)
           SCHEDULE_EXPRESSION="${{ github.event.schedule }}"
           DELAY_NOTICE=""
-          WEEKDAY=$(date +%u)
-          if [ "$WEEKDAY" -ge 6 ]; then
-            echo "주말 — 알림 스킵"
-            exit 0
-          fi
           case "${SCHEDULE_EXPRESSION}" in
             "30 23 * * 0-4")
               MARKET="kr"
@@ -233,6 +228,13 @@ jobs:
               exit 1
               ;;
           esac
+          MARKET_TZ=Asia/Seoul
+          if [ "$MARKET" = us ]; then MARKET_TZ=America/New_York; fi
+          WEEKDAY=$(TZ="$MARKET_TZ" date +%u)
+          if [ "$WEEKDAY" -ge 6 ] && [ "$DISPATCH_TEST_DELIVERY" != true ]; then
+            echo "${MARKET} 현지 주말 — 알림 스킵"
+            exit 0
+          fi
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "::error::TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID GitHub Secret이 비어 있습니다."
             exit 1
@@ -247,7 +249,7 @@ jobs:
             echo "TELEGRAM_BOT_TOKEN/CHAT_ID 미설정 — 알림 스킵"
             exit 0
           fi
-          curl -sf -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+          curl -sf --max-time 20 -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H "Content-Type: application/json" \
             -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"text\":\"⚠️ MONE Entry Proximity Notifier 실패\nrun: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\n진입 근접 알림이 전송되지 않았을 수 있습니다.\"}" \
             || echo "텔레그램 알림 전송 실패 (무시)"

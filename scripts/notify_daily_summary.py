@@ -27,6 +27,7 @@ import urllib.request
 import urllib.parse
 from datetime import datetime, timedelta
 from functools import lru_cache
+from html import escape, unescape
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -62,12 +63,12 @@ for _stream in (sys.stdout, sys.stderr):
 
 def _send(text: str) -> bool:
     if DRY_RUN:
-        print("[DRY_RUN] 전송 생략:\n" + text[:300])
+        print("[DRY_RUN] 전송 생략:\n" + text)
         return True
     if not BOT_TOKEN or not CHAT_ID:
         print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음 — 전송 생략")
         return False
-    def post(body: str, *, html: bool) -> tuple[bool, int | None]:
+    def post(body: str, *, html: bool) -> tuple[bool, int | None, int]:
         payload: dict[str, Any] = {
             "chat_id": CHAT_ID,
             "text": body,
@@ -83,29 +84,49 @@ def _send(text: str) -> bool:
         )
         try:
             with urllib.request.urlopen(req, timeout=TG_TIMEOUT) as r:
-                return r.status == 200, None
+                response = json.load(r)
+                result = response.get("result") or {}
+                message_id = result.get("message_id")
+                if r.status == 200 and response.get("ok") is True and type(message_id) is int and message_id > 0:
+                    print(f"텔레그램 API 접수: message_id={message_id}")
+                    return True, None, 0
+                print("텔레그램 응답에 발송 확인 ID가 없습니다")
+                return False, r.status, 0
         except urllib.error.HTTPError as e:
-            print(f"텔레그램 HTTP 오류: {e.code} {e.reason}")
-            return False, e.code
+            print(f"텔레그램 HTTP 오류: {e.code}")
+            retry_after = 0
+            if e.code == 429 and e.fp is not None:
+                try:
+                    retry_after = int(json.load(e).get("parameters", {}).get("retry_after") or 0)
+                except (ValueError, TypeError, AttributeError):
+                    pass
+            return False, e.code, retry_after
         except Exception as e:
-            print(f"텔레그램 전송 오류: {e}")
-            return False, None
+            print(f"텔레그램 전송 오류: {type(e).__name__}")
+            return False, None, 0
 
     # 외부 뉴스/공시 제목에는 HTML 예약 문자가 들어갈 수 있다. HTML 해석 오류가
     # 나더라도 당일 브리핑 자체를 잃지 않도록 평문으로 한 번 폴백한다.
-    plain_text = re.sub(r"</?[^>]+>", "", text)
+    plain_text = unescape(re.sub(r"</?[^>]+>", "", text))
+    formatted = True
     for attempt in range(1, max(1, TG_RETRIES) + 1):
-        delivered, status = post(text, html=True)
+        delivered, status, retry_after = post(text if formatted else plain_text, html=formatted)
         if delivered:
             return True
-        if status == 400:
+        if status == 400 and formatted:
             print("텔레그램 HTML 해석 오류 — 서식 없는 본문으로 재전송")
-            delivered, _ = post(plain_text, html=False)
+            formatted = False
+            delivered, status, retry_after = post(plain_text, html=False)
             if delivered:
                 return True
+        if status is not None and status < 500 and status != 429:
+            return False
         if attempt < max(1, TG_RETRIES):
             print(f"텔레그램 전송 재시도({attempt}/{max(1, TG_RETRIES)})")
-            time.sleep(min(2 * attempt, 5))
+            if retry_after > TG_TIMEOUT:
+                print("텔레그램 재시도 대기 시간이 전송 제한을 넘었습니다")
+                return False
+            time.sleep(max(retry_after, min(2 * attempt, 5)))
     return False
 
 
@@ -232,52 +253,67 @@ def _calendar_rows(filename: str) -> list[dict]:
 # ── 추천 종목 요약 ────────────────────────────────────────────────────────────
 
 @lru_cache(maxsize=2)
-def _collect_recommendations(market: str) -> list[dict]:
-    """홈·분석과 같은 검증을 통과한 결과만 사용한다."""
+def _profile_payloads(market: str) -> dict[tuple[str, str], dict]:
     from app.services.recommendation_contract import public_recommendations
 
-    seen: dict[str, dict] = {}
+    payloads = {}
     for mode in MODES:
         for horizon in HORIZONS:
-            payload = public_recommendations(market, mode, horizon)
-            if payload.get("status") == "ERROR":
-                raise RuntimeError("추천 검증 응답 오류")
-            for row in payload.get("items") or []:
-                sym = str(row.get("symbol", "")).strip()
-                if not sym:
-                    continue
-                ev = _num(row.get("expectedValue") or row.get("ev") or 0)
-                score = _num(row.get("finalScore") or row.get("score") or 0)
-                bucket = str(row.get("decisionBucket") or "").strip()
-                block = str(row.get("tradeBlockStatus") or "").upper()
-                if row.get("isTradeBlocked") or row.get("reviewOnly") or row.get("publicTradeStatus") != "TRADE_CANDIDATE" or block in ("BLOCK", "CAUTION") or ev < 0:
-                    continue
-                plan = row.get("executionPlan") or {}
-                if plan.get("status") != "READY":
-                    bucket = "관찰"
-                key = f"{sym}_{market}"
-                rank = (bucket == "오늘 진입", ev)
-                if key not in seen or rank > (seen[key]["bucket"] == "오늘 진입", seen[key]["ev"]):
-                    seen[key] = {
-                        "symbol": sym,
-                        "name": _display_name(
-                            sym,
-                            row.get("name") or row.get("companyName"),
-                            market,
-                        ),
-                        "market": market,
-                        "mode": mode,
-                        "horizon": horizon,
-                        "ev": ev,
-                        "score": score,
-                        "entry": _num(row.get("entry") or row.get("entryPrice") or 0),
-                        "stop": _num(row.get("stop") or row.get("stopPrice") or 0),
-                        "target": _num(row.get("target") or row.get("targetPrice") or 0),
-                        "current": _num(row.get("currentPrice") or 0),
-                        "bucket": bucket,
-                        "validUntil": plan.get("validUntil"),
-                        "cancelCondition": plan.get("cancelCondition"),
-                    }
+            try:
+                payloads[mode, horizon] = public_recommendations(market, mode, horizon)
+            except Exception as exc:
+                print(f"추천 검증 실패 ({market}/{mode}/{horizon}): {type(exc).__name__}")
+                payloads[mode, horizon] = {"status": "ERROR"}
+    return payloads
+
+
+def _passes_public_gate(row: dict) -> bool:
+    return (
+        row.get("publicTradeStatus") == "TRADE_CANDIDATE"
+        and not row.get("isTradeBlocked") and not row.get("reviewOnly")
+        and row.get("entryAllowed") is not False
+        and str(row.get("tradeBlockStatus") or "").upper() not in {"BLOCK", "CAUTION"}
+        and _num(row.get("expectedValue") or row.get("ev")) >= 0
+    )
+
+
+@lru_cache(maxsize=2)
+def _collect_recommendations(market: str) -> list[dict]:
+    """홈·분석과 같은 검증을 통과한 결과만 사용한다."""
+    seen: dict[str, dict] = {}
+    payloads = _profile_payloads(market)
+    if any(payload.get("status") == "ERROR" for payload in payloads.values()):
+        raise RuntimeError("추천 검증 응답 오류")
+    for (mode, horizon), payload in payloads.items():
+        for row in payload.get("items") or []:
+            sym = str(row.get("symbol", "")).strip()
+            if not sym or not _passes_public_gate(row):
+                continue
+            ev = _num(row.get("expectedValue") or row.get("ev") or 0)
+            score = _num(row.get("finalScore") or row.get("score") or 0)
+            bucket = str(row.get("decisionBucket") or "").strip()
+            plan = row.get("executionPlan") or {}
+            if plan.get("status") != "READY":
+                bucket = "관찰"
+            key = f"{sym}_{market}"
+            rank = (bucket == "오늘 진입", ev)
+            if key not in seen or rank > (seen[key]["bucket"] == "오늘 진입", seen[key]["ev"]):
+                seen[key] = {
+                    "symbol": sym,
+                    "name": _display_name(sym, row.get("name") or row.get("companyName"), market),
+                    "market": market,
+                    "mode": mode,
+                    "horizon": horizon,
+                    "ev": ev,
+                    "score": score,
+                    "entry": _num(row.get("entry") or row.get("entryPrice") or 0),
+                    "stop": _num(row.get("stop") or row.get("stopPrice") or 0),
+                    "target": _num(row.get("target") or row.get("targetPrice") or 0),
+                    "current": _num(row.get("currentPrice") or 0),
+                    "bucket": bucket,
+                    "validUntil": plan.get("validUntil"),
+                    "cancelCondition": plan.get("cancelCondition"),
+                }
     return sorted(seen.values(), key=lambda x: x["ev"], reverse=True)
 
 
@@ -349,6 +385,115 @@ def _fmt_price(v: float, market: str) -> str:
     if v <= 0:
         return "-"
     return f"${v:,.2f}" if market == "us" else f"{round(v):,}원"
+
+
+_PLAN_REASONS = {
+    "PLAN_EXPIRED": "진입 유효기한 경과",
+    "INVALID_PRICE_PLAN": "진입·손절·목표가 확인 필요",
+    "PLAN_TIMESTAMP_UNAVAILABLE": "발행 시각 확인 불가",
+    "FUTURE_PLAN_TIMESTAMP": "발행 시각 검증 대기",
+    "SESSION_CALENDAR_UNAVAILABLE": "거래일 확인 불가",
+    "REQUESTED_PROFILE_UNAVAILABLE": "해당 전략 데이터 미확인",
+    "WAIT_FOR_NEXT_BRIEFING": "다음 장전 브리핑에서 조건 재평가",
+}
+
+
+def _report(name: str) -> dict:
+    try:
+        data = json.loads((REPORTS / name).read_text(encoding="utf-8-sig"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _safe_text(value: Any, limit: int = 135) -> str:
+    return escape(" ".join(_text(value).split())[:limit], quote=False)
+
+
+def _lens_lines(basis: str) -> list[str]:
+    lens = _report("regime_lens_candidates_kr.json")
+    if not basis or lens.get("asOfDate") != basis or not isinstance(lens.get("candidates"), list):
+        return ["<b>국장 렌즈</b> · 기준일에 맞는 결과 확인 대기"]
+    candidates = [row for row in lens["candidates"] if isinstance(row, dict) and row.get("symbol")]
+    rows = [row for row in candidates if row.get("asOfDate") == basis]
+    passed = sum(row.get("calibrationGate") == "ACTIVE" for row in rows)
+    lines = [f"<b>국장 렌즈 관찰 {len(rows)}건</b> · 렌즈 자체 검증 통과 {passed}건"]
+    if len(candidates) != len(rows):
+        lines.append(f"  종목 시세 기준일 불일치 {len(candidates) - len(rows)}건 제외")
+    if not rows:
+        lines.append("  현재 렌즈의 기술 조건을 충족한 종목 없음")
+    setup_reasons = {"BOTTOM_CATCH": "RSI·20일선 이격 기준 반등 탐색", "BREAKOUT": "이동평균 정배열·최근 고점 접근"}
+    gate_reasons = {"ACTIVE": "최종 매수 심사는 별도", "PAPER_ONLY": "가상 검증 단계",
+                    "INSUFFICIENT_SAMPLE": "자가보정 표본 부족", "SUPPRESSED_LOW_EDGE": "자가보정 수익성 기준 미달"}
+    for row in rows:
+        gate = row.get("calibrationGate")
+        setup = setup_reasons.get(row.get("setup"), row.get("setup"))
+        reason = gate_reasons.get(gate) or (f"렌즈 검증 {gate}" if gate else "렌즈 검증 상태 미기록")
+        lines.append(f"• <b>{_safe_text(row.get('name') or row['symbol'], 48)}</b> ({_safe_text(row['symbol'], 15)})"
+                     f" · 발굴 근거 {_safe_text(setup) or '미기록'} · 매수 보류 {_safe_text(reason)}")
+    return lines
+
+
+def build_observation_messages(market: str) -> list[str]:
+    generation = _report(f"{market}_recommendation_gen_status.json")
+    regime = generation.get("marketRegime") or {}
+    basis = _text(regime.get("asOf"))[:10]
+    market_name = "국장" if market == "kr" else "미장"
+    header = f"🔎 <b>{market_name} 전략별 발굴·매수 심사</b>"
+    if basis:
+        header += f" · {_safe_text(basis)} 기준"
+    if DELAY_NOTICE:
+        header += f"\n{_safe_text(DELAY_NOTICE)}"
+
+    lines = []
+    observations: dict[tuple[str, str, str, str], list[str]] = {}
+    for (mode, horizon), payload in _profile_payloads(market).items():
+        strategy = f"{_fmt_mode(mode)}·{_fmt_horizon(horizon)}"
+        if payload.get("status") == "ERROR":
+            lines.append(f"<b>{strategy}</b> · 추천 검증 오류 · 후보 확인 대기")
+            continue
+        rows = [row for row in payload.get("items") or [] if row.get("symbol")]
+        approved = [row for row in rows if _passes_public_gate(row)
+                    and row.get("decisionBucket") == "오늘 진입" and (row.get("executionPlan") or {}).get("status") == "READY"]
+        if not rows and (generation.get("results") or {}).get(f"{mode}_{horizon}") != 0:
+            lines.append(f"<b>{strategy}</b> · 발굴 결과 확인 대기")
+            continue
+        source = "캐시 관찰" if payload.get("observationFallback") else "발굴"
+        lines.append(f"<b>{strategy}</b> · {source} {len(rows)}건 · 오늘 진입 {len(approved)}건")
+        if not rows:
+            lines.append("  공개 추천 및 관찰 목록에 나온 후보 없음")
+        for row in rows:
+            symbol = _safe_text(row["symbol"], 15)
+            name = _safe_text(_display_name(row["symbol"], row.get("name") or row.get("companyName"), market), 48)
+            basis_text = (row.get("bearSurvivorReason") or row.get("setupReason") or row.get("finReason")
+                          or row.get("setupBucket"))
+            if row in approved:
+                state = "오늘 진입 심사 통과"
+            else:
+                plan = row.get("executionPlan") or {}
+                plan_reason = next((_PLAN_REASONS[code] for code in plan.get("reasonCodes") or [] if code in _PLAN_REASONS), "")
+                hold = (row.get("tradeBlockReason") or row.get("actionAdjustmentReason")
+                        or ("추정 기대수익이 음수" if _num(row.get("expectedValue")) < 0 else "")
+                        or plan_reason or row.get("timingReason") or "최종 매수 심사 통과 미확인")
+                state = f"매수 보류 {_safe_text(hold)}"
+            key = (symbol, name, _safe_text(basis_text) or "미기록", state)
+            strategies = observations.setdefault(key, [])
+            if strategy not in strategies:
+                strategies.append(strategy)
+    for (symbol, name, reason, state), strategies in observations.items():
+        lines.append(f"• <b>{name}</b> ({symbol}) · {', '.join(strategies)} · 발굴 근거 {reason} · {state}")
+    if market == "kr":
+        lines.extend(_lens_lines(basis))
+
+    messages = []
+    message = header
+    for line in lines:
+        if len((message + "\n" + line).encode("utf-16-le")) > 7600:
+            messages.append(message)
+            message = header
+        message += "\n" + line
+    messages.append(message)
+    return messages
 
 
 def build_recommendation_section(
@@ -856,6 +1001,13 @@ def main() -> int:
     mkt_label = {"kr": "🇰🇷 국장", "us": "🇺🇸 미장", "all": "국장+미장"}[market]
     print(f"[{now}] 일일 요약 알림 시작 (market={market})")
 
+    observation_ok = True
+    for active_market in (("kr", "us") if market == "all" else (market,)):
+        for message in build_observation_messages(active_market):
+            if not _send(message):
+                observation_ok = False
+                break
+
     header = f"🤖 <b>MONE {mkt_label} 투자 점검</b>\n{now}"
     if DELAY_NOTICE:
         header += f"\n{DELAY_NOTICE}"
@@ -902,8 +1054,8 @@ def main() -> int:
         message = message[:3980] + "\n...(생략)"
     print(f"메시지 길이: {len(message)}자")
 
-    ok = _send(message)
-    print("전송 완료" if ok else "전송 실패")
+    ok = _send(message) and observation_ok
+    print("미리보기 완료" if DRY_RUN and ok else "전송 완료" if ok else "전송 실패")
     # GitHub Actions가 실제 전송 실패를 '성공'으로 기록하면 운영자가 알 방법이 없다.
     # 비밀값 누락·API 거절·네트워크 실패 모두 실행 실패로 올려 재발을 드러낸다.
     return 0 if ok else 1
