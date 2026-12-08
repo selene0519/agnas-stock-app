@@ -23,6 +23,7 @@ from app.services import chart_accuracy
 from app.services import data_loader as data
 from app.services import final_engine
 from app.services import insights
+from app.services.kr_close_store import router as kr_close_router
 from app.services import operation_history
 from app.services import quotes
 from app.services import runtime_limits
@@ -33,6 +34,7 @@ from app import db as _db
 
 
 app = FastAPI(title="MONE Web API", version="3.6.1-operational-stable")
+app.include_router(kr_close_router)
 _APP_STARTED_AT = time.time()
 _HEALTH_CACHE: dict[str, object] = {"ts": 0.0, "payload": None}
 

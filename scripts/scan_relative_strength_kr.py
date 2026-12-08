@@ -19,9 +19,14 @@ Output: reports/relative_strength_leaders_{market}.json (research/paper only).
 from __future__ import annotations
 
 import csv
-import glob
 import json
 import os
+from pathlib import Path
+
+if __package__:
+    from .kr_close_paths import kr_close_files
+else:
+    from kr_close_paths import kr_close_files
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OHLCV = os.path.join(REPO, "data", "market", "ohlcv")
@@ -69,7 +74,8 @@ def _scan(market: str) -> dict:
     regime = _regime(idx)
 
     ranked = []
-    for path in sorted(glob.glob(os.path.join(OHLCV, f"{market}_*_daily.csv"))):
+    paths = kr_close_files(Path(OHLCV)) if market == "kr" else sorted(Path(OHLCV).glob("us_*_daily.csv"))
+    for path in paths:
         sym = os.path.basename(path)[len(market) + 1:-10]
         if sym in NON_STOCK or sym.startswith("USD"):
             continue

@@ -55,8 +55,8 @@ jobs:
           python -m pip install --disable-pip-version-check \
             "pandas>=2.2,<3" "numpy>=1.26,<3" "pandas_market_calendars>=5.3,<6" requests python-dotenv
 
-      - name: Run one market only
-        id: run
+      - name: Select market
+        id: selected
         env:
           MARKET_INPUT: ${{ github.event_name == 'workflow_dispatch' && inputs.market || '' }}
           SCHEDULE_EXPRESSION: ${{ github.event.schedule || '' }}
@@ -87,7 +87,19 @@ jobs:
             esac
           fi
           echo "market=${MARKET}" >> "$GITHUB_OUTPUT"
-          python scripts/run_ai_paper_supervisor.py --market "$MARKET" --execute
+
+      - name: Read private KR closes into the runner
+        if: steps.selected.outputs.market != '' && steps.selected.outputs.market != 'us'
+        env:
+          MONE_BACKEND_URL: ${{ secrets.MONE_BACKEND_URL || 'https://agnas-stock-app.onrender.com' }}
+          MONE_ADMIN_SECRET: ${{ secrets.MONE_ADMIN_SECRET }}
+        run: python scripts/kis_kr_close.py hydrate
+
+      - name: Run selected market
+        if: steps.selected.outputs.market != ''
+        env:
+          MARKET: ${{ steps.selected.outputs.market }}
+        run: python scripts/run_ai_paper_supervisor.py --market "$MARKET" --execute
 
       - name: Commit paper ledger
         run: |

@@ -26,6 +26,8 @@ MUTATING_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 AUTOMATION_SECRET_ROUTES = {
     ("POST", "/api/journal/auto-capture/run"),
     ("POST", "/api/admin/sync-now"),
+    ("GET", "/api/admin/kr-close-bars"),
+    ("POST", "/api/admin/kr-close-bars"),
 }
 
 
@@ -42,6 +44,6 @@ def requires_admin_auth(method: str, path: str) -> bool:
 
 
 def allows_automation_secret(method: str, path: str) -> bool:
-    """Limit the machine credential to the two scheduled-operation routes."""
+    """Limit the machine credential to the scheduled-operation routes."""
 
     return (str(method or "").upper(), str(path or "")) in AUTOMATION_SECRET_ROUTES

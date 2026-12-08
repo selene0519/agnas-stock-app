@@ -412,16 +412,31 @@ def _safe_text(value: Any, limit: int = 135) -> str:
 
 def _lens_lines(basis: str) -> list[str]:
     lens = _report("regime_lens_candidates_kr.json")
+    close_status = _report("kr_close_ohlcv_refresh_status.json")
+    coverage = []
+    if close_status.get("date") == basis and close_status.get("source") == "KIS_KRX_CLOSE":
+        collected = int(_num(close_status.get("successCount")))
+        total = int(_num(close_status.get("targetCount")))
+        held = int(_num(close_status.get("holdingsPending")))
+        coverage.append(f"  KIS 국장 일봉 {collected}/{total}종목 · 미수집 {max(0, total - collected)}종목")
+        if held:
+            coverage.append(f"  보유 종목 중 일봉 미수집 {held}종목")
     if not basis or lens.get("asOfDate") != basis or not isinstance(lens.get("candidates"), list):
-        return ["<b>국장 렌즈</b> · 기준일에 맞는 결과 확인 대기"]
+        return ["<b>국장 렌즈</b> · 기준일에 맞는 결과 확인 대기", *coverage]
     candidates = [row for row in lens["candidates"] if isinstance(row, dict) and row.get("symbol")]
     rows = [row for row in candidates if row.get("asOfDate") == basis]
     passed = sum(row.get("calibrationGate") == "ACTIVE" for row in rows)
-    lines = [f"<b>국장 렌즈 관찰 {len(rows)}건</b> · 렌즈 자체 검증 통과 {passed}건"]
+    lines = [f"<b>국장 렌즈 관찰 {len(rows)}건</b> · 렌즈 자체 검증 통과 {passed}건", *coverage]
+    checked = (lens.get("coverage") or {}).get("currentSymbols")
     if len(candidates) != len(rows):
         lines.append(f"  종목 시세 기준일 불일치 {len(candidates) - len(rows)}건 제외")
     if not rows:
-        lines.append("  현재 렌즈의 기술 조건을 충족한 종목 없음")
+        if lens.get("status") not in (None, "OK") or checked == 0:
+            lines.append("  당일 일봉 또는 지수 데이터가 부족해 렌즈 평가 대기")
+        elif isinstance(checked, int):
+            lines.append(f"  평가 가능 {checked}종목 중 렌즈 기술 조건 충족 0종목")
+        else:
+            lines.append("  현재 렌즈의 기술 조건을 충족한 종목 없음")
     setup_reasons = {"BOTTOM_CATCH": "RSI·20일선 이격 기준 반등 탐색", "BREAKOUT": "이동평균 정배열·최근 고점 접근"}
     gate_reasons = {"ACTIVE": "최종 매수 심사는 별도", "PAPER_ONLY": "가상 검증 단계",
                     "INSUFFICIENT_SAMPLE": "자가보정 표본 부족", "SUPPRESSED_LOW_EDGE": "자가보정 수익성 기준 미달"}

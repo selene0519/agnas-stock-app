@@ -7,7 +7,7 @@ on:
     # mone-auto-accumulator 안에 묶여 있을 때 동시성 취소(cancel-in-progress)에
     # 자주 걸려 3주 넘게 정산이 멈춘 적이 있어 별도 워크플로로 분리.
     - cron: "0 23 * * 0-4"   # KST 08:00 (국장 개장 전)
-    - cron: "0 8 * * 1-5"    # KST 17:00 (국장 마감 후)
+    - cron: "15 13 * * 1-5"  # KST 22:15 (국장 종가 수집 이후)
     - cron: "0 14 * * 1-5"   # KST 23:00 (미장 개장 전후)
 
 permissions:
@@ -54,6 +54,12 @@ jobs:
           # update_self_correction_shadow imports VTJ, whose data loader requires
           # requests and python-dotenv even in settlement-only mode.
           python -m pip install "pandas>=2.2,<3" "numpy>=1.26,<3" requests python-dotenv pandas_market_calendars
+
+      - name: Read private KR closes into the runner
+        env:
+          MONE_BACKEND_URL: ${{ secrets.MONE_BACKEND_URL || 'https://agnas-stock-app.onrender.com' }}
+          MONE_ADMIN_SECRET: ${{ secrets.MONE_ADMIN_SECRET }}
+        run: python scripts/kis_kr_close.py hydrate
 
       - name: Settle pending validations
         run: |

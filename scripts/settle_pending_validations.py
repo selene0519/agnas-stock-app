@@ -13,10 +13,16 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+if __package__:
+    from .kr_close_paths import close_path, private_window_has_gaps
+else:
+    from kr_close_paths import close_path, private_window_has_gaps
 
 ROOT    = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
@@ -185,10 +191,17 @@ def _settle_from_ohlcv(market: str, symbol: str, entry: float | None, stop: floa
     """
     if entry is None or not _is_valid_symbol(symbol, market):
         return None
-    path = OHLCV_DIR / f"{market}_{_sym_norm(symbol, market)}_daily.csv"
+    path = close_path(OHLCV_DIR / f"{market}_{_sym_norm(symbol, market)}_daily.csv")
     rows = _read_csv(path)
     if not rows:
         return None
+    if market == "kr":
+        finalized = os.environ.get("MONE_PRIVATE_KR_SESSION")
+        if finalized:
+            cutoff = min(cutoff, finalized)
+        days = {str(row.get("date") or row.get("Date") or "")[:10] for row in rows}
+        if private_window_has_gaps(created[:10], cutoff, days):
+            return None
     cost = COST_PCT.get(market, COST_PCT["kr"])
     # ── 선착순 청산 ────────────────────────────────────────────────────
     # 예전엔 매 거래일을 독립 평가하고 `date > best_exec[0]`로 **덮어썼다.**
@@ -361,7 +374,12 @@ def main() -> None:
             continue
 
         # 기간 미도래
-        if due_date and due_date > TODAY:
+        finalized = os.environ.get("MONE_PRIVATE_KR_SESSION") if market == "kr" else None
+        close_pending = False
+        if finalized and finalized < due_date <= TODAY:
+            next_day = (date.fromisoformat(finalized) + timedelta(days=1)).isoformat()
+            close_pending = private_window_has_gaps(next_day, due_date, set())
+        if due_date and (due_date > TODAY or close_pending):
             updated_ledger.append(row)
             if pred_id in results_map:
                 updated_results.append(results_map[pred_id])
@@ -370,11 +388,16 @@ def main() -> None:
 
         # 검증 인덱스에서 결과 탐색
         val_index = val_index_kr if market == "kr" else val_index_us
-        found = _find_result(symbol, mode, horizon, due_date or TODAY, market, val_index)
+        cutoff = _window_cutoff(horizon, due_date or TODAY)
+        private_start = os.environ.get("MONE_PRIVATE_KR_START")
+        if market == "kr" and private_start and cutoff >= private_start:
+            # A single validation snapshot cannot verify the sequence across missing bars.
+            found = None
+        else:
+            found = _find_result(symbol, mode, horizon, due_date or TODAY, market, val_index)
 
         # 스냅샷에 그 심볼이 한 번도 안 잡혔으면(추천 리스트 이탈 등) OHLCV로 직접 재구성
         if found is None:
-            cutoff = _window_cutoff(horizon, due_date or TODAY)
             found = _settle_from_ohlcv(
                 market, symbol,
                 _num(row.get("entryPrice")), _num(row.get("stopPrice")), _num(row.get("targetPrice")),

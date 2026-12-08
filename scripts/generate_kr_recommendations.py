@@ -36,6 +36,7 @@ if _SCRIPTS_DIR not in sys.path:
     sys.path.append(_SCRIPTS_DIR)
 
 from scripts.walk_forward_backtest import TRADE_COST_PCT  # 매수수수료+매도세+슬리피지 ≈ 0.345%, 백테스트와 동일 산식 유지
+from scripts.kr_close_paths import KIS_CLOSE_SOURCE, kr_close_files
 
 OHLCV_DIR = ROOT / "data" / "market" / "ohlcv"
 
@@ -1529,7 +1530,7 @@ def _supply_score_adjust(sym: str, supply_map: dict) -> tuple[float, str]:
 def _load_ohlcv_all() -> dict[str, list[dict]]:
     """모든 KR OHLCV 파일 로드 → {symbol: rows}"""
     result: dict[str, list[dict]] = {}
-    for path in sorted(OHLCV_DIR.glob("kr_*_daily.csv")):
+    for path in kr_close_files(OHLCV_DIR):
         m = re.match(r"kr_(\w+)_daily\.csv", path.name)
         if not m:
             continue
@@ -1569,8 +1570,9 @@ def _load_excluded_symbols() -> set[str]:
 def _load_ohlcv_all_quiet() -> dict[str, list[dict]]:
     name_map = _load_name_map()
     excluded = _load_excluded_symbols()
+    private_basis = os.environ.get("MONE_PRIVATE_KR_SESSION")
     result: dict[str, list[dict]] = {}
-    for path in sorted(OHLCV_DIR.glob("kr_*_daily.csv")):
+    for path in kr_close_files(OHLCV_DIR):
         m = re.match(r"kr_(\w+)_daily\.csv", path.name)
         if not m:
             continue
@@ -1583,6 +1585,8 @@ def _load_ohlcv_all_quiet() -> dict[str, list[dict]]:
         rows = _read_csv(path)
         rows.sort(key=lambda r: str(r.get("date") or r.get("Date") or ""))
         if len(rows) >= MIN_OHLCV_ROWS:
+            if private_basis and (rows[-1].get("date") != private_basis or rows[-1].get("source") != KIS_CLOSE_SOURCE):
+                continue
             result[sym] = rows
     return result
 
@@ -1625,7 +1629,7 @@ def generate_recommendations() -> dict[str, Any]:
     print(f"[{now}] KR 추천 파일 생성 시작")
 
     ohlcv_all = _load_ohlcv_all_quiet()
-    kis_prices = _load_kis_prices()
+    kis_prices = {} if os.environ.get("MONE_PRIVATE_KR_SESSION") else _load_kis_prices()
     name_map = _load_name_map()
     regime = _load_market_regime()
     news_sentiment = _load_news_sentiment()

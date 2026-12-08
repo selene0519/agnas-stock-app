@@ -12,11 +12,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
+if __package__:
+    from .kr_close_paths import KIS_CLOSE_SOURCE, close_path, private_dir
+else:
+    from kr_close_paths import KIS_CLOSE_SOURCE, close_path, private_dir
+
 REPO = Path(__file__).resolve().parents[1]
 STOCKAPP = REPO / "data" / "stockapp"
 OHLCV_DIR = REPO / "data" / "market" / "ohlcv"
 REPORTS = REPO / "reports"
-TARGET_DATE = os.environ.get("MONE_CLOSE_DATE") or datetime.now().strftime("%Y-%m-%d")
+TARGET_DATE = (os.environ.get("MONE_CLOSE_DATE") or os.environ.get("MONE_PRIVATE_KR_SESSION")
+               or datetime.now().strftime("%Y-%m-%d"))
 
 
 def _ensure_pkg(package: str, import_name: str | None = None) -> bool:
@@ -236,13 +242,22 @@ def main() -> None:
         return
     REPORTS.mkdir(parents=True, exist_ok=True)
     OHLCV_DIR.mkdir(parents=True, exist_ok=True)
-    limit = max(0, int(os.environ.get("MONE_KR_CLOSE_OHLCV_LIMIT", "250")))
+    private = private_dir() is not None
+    limit = None if private else max(0, int(os.environ.get("MONE_KR_CLOSE_OHLCV_LIMIT", "250")))
     workers = max(1, min(int(os.environ.get("MONE_KR_CLOSE_OHLCV_WORKERS", "6")), 12))
     targets = _target_universe(limit=None)
     rows = []
 
     def process_target(target: dict) -> dict:
         symbol = target["symbol"]
+        if private:
+            cached = _read_csv(close_path(OHLCV_DIR / f"kr_{symbol}_daily.csv"))
+            day = cached[-1] if cached else {}
+            if day.get("source") == KIS_CLOSE_SOURCE and _valid_daily_bar(day):
+                return {**target, "date": TARGET_DATE, "status": "OK", "dataStatus": "NORMAL",
+                        "missingReason": "", "ohlcvSource": KIS_CLOSE_SOURCE}
+            return {**target, "date": TARGET_DATE, "status": "NO_DATA", "dataStatus": "DATA_PENDING",
+                    "missingReason": "kis_close_not_collected", "ohlcvSource": ""}
         fetched = _fetch_fdr(symbol, TARGET_DATE, TARGET_DATE)
         if _valid_daily_bar(fetched):
             _merge_daily(symbol, fetched)
@@ -251,12 +266,13 @@ def main() -> None:
 
     attempted = targets[:limit]
     if attempted:
-        _ensure_pkg("finance-datareader", "FinanceDataReader")
+        if not private:
+            _ensure_pkg("finance-datareader", "FinanceDataReader")
         with ThreadPoolExecutor(max_workers=workers) as pool:
             rows.extend(future.result() for future in as_completed([pool.submit(process_target, target) for target in attempted]))
     failed = sum(row["status"] == "NO_DATA" for row in rows)
     success = len(rows) - failed
-    for target in targets[limit:]:
+    for target in targets[len(attempted):]:
         rows.append({**target, "date": TARGET_DATE, "status": "DEFERRED", "dataStatus": "DATA_PENDING",
                      "missingReason": "individual_request_budget", "ohlcvSource": ""})
 
@@ -277,6 +293,13 @@ def main() -> None:
         "message": "KR close OHLCV collected" if success else "오늘 국장 장마감 OHLCV 원본 없음 또는 수집 실패",
         "updatedAt": datetime.now().isoformat(timespec="seconds"),
     }
+    if private:
+        status.update(
+            source=KIS_CLOSE_SOURCE,
+            firstKisSession=os.environ.get("MONE_PRIVATE_KR_START"),
+            coverageRatio=round(success / len(targets), 4) if targets else 0,
+            holdingsPending=sum(row["priority"] == 0 and row["status"] != "OK" for row in rows),
+        )
     (REPORTS / "kr_close_ohlcv_refresh_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(status, ensure_ascii=False, indent=2))
 

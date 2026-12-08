@@ -18,11 +18,14 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKEND = ROOT / "mone-web-app" / "backend"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
 from app.engine.self_correction_v2 import apply_correction_params  # noqa: E402
 from app.services import virtual_trade_journal as vtj  # noqa: E402
+from scripts.kr_close_paths import close_path  # noqa: E402
 
 
 OHLCV = ROOT / "data" / "market" / "ohlcv"
@@ -217,7 +220,7 @@ def _settlement_hash(row: dict[str, Any]) -> str:
 
 
 def _latest_ohlcv_date(ohlcv_dir: Path, market: str, symbol: str) -> str:
-    rows = _read_csv(ohlcv_dir / f"{market}_{symbol}_daily.csv")
+    rows = _read_csv(close_path(ohlcv_dir / f"{market}_{symbol}_daily.csv"))
     return max((_text(row.get("date"))[:10] for row in rows if _text(row.get("date"))), default="")
 
 

@@ -177,6 +177,13 @@ def _pg_init_schema():
             -- SUPABASE_SERVICE_KEY(service_role, RLS 우회) 사용 시 영향 없음.
             ALTER TABLE IF EXISTS holdings ENABLE ROW LEVEL SECURITY;
             ALTER TABLE IF EXISTS watchlist ENABLE ROW LEVEL SECURITY;
+            CREATE SCHEMA IF NOT EXISTS mone_private;
+            REVOKE ALL ON SCHEMA mone_private FROM PUBLIC;
+            CREATE TABLE IF NOT EXISTS mone_private.kr_close_bars (
+                session DATE PRIMARY KEY,
+                bars JSONB NOT NULL
+            );
+            REVOKE ALL ON TABLE mone_private.kr_close_bars FROM PUBLIC;
             """)
             conn.commit()
     finally:

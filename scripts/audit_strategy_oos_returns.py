@@ -18,6 +18,11 @@ import math
 from pathlib import Path
 from statistics import fmean
 
+if __package__:
+    from .kr_close_paths import close_path
+else:
+    from kr_close_paths import close_path
+
 ROOT = Path(__file__).resolve().parents[1]
 MODES = ("conservative", "balanced", "aggressive")
 # Entry deadline and holding window match the production paper journal.
@@ -142,7 +147,7 @@ def _load_signals(path: Path) -> tuple[list[Signal], Counter]:
 def _bars(root: Path, market: str, symbol: str) -> dict[str, Bar]:
     bars = {}
     path = root / "data" / "market" / "ohlcv" / f"{market}_{symbol}_daily.csv"
-    for row in _read_csv(path):
+    for row in _read_csv(close_path(path)):
         day = _day(row.get("date") or row.get("Date"))
         opening, high, low, close = (_number(row.get(key) or row.get(key.title())) for key in ("open", "high", "low", "close"))
         if day and opening and high and low and close and 0 < low <= min(opening, close) <= max(opening, close) <= high:

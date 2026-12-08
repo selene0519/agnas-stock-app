@@ -14,7 +14,13 @@ from __future__ import annotations
 import csv
 import json
 import os
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+if __package__:
+    from .kr_close_paths import close_path, private_window_has_gaps
+else:
+    from kr_close_paths import close_path, private_window_has_gaps
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COST = 0.5
@@ -24,7 +30,7 @@ LEDGER_FIELDS = ["predictionId", "captureDate", "symbol", "name", "finalScore",
 
 
 def load_ohlcv(symbol):
-    path = os.path.join(REPO, "data", "market", "ohlcv", f"kr_{symbol}_daily.csv")
+    path = close_path(Path(REPO) / "data" / "market" / "ohlcv" / f"kr_{symbol}_daily.csv")
     if not os.path.exists(path):
         return []
     out = []
@@ -47,6 +53,12 @@ def settle_one(r):
     window = int(r.get("validationWindowDays") or 10)
     if len(after) < window:
         return None  # 만기 전
+    try:
+        start = (date.fromisoformat(r["captureDate"][:10]) + timedelta(days=1)).isoformat()
+    except ValueError:
+        return None
+    if private_window_has_gaps(start, after[window - 1][0], {bar[0] for bar in after[:window]}):
+        return None
     try:
         entry, stop, target = float(r["entry"]), float(r["stop"]), float(r["target"])
     except (TypeError, ValueError):

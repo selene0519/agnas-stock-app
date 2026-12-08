@@ -25,6 +25,12 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+if __package__:
+    from .kr_close_paths import kr_close_files
+else:
+    from kr_close_paths import kr_close_files
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -112,7 +118,7 @@ def main() -> int:
         benchmark_status = "BENCHMARK_SESSION_MISMATCH"
     else:
         benchmark_status = "OK"
-    files = glob.glob(os.path.join(REPO, "data", "market", "ohlcv", "kr_*_daily.csv"))
+    files = kr_close_files(Path(REPO) / "data" / "market" / "ohlcv")
     series: dict[str, list] = {}
     stale = ahead = short_history = 0
     for f in files:

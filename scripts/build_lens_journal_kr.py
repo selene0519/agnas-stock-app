@@ -15,9 +15,14 @@ per-trade 저널로 기록한다. 이게 자가보정(Step 3)의 연료 = "AI �
 """
 from __future__ import annotations
 import csv
-import glob
 import os
 from collections import defaultdict
+from pathlib import Path
+
+if __package__:
+    from .kr_close_paths import kr_close_files
+else:
+    from kr_close_paths import kr_close_files
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -80,7 +85,7 @@ def simulate(entry, bars, target, stop, hold):
 
 
 def main() -> int:
-    files = glob.glob(os.path.join(REPO, "data", "market", "ohlcv", "kr_*_daily.csv"))
+    files = kr_close_files(Path(REPO) / "data" / "market" / "ohlcv")
     data = {}
     for f in files:
         r = load_ohlcv(f)
