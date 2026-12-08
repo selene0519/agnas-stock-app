@@ -17,7 +17,6 @@ STOCKAPP = REPO / "data" / "stockapp"
 OHLCV_DIR = REPO / "data" / "market" / "ohlcv"
 REPORTS = REPO / "reports"
 TARGET_DATE = os.environ.get("MONE_CLOSE_DATE") or datetime.now().strftime("%Y-%m-%d")
-TARGET_YYYYMMDD = TARGET_DATE.replace("-", "")
 
 
 def _ensure_pkg(package: str, import_name: str | None = None) -> bool:
@@ -138,7 +137,7 @@ def _fetch_fdr(symbol: str, start: str, end: str) -> dict | None:
         return None
     try:
         import FinanceDataReader as fdr  # type: ignore
-        df = fdr.DataReader(symbol, start, end)
+        df = fdr.DataReader(f"NAVER:{symbol}", start, end)
         if df is None or df.empty:
             return None
         df = df.reset_index()
@@ -165,33 +164,6 @@ def _fetch_fdr(symbol: str, start: str, end: str) -> dict | None:
         return None
 
 
-def _fetch_pykrx(symbol: str) -> dict | None:
-    if not _ensure_pkg("pykrx"):
-        return None
-    try:
-        from pykrx import stock  # type: ignore
-        df = stock.get_market_ohlcv_by_date(TARGET_YYYYMMDD, TARGET_YYYYMMDD, symbol)
-        if df is None or df.empty or str(df.index[-1])[:10] != TARGET_DATE:
-            return None
-        row = df.iloc[-1].to_dict()
-        return {
-            "date": TARGET_DATE,
-            "market": "kr",
-            "symbol": symbol,
-            "open": row.get("시가", ""),
-            "high": row.get("고가", ""),
-            "low": row.get("저가", ""),
-            "close": row.get("종가", ""),
-            "volume": row.get("거래량", ""),
-            "tradingValue": row.get("거래대금", ""),
-            "source": "pykrx",
-            "updatedAt": datetime.now().isoformat(timespec="seconds"),
-        }
-    except Exception as exc:
-        print(f"[WARN] pykrx {symbol} failed: {exc}")
-        return None
-
-
 def _valid_daily_bar(row: dict | None) -> bool:
     if not row or row.get("date") != TARGET_DATE:
         return False
@@ -200,27 +172,6 @@ def _valid_daily_bar(row: dict | None) -> bool:
         return False
     opening, high, low, close = values
     return low <= min(opening, close) <= max(opening, close) <= high
-
-
-def _fetch_market_close() -> dict[str, dict]:
-    if not _ensure_pkg("pykrx"):
-        return {}
-    try:
-        from pykrx import stock  # type: ignore
-        frame = stock.get_market_ohlcv_by_ticker(TARGET_YYYYMMDD, market="ALL", alternative=False)
-        rows = {}
-        for ticker, row in frame.iterrows():
-            symbol = _norm_kr_symbol(ticker)
-            bar = {"date": TARGET_DATE, "symbol": symbol, "market": "kr",
-                   "open": row.get("시가"), "high": row.get("고가"), "low": row.get("저가"), "close": row.get("종가"),
-                   "volume": row.get("거래량", ""), "tradingValue": row.get("거래대금", ""),
-                   "source": "pykrx_bulk", "updatedAt": datetime.now().isoformat(timespec="seconds")}
-            if symbol and _valid_daily_bar(bar):
-                rows[symbol] = bar
-        return rows
-    except Exception as exc:
-        print(f"[WARN] KRX market close snapshot unavailable: {type(exc).__name__}")
-        return {}
 
 
 def _merge_daily(symbol: str, new_row: dict) -> None:
@@ -288,39 +239,26 @@ def main() -> None:
     limit = max(0, int(os.environ.get("MONE_KR_CLOSE_OHLCV_LIMIT", "250")))
     workers = max(1, min(int(os.environ.get("MONE_KR_CLOSE_OHLCV_WORKERS", "6")), 12))
     targets = _target_universe(limit=None)
-    bulk_configured = bool(os.environ.get("KRX_ID") and os.environ.get("KRX_PW"))
-    bulk = _fetch_market_close() if bulk_configured else {}
     rows = []
-    pending = []
-    for target in targets:
-        row = bulk.get(target["symbol"])
-        if not row:
-            pending.append(target)
-            continue
-        _merge_daily(target["symbol"], row)
-        rows.append({**target, "date": TARGET_DATE, "status": "OK", "dataStatus": "NORMAL", "ohlcvSource": row["source"]})
-    bulk_count = len(rows)
 
     def process_target(target: dict) -> dict:
         symbol = target["symbol"]
         fetched = _fetch_fdr(symbol, TARGET_DATE, TARGET_DATE)
-        if not _valid_daily_bar(fetched):
-            fetched = _fetch_pykrx(symbol)
         if _valid_daily_bar(fetched):
             _merge_daily(symbol, fetched)
             return {**target, "date": TARGET_DATE, "status": "OK", "dataStatus": "NORMAL", "missingReason": "", "ohlcvSource": fetched.get("source")}
         return {**target, "date": TARGET_DATE, "status": "NO_DATA", "dataStatus": "DATA_PENDING", "missingReason": "close_ohlcv_not_collected", "ohlcvSource": ""}
 
-    fallback = pending[:limit]
-    if fallback:
+    attempted = targets[:limit]
+    if attempted:
         _ensure_pkg("finance-datareader", "FinanceDataReader")
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            rows.extend(future.result() for future in as_completed([pool.submit(process_target, target) for target in fallback]))
+            rows.extend(future.result() for future in as_completed([pool.submit(process_target, target) for target in attempted]))
     failed = sum(row["status"] == "NO_DATA" for row in rows)
     success = len(rows) - failed
-    for target in pending[limit:]:
+    for target in targets[limit:]:
         rows.append({**target, "date": TARGET_DATE, "status": "DEFERRED", "dataStatus": "DATA_PENDING",
-                     "missingReason": "fallback_request_budget", "ohlcvSource": ""})
+                     "missingReason": "individual_request_budget", "ohlcvSource": ""})
 
     rows.sort(key=lambda row: row.get("symbol", ""))
     _write_csv(REPORTS / "kr_close_ohlcv_coverage_audit.csv", rows, ["market", "symbol", "name", "sources", "date", "status", "dataStatus", "missingReason", "ohlcvSource"])
@@ -331,10 +269,10 @@ def main() -> None:
         "targetCount": len(targets),
         "successCount": success,
         "failedCount": failed,
-        "bulkSuccessCount": bulk_count,
-        "bulkStatus": "OK" if bulk else "NO_DATA" if bulk_configured else "KRX_CREDENTIALS_MISSING",
-        "fallbackTargetCount": len(fallback),
-        "fallbackDeferredCount": max(0, len(pending) - len(fallback)),
+        "bulkSuccessCount": 0,
+        "bulkStatus": "DISABLED",
+        "fallbackTargetCount": len(attempted),
+        "fallbackDeferredCount": len(targets) - len(attempted),
         "workers": workers,
         "message": "KR close OHLCV collected" if success else "오늘 국장 장마감 OHLCV 원본 없음 또는 수집 실패",
         "updatedAt": datetime.now().isoformat(timespec="seconds"),
