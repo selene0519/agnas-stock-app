@@ -28,6 +28,8 @@ import csv
 import json
 import statistics
 import sys
+from collections import Counter
+from math import isclose, isfinite
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -60,7 +62,8 @@ def _rows(path: Path) -> list[dict]:
 def _f(v) -> float | None:
     try:
         s = str(v or "").replace(",", "").strip()
-        return float(s) if s else None
+        number = float(s) if s else None
+        return number if number is not None and isfinite(number) else None
     except Exception:
         return None
 
@@ -74,7 +77,7 @@ def check_idempotency() -> dict:
     """재정산 dry-run에서 판정이 하나도 안 바뀌어야 한다."""
     try:
         from resettle_ledger_a_first_touch import run as resettle_run
-        s = resettle_run(apply=False)
+        s = resettle_run(apply=False, same_rule_only=True, write_audit=False)
     except Exception as exc:  # 스크립트가 없거나 깨졌으면 그것도 불안정이다
         return {"ok": False, "reason": f"재정산 실행 실패: {exc}"}
     kinds = s.get("changeKinds", {})
@@ -84,6 +87,8 @@ def check_idempotency() -> dict:
         "ok": judgment == 0 and value == 0,
         "judgmentChanges": judgment,
         "valueChanges": value,
+        "legacyRowsNotCompared": int(s.get("skipped", {}).get("otherRule", 0)),
+        "basis": "HISTORICAL_SAME_RULE_REPLAY_CURRENT_OHLCV",
         "meanBeforePct": s.get("beforeMeanPct"),
         "meanAfterPct": s.get("afterMeanPct"),
         "note": ("이미 정산된 행을 같은 규칙으로 다시 정산했을 때 값이 바뀌면 "
@@ -93,44 +98,82 @@ def check_idempotency() -> dict:
 
 def check_cross_ledger() -> dict:
     """A와 B가 같은 예측에 같은 값을 주는가."""
-    a: dict[tuple, tuple[float, str]] = {}
+    a = {}
+    duplicates_a = Counter()
     for r in _rows(LEDGER_A):
         v = _f(r.get("returnPct"))
         if v is None:
             continue
-        a[_key(r.get("market"), r.get("symbol"), r.get("mode"),
-               r.get("horizon"), r.get("createdAt"))] = (v, str(r.get("result") or ""))
+        key = _key(r.get("market"), r.get("symbol"), r.get("mode"), r.get("horizon"), r.get("createdAt"))
+        duplicates_a[key] += 1
+        a[key] = (v, r)
 
-    j: dict[tuple, str] = {}
+    j = {}
+    duplicates_b = Counter()
     for r in _rows(JOURNAL_B):
-        j.setdefault(_key(r.get("market"), r.get("symbol"), r.get("mode"), r.get("horizon"),
-                          r.get("as_of_date") or r.get("captured_at")),
-                     str(r.get("journal_id") or ""))
+        key = _key(r.get("market"), r.get("symbol"), r.get("mode"), r.get("horizon"),
+                   r.get("as_of_date") or r.get("captured_at"))
+        duplicates_b[key] += 1
+        j.setdefault(key, r)
 
-    e: dict[str, tuple[float, str]] = {}
+    e = {}
     for r in _rows(EVALS_B):
         v = _f(r.get("net_pnl_pct"))
         if v is not None:
-            e[str(r.get("journal_id") or "")] = (v, str(r.get("outcome") or ""))
+            key = str(r.get("journal_id") or "")
+            if key not in e or (r.get("evaluated_at") or "") >= (e[key][1].get("evaluated_at") or ""):
+                e[key] = (v, r)
 
-    shared = [(k, a[k], e[j[k]]) for k in a if k in j and j[k] in e]
+    shared = [(k, a[k], e[j[k]["journal_id"]], j[k]) for k in a if k in j and j[k].get("journal_id") in e]
     if not shared:
         return {"ok": True, "sharedTrades": 0,
                 "note": "공통 예측이 없어 비교하지 못했다 — 통과가 아니라 미판정이다."}
 
-    diffs = [av - bv for _, (av, _), (bv, _) in shared]
+    diffs = [av - bv for _, (av, _), (bv, _), _ in shared]
     agree = sum(1 for d in diffs if abs(d) < AGREE_TOL_PP)
     share = agree / len(diffs)
+    comparisons = Counter()
+    gross_gaps = []
+    cost_gaps = []
+    for key, (a_net, prediction), (b_net, evaluation), journal in shared:
+        if duplicates_a[key] != 1 or duplicates_b[key] != 1:
+            comparisons["ambiguousDecisionKey"] += 1
+            continue
+        plans = [(_f(prediction.get(a_name)), _f(journal.get(b_name))) for a_name, b_name in (
+            ("entryPrice", "entry_price"), ("stopPrice", "stop_price"), ("targetPrice", "target_price"),
+        )]
+        if any(not av or not bv for av, bv in plans):
+            comparisons["missingPlanPrices"] += 1
+            continue
+        if any(not isclose(av, bv, rel_tol=1e-6, abs_tol=.005) for av, bv in plans):
+            comparisons["differentPlanPrices"] += 1
+            continue
+        comparisons["sameIssuedPlan"] += 1
+        a_exit_day, b_exit_day = str(prediction.get("exitDate") or "")[:10], str(evaluation.get("exit_date") or "")[:10]
+        if a_exit_day and b_exit_day:
+            comparisons["sameExitDate" if a_exit_day == b_exit_day else "differentExitDate"] += 1
+        else:
+            comparisons["missingExitDate"] += 1
+        exit_price, b_gross = _f(prediction.get("exitPrice")), _f(evaluation.get("gross_pnl_pct"))
+        if exit_price and b_gross is not None:
+            a_nominal_gross = (exit_price / plans[0][0] - 1) * 100
+            gross_gaps.append(a_nominal_gross - b_gross)
+            cost_gaps.append((a_nominal_gross - a_net) - (b_gross - b_net))
     return {
         "ok": share >= MIN_AGREE_SHARE,
         "sharedTrades": len(shared),
         "agreeWithinPp": AGREE_TOL_PP,
         "agreeShare": round(share, 4),
         "minAgreeShare": MIN_AGREE_SHARE,
-        "meanA": round(statistics.fmean([av for _, (av, _), _ in shared]), 4),
-        "meanB": round(statistics.fmean([bv for _, _, (bv, _) in shared]), 4),
+        "meanA": round(statistics.fmean([av for _, (av, _), _, _ in shared]), 4),
+        "meanB": round(statistics.fmean([bv for _, _, (bv, _), _ in shared]), 4),
         "meanDiffPp": round(statistics.fmean(diffs), 4),
         "medianDiffPp": round(statistics.median(diffs), 4),
+        "pairedDiagnostics": {"counts": dict(comparisons), "decomposableSamePlanTrades": len(gross_gaps),
+                              "status": "COMPARABLE" if comparisons["sameIssuedPlan"] else "NO_COMPARABLE_PLANS",
+                              "meanNominalGrossGapPp": round(statistics.fmean(gross_gaps), 4) if gross_gaps else None,
+                              "meanImpliedCostGapPp": round(statistics.fmean(cost_gaps), 4) if cost_gaps else None,
+                              "ledgerAEntryBasis": "PUBLISHED_ENTRY_PRICE"},
         "note": ("같은 예측인데 값이 다르면 '엣지가 얼마인가'에 답이 두 개가 된다. "
                  "원인은 아래 ruleDivergence — 버그가 아니라 설계가 갈린 것이다."),
     }

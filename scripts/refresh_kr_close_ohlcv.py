@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import os
 import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
@@ -73,7 +74,7 @@ def _num(value: object) -> float | None:
         return None
 
 
-def _target_universe(limit: int = 200) -> list[dict]:
+def _target_universe(limit: int | None = 200) -> list[dict]:
     """Return the prioritized recommendation universe for close-price refresh.
 
     The prior collector only refreshed holdings, watchlists and yesterday's
@@ -155,7 +156,7 @@ def _fetch_fdr(symbol: str, start: str, end: str) -> dict | None:
             "low": row.get("Low", ""),
             "close": row.get("Close", ""),
             "volume": row.get("Volume", ""),
-            "tradingValue": row.get("Change", ""),
+            "tradingValue": row.get("TradingValue", ""),
             "source": "FinanceDataReader",
             "updatedAt": datetime.now().isoformat(timespec="seconds"),
         }
@@ -170,7 +171,7 @@ def _fetch_pykrx(symbol: str) -> dict | None:
     try:
         from pykrx import stock  # type: ignore
         df = stock.get_market_ohlcv_by_date(TARGET_YYYYMMDD, TARGET_YYYYMMDD, symbol)
-        if df is None or df.empty:
+        if df is None or df.empty or str(df.index[-1])[:10] != TARGET_DATE:
             return None
         row = df.iloc[-1].to_dict()
         return {
@@ -189,6 +190,37 @@ def _fetch_pykrx(symbol: str) -> dict | None:
     except Exception as exc:
         print(f"[WARN] pykrx {symbol} failed: {exc}")
         return None
+
+
+def _valid_daily_bar(row: dict | None) -> bool:
+    if not row or row.get("date") != TARGET_DATE:
+        return False
+    values = [_num(row.get(key)) for key in ("open", "high", "low", "close")]
+    if not all(value is not None and math.isfinite(value) and value > 0 for value in values):
+        return False
+    opening, high, low, close = values
+    return low <= min(opening, close) <= max(opening, close) <= high
+
+
+def _fetch_market_close() -> dict[str, dict]:
+    if not _ensure_pkg("pykrx"):
+        return {}
+    try:
+        from pykrx import stock  # type: ignore
+        frame = stock.get_market_ohlcv_by_ticker(TARGET_YYYYMMDD, market="ALL", alternative=False)
+        rows = {}
+        for ticker, row in frame.iterrows():
+            symbol = _norm_kr_symbol(ticker)
+            bar = {"date": TARGET_DATE, "symbol": symbol, "market": "kr",
+                   "open": row.get("시가"), "high": row.get("고가"), "low": row.get("저가"), "close": row.get("종가"),
+                   "volume": row.get("거래량", ""), "tradingValue": row.get("거래대금", ""),
+                   "source": "pykrx_bulk", "updatedAt": datetime.now().isoformat(timespec="seconds")}
+            if symbol and _valid_daily_bar(bar):
+                rows[symbol] = bar
+        return rows
+    except Exception as exc:
+        print(f"[WARN] KRX market close snapshot unavailable: {type(exc).__name__}")
+        return {}
 
 
 def _merge_daily(symbol: str, new_row: dict) -> None:
@@ -222,7 +254,14 @@ def main() -> None:
         target_day = datetime.strptime(TARGET_DATE, "%Y-%m-%d")
     except ValueError:
         target_day = datetime.now()
-    if target_day.weekday() >= 5:
+    last_completed = None
+    if target_day.weekday() < 5:
+        if __package__:
+            from .strategy_observation_candidates import completed_session
+        else:
+            from strategy_observation_candidates import completed_session
+        last_completed = completed_session("kr", datetime.now(timezone.utc))
+    if target_day.weekday() >= 5 or not last_completed or TARGET_DATE > last_completed:
         REPORTS.mkdir(parents=True, exist_ok=True)
         _write_csv(
             REPORTS / "kr_close_ohlcv_coverage_audit.csv",
@@ -233,7 +272,7 @@ def main() -> None:
             "status": "SKIP",
             "market": "kr",
             "date": TARGET_DATE,
-            "reason": "SKIPPED_MARKET_CLOSED",
+            "reason": "SKIPPED_MARKET_CLOSED" if target_day.weekday() >= 5 else "NO_COMPLETED_TARGET_SESSION",
             "targetCount": 0,
             "successCount": 0,
             "failedCount": 0,
@@ -246,42 +285,56 @@ def main() -> None:
         return
     REPORTS.mkdir(parents=True, exist_ok=True)
     OHLCV_DIR.mkdir(parents=True, exist_ok=True)
-    limit = int(os.environ.get("MONE_KR_CLOSE_OHLCV_LIMIT", "250"))
+    limit = max(0, int(os.environ.get("MONE_KR_CLOSE_OHLCV_LIMIT", "250")))
     workers = max(1, min(int(os.environ.get("MONE_KR_CLOSE_OHLCV_WORKERS", "6")), 12))
-    targets = _target_universe(limit=limit)
+    targets = _target_universe(limit=None)
+    bulk_configured = bool(os.environ.get("KRX_ID") and os.environ.get("KRX_PW"))
+    bulk = _fetch_market_close() if bulk_configured else {}
     rows = []
-    success = 0
-    failed = 0
-    _ensure_pkg("finance-datareader", "FinanceDataReader")
-    _ensure_pkg("pykrx")
+    pending = []
+    for target in targets:
+        row = bulk.get(target["symbol"])
+        if not row:
+            pending.append(target)
+            continue
+        _merge_daily(target["symbol"], row)
+        rows.append({**target, "date": TARGET_DATE, "status": "OK", "dataStatus": "NORMAL", "ohlcvSource": row["source"]})
+    bulk_count = len(rows)
 
     def process_target(target: dict) -> dict:
         symbol = target["symbol"]
-        fetched = _fetch_fdr(symbol, TARGET_DATE, TARGET_DATE) or _fetch_pykrx(symbol)
-        if fetched and all(_num(fetched.get(k)) is not None for k in ("open", "high", "low", "close")):
+        fetched = _fetch_fdr(symbol, TARGET_DATE, TARGET_DATE)
+        if not _valid_daily_bar(fetched):
+            fetched = _fetch_pykrx(symbol)
+        if _valid_daily_bar(fetched):
             _merge_daily(symbol, fetched)
             return {**target, "date": TARGET_DATE, "status": "OK", "dataStatus": "NORMAL", "missingReason": "", "ohlcvSource": fetched.get("source")}
         return {**target, "date": TARGET_DATE, "status": "NO_DATA", "dataStatus": "DATA_PENDING", "missingReason": "close_ohlcv_not_collected", "ohlcvSource": ""}
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(process_target, target) for target in targets]
-        for future in as_completed(futures):
-            row = future.result()
-            rows.append(row)
-            if row.get("status") == "OK":
-                success += 1
-            else:
-                failed += 1
+    fallback = pending[:limit]
+    if fallback:
+        _ensure_pkg("finance-datareader", "FinanceDataReader")
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            rows.extend(future.result() for future in as_completed([pool.submit(process_target, target) for target in fallback]))
+    failed = sum(row["status"] == "NO_DATA" for row in rows)
+    success = len(rows) - failed
+    for target in pending[limit:]:
+        rows.append({**target, "date": TARGET_DATE, "status": "DEFERRED", "dataStatus": "DATA_PENDING",
+                     "missingReason": "fallback_request_budget", "ohlcvSource": ""})
 
     rows.sort(key=lambda row: row.get("symbol", ""))
     _write_csv(REPORTS / "kr_close_ohlcv_coverage_audit.csv", rows, ["market", "symbol", "name", "sources", "date", "status", "dataStatus", "missingReason", "ohlcvSource"])
     status = {
-        "status": "OK" if success else "NO_DATA",
+        "status": "OK" if success == len(targets) and targets else "PARTIAL" if success else "NO_DATA",
         "market": "kr",
         "date": TARGET_DATE,
         "targetCount": len(targets),
         "successCount": success,
         "failedCount": failed,
+        "bulkSuccessCount": bulk_count,
+        "bulkStatus": "OK" if bulk else "NO_DATA" if bulk_configured else "KRX_CREDENTIALS_MISSING",
+        "fallbackTargetCount": len(fallback),
+        "fallbackDeferredCount": max(0, len(pending) - len(fallback)),
         "workers": workers,
         "message": "KR close OHLCV collected" if success else "오늘 국장 장마감 OHLCV 원본 없음 또는 수집 실패",
         "updatedAt": datetime.now().isoformat(timespec="seconds"),

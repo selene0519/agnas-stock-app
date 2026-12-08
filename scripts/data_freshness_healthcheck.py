@@ -322,14 +322,21 @@ def run(max_stale_days: float = 3.0) -> dict:
     else:
         idem = (ms.get("idempotency") or {})
         cross = (ms.get("crossLedger") or {})
-        if not idem.get("ok"):
+        if not idem.get("ok") and idem.get("basis") == "HISTORICAL_SAME_RULE_REPLAY_CURRENT_OHLCV":
+            add("measurement_stability", "WARN",
+                f"기존 정산을 현재 시세로 재현한 결과 판정 {idem.get('judgmentChanges')}행, "
+                f"손익 {idem.get('valueChanges')}행 차이. 최초 정산 당시 OHLCV를 보존하지 않아 원인 미확인.",
+                False)
+        elif not idem.get("ok"):
             add("measurement_stability", "ERROR",
                 f"정산이 멱등하지 않다 — 판정 {idem.get('judgmentChanges')}행 재변경", True)
         elif not cross.get("ok"):
+            paired = (cross.get("pairedDiagnostics") or {}).get("counts") or {}
             add("measurement_stability", "WARN",
                 f"두 원장 불일치 — 공통 {cross.get('sharedTrades')}건 중 "
                 f"일치 {cross.get('agreeShare')} (기준 {cross.get('minAgreeShare')}), "
-                f"평균차 {cross.get('meanDiffPp')}%p. 원인은 비용·창 설계 차이(사람 결정 필요)", False)
+                f"평균차 {cross.get('meanDiffPp')}%p. 같은 계획 {paired.get('sameIssuedPlan', '미확인')}건, "
+                f"다른 계획 {paired.get('differentPlanPrices', '미확인')}건.", False)
         else:
             add("measurement_stability", "OK",
                 f"멱등 + 두 원장 일치 {cross.get('agreeShare')}", True)

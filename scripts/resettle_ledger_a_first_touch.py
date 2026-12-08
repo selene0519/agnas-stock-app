@@ -101,7 +101,7 @@ def _win_rate(vals: list[float]) -> float:
     return round(sum(1 for v in vals if v > 0) / len(vals) * 100, 2) if vals else 0.0
 
 
-def run(apply: bool) -> dict:
+def run(apply: bool, *, same_rule_only: bool = False, write_audit: bool = True) -> dict:
     rows, fields = _read_rows()
     changes: list[dict] = []
     # 변경을 **두 종류로 나눈다.** 안 나누면 817행이 뭉뚱그려져 감사가 안 된다.
@@ -110,11 +110,14 @@ def run(apply: bool) -> dict:
     #             기록하고 있었다(비용 미차감). 정산 경로는 순수익을 쓴다.
     kinds = {"judgment": 0, "costOnly": 0}
     skipped = {"pending": 0, "noFields": 0, "noOhlcv": 0, "unchanged": 0,
-               "executionFlip": 0}
+               "executionFlip": 0, "otherRule": 0}
     before: list[float] = []
     after: list[float] = []
 
     for row in rows:
+        if same_rule_only and row.get("validationRule") != RULE_TAG:
+            skipped["otherRule"] += 1
+            continue
         old_result = str(row.get("result") or "").strip()
         old_ret = _num(row.get("returnPct"))
         if old_ret is not None:
@@ -221,6 +224,7 @@ def run(apply: bool) -> dict:
         "applied": apply,
         "ledger": str(LEDGER.relative_to(ROOT)),
         "rule": RULE_TAG,
+        "sameRuleOnly": same_rule_only,
         "totalRows": len(rows),
         "changedRows": len(changes),
         "changeKinds": kinds,
@@ -247,8 +251,9 @@ def run(apply: bool) -> dict:
             writer.writeheader()
             writer.writerows(rows)
 
-    AUDIT.parent.mkdir(parents=True, exist_ok=True)
-    AUDIT.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    if write_audit:
+        AUDIT.parent.mkdir(parents=True, exist_ok=True)
+        AUDIT.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary
 
 

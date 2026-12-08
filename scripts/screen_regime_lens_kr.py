@@ -96,27 +96,44 @@ def load_name_map() -> dict[str, str]:
 
 
 def main() -> int:
+    # Use the same completed benchmark session as the recommendation regime.
+    if __package__:
+        from .regime_kr import latest_regime
+        from .strategy_observation_candidates import completed_session
+    else:
+        from regime_kr import latest_regime
+        from strategy_observation_candidates import completed_session
+    market_regime, _label, detail = latest_regime(REPO)
+    latest_date = detail.get("asOf")
+    expected_date = completed_session("kr", datetime.now(timezone.utc))
+    if not latest_date or not expected_date:
+        benchmark_status = "BENCHMARK_UNAVAILABLE"
+    elif latest_date != expected_date:
+        benchmark_status = "BENCHMARK_SESSION_MISMATCH"
+    else:
+        benchmark_status = "OK"
     files = glob.glob(os.path.join(REPO, "data", "market", "ohlcv", "kr_*_daily.csv"))
     series: dict[str, list] = {}
+    stale = ahead = short_history = 0
     for f in files:
+        sym = os.path.basename(f).removeprefix("kr_").removesuffix("_daily.csv")
+        if len(sym) != 6 or not sym.isdecimal():
+            continue
         r = load_ohlcv(f)
-        if len(r) > MA_TREND + 15:
-            sym = os.path.basename(f).split("kr_")[1].split("_")[0]
+        if len(r) <= MA_TREND + 15:
+            short_history += 1
+        elif latest_date and r[-1][0] < latest_date:
+            stale += 1
+        elif latest_date and r[-1][0] > latest_date:
+            ahead += 1
+        elif benchmark_status == "OK":
             series[sym] = r
-    if not series:
-        print("no OHLCV data found", file=sys.stderr)
-        return 1
-
-    latest_date = max(r[-1][0] for r in series.values())
-    # 통일 레짐 — 메인 엔진과 동일한 KOSPI 기준(regime_kr). breadth는 참고 표시용.
-    from regime_kr import latest_regime
-    market_regime, _label, _rdetail = latest_regime(REPO)
+    if benchmark_status == "OK" and not series:
+        benchmark_status = "NO_CURRENT_SYMBOLS"
     above = total = 0
     for r in series.values():
         cl = [x[4] for x in r]
         i = len(r) - 1
-        if r[i][0] != latest_date:
-            continue
         m = sma(cl, MA_TREND, i)
         if m is None:
             continue
@@ -210,6 +227,7 @@ def main() -> int:
     report = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "asOfDate": latest_date,
+        "status": benchmark_status,
         "market": "kr",
         "marketRegime": market_regime,
         "breadthAboveMa60": round(breadth, 3),
@@ -218,6 +236,8 @@ def main() -> int:
         "selfCalibrated": bool(calib),
         "liveSamplesTotal": live_samples_total,
         "universeSize": len(series),
+        "coverage": {"expectedSession": expected_date, "currentSymbols": len(series), "staleSymbols": stale,
+                     "symbolsAheadOfBenchmark": ahead, "insufficientHistory": short_history},
         "candidateCount": len(candidates),
         "actionableCount": sum(1 for x in candidates if x["actionable"]),
         "disclaimer": "생존편향(현상장 glob만)로 백테스트 낙관. actionable(ACTIVE)만 자가보정 통과 — 실사이징은 라이브 VTJ forward 검증 후.",
@@ -237,7 +257,7 @@ def main() -> int:
             f"{x['stop']:9.0f}{x['target']:9.0f}{(x['rrRatio'] or 0):5.1f}{x['distMa20Pct']:+6.1f}%"
             f"{x['calibrationGate']:>20s}{x['sizeMultiplier']:6.2f}"
         )
-    return 0
+    return 0 if report["status"] == "OK" else 1
 
 
 if __name__ == "__main__":
