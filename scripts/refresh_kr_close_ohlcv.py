@@ -288,7 +288,8 @@ def main() -> None:
     limit = max(0, int(os.environ.get("MONE_KR_CLOSE_OHLCV_LIMIT", "250")))
     workers = max(1, min(int(os.environ.get("MONE_KR_CLOSE_OHLCV_WORKERS", "6")), 12))
     targets = _target_universe(limit=None)
-    bulk = _fetch_market_close()
+    bulk_configured = bool(os.environ.get("KRX_ID") and os.environ.get("KRX_PW"))
+    bulk = _fetch_market_close() if bulk_configured else {}
     rows = []
     pending = []
     for target in targets:
@@ -331,6 +332,7 @@ def main() -> None:
         "successCount": success,
         "failedCount": failed,
         "bulkSuccessCount": bulk_count,
+        "bulkStatus": "OK" if bulk else "NO_DATA" if bulk_configured else "KRX_CREDENTIALS_MISSING",
         "fallbackTargetCount": len(fallback),
         "fallbackDeferredCount": max(0, len(pending) - len(fallback)),
         "workers": workers,

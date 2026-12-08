@@ -500,7 +500,10 @@ jobs:
       - name: Refresh completed benchmark sessions before recommendation generation
         run: python scripts/fetch_benchmark_data.py || echo "::warning::Benchmark refresh incomplete"
 
-      - name: Generate KR recommendations from OHLCV
+      - name: Refresh KR closes for the recommendation universe
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}
+          KRX_PW: ${{ secrets.KRX_PW }}
         run: |
           set +e
           if [ -f scripts/refresh_kr_close_ohlcv.py ]; then
@@ -509,6 +512,11 @@ jobs:
           else
             echo "scripts/refresh_kr_close_ohlcv.py not found; skip KR OHLCV refresh."
           fi
+          set -e
+
+      - name: Generate KR recommendations from OHLCV
+        run: |
+          set +e
           python scripts/generate_kr_recommendations.py
           code=$?
           echo "generate_kr_recommendations: exit ${code}"
