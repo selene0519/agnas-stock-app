@@ -197,8 +197,18 @@ def run(markets: tuple[str, ...], force: bool = False) -> dict:
                     if ids is None and not (payload.get("observationFallback") or payload.get("status") == "NO_DATA"):
                         raise RuntimeError("추천 원장 저장 확인값 없음")
                     expected_by_combo[label] = set(ids or [])
+                    actionable = {
+                        str(item["symbol"]).strip().upper(): {
+                            name: item.get(name) for name in ("generatedAt", "entry", "stop", "target")
+                        }
+                        for item in items
+                        if item.get("symbol") and item.get("sourceStatus") == "MATCH"
+                        and item.get("publicTradeStatus") == "TRADE_CANDIDATE"
+                        and (item.get("executionPlan") or {}).get("status") == "READY"
+                    }
                     steps.append({"combo": label, "status": "OK", "items": len(items),
-                                  "eligible": len(expected_by_combo[label])})
+                                  "eligible": len(expected_by_combo[label]), "actionableSymbols": sorted(actionable),
+                                  "actionablePlans": actionable})
                 except Exception as exc:  # 한 조합 실패가 나머지를 막지 않게
                     steps.append({"combo": label, "status": "ERROR", "error": f"{type(exc).__name__}: {exc}"})
 

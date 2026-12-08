@@ -64,6 +64,7 @@ from scripts.generate_kr_recommendations import (
     setup_score, recommendation_bucket, momentum_continuation_score,
 )
 import csv, json, math, os, re
+from collections import Counter
 from datetime import date, datetime, timezone
 from typing import Any
 
@@ -516,6 +517,7 @@ def generate_us_recommendations() -> dict[str, Any]:
         c["ind"]["sectorLeadGap"] = round(sector_avg - own_mom, 2) if sector_avg is not None and own_mom is not None else None
 
     results: dict[str, int] = {}
+    filter_stages: dict[str, dict[str, int]] = {}
     ev_filtered = 0
     REPORTS.mkdir(parents=True, exist_ok=True)
 
@@ -525,10 +527,12 @@ def generate_us_recommendations() -> dict[str, Any]:
                 _write_csv(REPORTS / f"mone_v36_final_recommendations_us_{mode}_{horizon}.csv", [], force=True)
                 _write_csv(REPORTS / f"mone_v36_final_trade_validation_us_{mode}_{horizon}.csv", [], force=True)
                 results[f"{mode}_{horizon}"] = 0
+                filter_stages[f"{mode}_{horizon}"] = {"MARKET_MODE_DISABLED": len(all_scored)}
             print(f"  [US {mode:12s}] 약세장으로 비활성화")
             continue
 
         for horizon in HORIZONS:
+            stages = Counter()
             rows_out: list[dict] = []
             scored_combo: list[tuple[float, float, dict]] = []
             for c in all_scored:
@@ -549,12 +553,14 @@ def generate_us_recommendations() -> dict[str, Any]:
                 if count >= top_n_effective:
                     break
                 if adj_score < min_score_global:
+                    stages["REGIME_SCORE_FLOOR"] += 1
                     continue
                 sym = c["symbol"]
                 current = c["current"]
                 ind = c["ind"]
                 primary_mode, primary_horizon, profile_reason = _primary_profile(ind)
                 if (mode, horizon) != (primary_mode, primary_horizon):
+                    stages["PROFILE_MISMATCH"] += 1
                     continue
 
                 # ── 8중 필터 (v3: 정확도 최적화) — passes_us_quality_filters()로 분리됨
@@ -566,10 +572,11 @@ def generate_us_recommendations() -> dict[str, Any]:
                 _ma_full_align = bool(_ma5 and _ma20 and _ma60 and _ma5 > _ma20 > _ma60)
                 _sec_us = c.get("sector", "Unknown") or "Unknown"
 
-                _passed, _ = passes_us_quality_filters(
+                _passed, rejected_by = passes_us_quality_filters(
                     ind, _sec_us, mode, horizon, _sector_counts_us, _MAX_PER_SECTOR_US, _FACTOR_ADJ_US,
                 )
                 if not _passed:
+                    stages[rejected_by] += 1
                     continue
 
                 entry, stop, target, ev, decision, wr_prob, wr_samples, wr_measured = _price_band(
@@ -582,6 +589,7 @@ def generate_us_recommendations() -> dict[str, Any]:
                 if ev is not None and ev < 0:
                     if mode == "conservative":
                         ev_filtered += 1
+                        stages["NEGATIVE_EV"] += 1
                         continue
                     decision = "기다림"
 
@@ -804,6 +812,8 @@ def generate_us_recommendations() -> dict[str, Any]:
             out_path = REPORTS / f"mone_v36_final_recommendations_us_{mode}_{horizon}.csv"
             _write_csv(out_path, rows_out, force=_write_force)
             results[key] = len(rows_out)
+            filter_stages[key] = {**stages, "PUBLISHED": len(rows_out),
+                                  "NOT_REACHED_AFTER_LIMIT": len(scored_combo) - len(rows_out) - sum(stages.values())}
             print(f"  [US {mode:12s}/{horizon:5s}] {len(rows_out):2d}종목 → {out_path.name}")
 
             tv_path = REPORTS / f"mone_v36_final_trade_validation_us_{mode}_{horizon}.csv"
@@ -819,6 +829,7 @@ def generate_us_recommendations() -> dict[str, Any]:
         "marketRegime": regime,
         "evFiltered": ev_filtered,
         "results": results,
+        "filterStages": filter_stages,
     }
     (REPORTS / "us_recommendation_gen_status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8"

@@ -58,3 +58,20 @@ def test_net_pnl_drives_capital_curve_without_readding_costs() -> None:
     assert result["nav"] == pytest.approx(99.0)
     assert result["totalReturnPct"] == pytest.approx(-1.0)
     assert result["maxDrawdownPct"] == pytest.approx(1.0)
+
+
+def test_daily_drawdown_sees_unrealized_losses_and_flags_missing_prices(monkeypatch) -> None:
+    a, b, c = "2026-01-05", "2026-01-06", "2026-01-07"
+    prices = {("kr", "KOSPI"): {a: 100.0, b: 100.0, c: 100.0},
+              ("kr", "ONE"): {a: 100.0, b: 75.0, c: 100.0}}
+    monkeypatch.setattr(sleeve, "_closes", lambda market, symbol: prices[market, symbol])
+    trade = {**_trade("ONE", a, c, 0.0), "fill_price": 100.0}
+    result = sleeve._simulate([trade], mark_daily=True)
+    assert result["maxDrawdownPct"] == 0
+    assert result["dailyMarkedMaxDrawdownPct"] == pytest.approx(2.5)
+    assert result["valuationStatus"] == "OK"
+
+    prices["kr", "ONE"].pop(b)
+    incomplete = sleeve._simulate([trade], mark_daily=True)
+    assert incomplete["missingPositionMarks"] == 1
+    assert incomplete["dailyMarkedMaxDrawdownPct"] is None

@@ -5,7 +5,7 @@ import csv
 import json
 import math
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -207,14 +207,27 @@ def _fetch(bm: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
 
 
 def main() -> int:
+    if __package__:
+        from .strategy_observation_candidates import completed_session
+    else:
+        from strategy_observation_candidates import completed_session
     results: list[dict[str, Any]] = []
     critical_failures = 0
+    now = datetime.now(timezone.utc)
+    last_completed = {market: completed_session(market, now) for market in ("kr", "us")}
     for bm in BENCHMARKS:
         symbol, market = str(bm["symbol"]), str(bm["market"])
         output = OHLCV_DIR / f"{market}_{symbol}_daily.csv"
         print(f"Fetching {symbol} ({bm['ticker']})...")
         existing, removed_invalid = _read_existing(output)
         fetched, source = _fetch(bm)
+        if market in last_completed:
+            cutoff = last_completed[market]
+            if cutoff is None:
+                fetched = []
+            else:
+                fetched = [row for row in fetched if row["date"] <= cutoff]
+                existing = [row for row in existing if row["date"] <= cutoff]
         merged = _merge_recent(existing, fetched) if fetched else existing
         ok = bool(fetched and merged and _valid_bar(merged[-1]))
         if ok:
@@ -227,6 +240,7 @@ def main() -> int:
         results.append({
             "symbol": symbol, "market": market, "rows": len(merged), "fetchedRows": len(fetched),
             "latestDate": merged[-1]["date"] if merged else None, "source": source,
+            "expectedCompletedDate": last_completed.get(market),
             "removedInvalidRows": removed_invalid, "critical": critical, "ok": ok,
         })
 

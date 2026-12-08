@@ -8,6 +8,7 @@ predictions.csv에 의존하지 않음 → GitHub Actions에서 매일 신선한
 from __future__ import annotations
 
 import csv
+from collections import Counter
 import json
 import math
 import os
@@ -1693,6 +1694,7 @@ def generate_recommendations() -> dict[str, Any]:
         c["ind"]["sectorLeadGap"] = round(sector_avg - own_mom, 2) if sector_avg is not None and own_mom is not None else None
 
     results: dict[str, int] = {}
+    filter_stages: dict[str, dict[str, int]] = {}
     ev_filtered = 0
     regime_filtered = 0
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -1707,10 +1709,12 @@ def generate_recommendations() -> dict[str, Any]:
                 tv_path = REPORTS / f"mone_v36_final_trade_validation_kr_{mode}_{horizon}.csv"
                 _write_csv(tv_path, [], force=True)
                 results[f"{mode}_{horizon}"] = 0
+                filter_stages[f"{mode}_{horizon}"] = {"MARKET_MODE_DISABLED": len(all_scored)}
             print(f"  [{mode:12s}] 약세장으로 비활성화")
             continue
 
         for horizon in HORIZONS:
+            stages = Counter()
             rows_out: list[dict] = []
             scored_combo: list[tuple[float, dict]] = []
             for c in all_scored:
@@ -1735,6 +1739,7 @@ def generate_recommendations() -> dict[str, Any]:
                 # 최소 점수 필터 (레짐별)
                 if adj_score < min_score_global:
                     regime_filtered += 1
+                    stages["REGIME_SCORE_FLOOR"] += 1
                     continue
 
                 sym = c["symbol"]
@@ -1742,6 +1747,7 @@ def generate_recommendations() -> dict[str, Any]:
                 ind = c["ind"]
                 primary_mode, primary_horizon, profile_reason = _primary_profile(ind)
                 if (mode, horizon) != (primary_mode, primary_horizon):
+                    stages["PROFILE_MISMATCH"] += 1
                     continue
 
                 # ── 7중 필터 (v3: 정확도 최적화) ──────────────────────────
@@ -1758,6 +1764,7 @@ def generate_recommendations() -> dict[str, Any]:
                 _ma_partial = (_ma5 and _ma20 and _ma5 > _ma20 and
                                _ma60 and _ma20 > _ma60 * 0.90)  # MA20이 MA60의 90% 이상
                 if not (_ma_full_align or _ma_partial):
+                    stages["MA_TREND"] += 1
                     continue
 
                 # 필터 B: RSI 구간 — mode별 차등 (완화)
@@ -1766,12 +1773,14 @@ def generate_recommendations() -> dict[str, Any]:
                 # 팩터 회귀 기반 조정값 적용 (factor_filter_adjuster.py 생성)
                 _rsi_hi = float(_FACTOR_ADJ.get(f"rsi_upper_{mode}", _rsi_hi_default))
                 if _rsi is None or not (_rsi_lo <= _rsi <= _rsi_hi):
+                    stages["RSI_RANGE"] += 1
                     continue
 
                 # 필터 C: 거래량 — mode별 최소 비율 (당일 제외 VR 기준)
                 _min_vr_default = {"conservative": 0.7, "balanced": 0.5, "aggressive": 0.3}.get(mode, 0.5)
                 _min_vr = float(_FACTOR_ADJ.get(f"min_vr_{mode}", _min_vr_default))
                 if _vr is None or _vr < _min_vr:
+                    stages["VOLUME"] += 1
                     continue
 
                 # 필터 D: 이격도 — horizon별 허용 범위
@@ -1779,6 +1788,7 @@ def generate_recommendations() -> dict[str, Any]:
                 _d20_max = float(_FACTOR_ADJ.get(f"d20_max_{horizon}", _d20_max_default))
                 _d20_min = {"short": -12, "swing": -18, "mid": -22}.get(horizon, -18)
                 if _d20 is None or _d20 > _d20_max or _d20 < _d20_min:
+                    stages["MA20_DISTANCE"] += 1
                     continue
 
                 # 필터 E: 손익비 — horizon별 ATR 배수로 계산
@@ -1787,21 +1797,25 @@ def generate_recommendations() -> dict[str, Any]:
                 if _atr14 and _atr14 > 0 and current > 0:
                     _pre_rr = _tgt_mult_e / _stop_mult_e  # RR = target_mult/stop_mult (항상 2.0+)
                     if _pre_rr < 2.0:
+                        stages["RISK_REWARD"] += 1
                         continue
 
                 # 필터 F: 양봉 품질 — 최근 5일 중 최소 비율 (하락 추세 종목 제거)
                 _min_bull = {"conservative": 0.4, "balanced": 0.4, "aggressive": 0.2}.get(mode, 0.4)
                 if _bull5 < _min_bull:
+                    stages["BULL_CANDLE_QUALITY"] += 1
                     continue
 
                 # 필터 G: 과도한 갭업 제거 (추격 방지)
                 _gap = ind.get("gapUpPct")
                 if _gap and _gap >= 12.0:
+                    stages["GAP_CHASE_RISK"] += 1
                     continue
 
                 # 필터 H: 섹터 다양성 — 같은 섹터 최대 _MAX_PER_SECTOR 종목
                 _sec = sector_map.get(sym, sector_map.get(sym.lstrip("0"), "Unknown")) or "Unknown"
                 if _sector_counts.get(_sec, 0) >= _MAX_PER_SECTOR:
+                    stages["SECTOR_LIMIT"] += 1
                     continue
                 # ─────────────────────────────────────────────────────────
 
@@ -1813,6 +1827,7 @@ def generate_recommendations() -> dict[str, Any]:
                 if ev is not None and ev < 0:
                     if mode == "conservative":
                         ev_filtered += 1
+                        stages["NEGATIVE_EV"] += 1
                         continue
                     decision = "기다림"
 
@@ -2092,6 +2107,8 @@ def generate_recommendations() -> dict[str, Any]:
             out_path = REPORTS / f"mone_v36_final_recommendations_kr_{mode}_{horizon}.csv"
             _write_csv(out_path, rows_out, force=_write_force)
             results[key] = len(rows_out)
+            filter_stages[key] = {**stages, "PUBLISHED": len(rows_out),
+                                  "NOT_REACHED_AFTER_LIMIT": len(scored_combo) - len(rows_out) - sum(stages.values())}
             print(f"  [{mode:12s}/{horizon:5s}] {len(rows_out):2d}종목 → {out_path.name}")
 
             # trade_validation 파일도 생성
@@ -2114,6 +2131,7 @@ def generate_recommendations() -> dict[str, Any]:
         "evFiltered": ev_filtered,
         "regimeFiltered": regime_filtered,
         "results": results,
+        "filterStages": filter_stages,
     }
     (REPORTS / "kr_recommendation_gen_status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8"

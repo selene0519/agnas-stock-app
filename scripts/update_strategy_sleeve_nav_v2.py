@@ -14,6 +14,8 @@ import hashlib
 import json
 from collections import defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
+from math import isfinite
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +32,7 @@ PLAN_ONLY_SESSIONS = {"PREMARKET_PLAN", "INTRADAY_CHECK"}
 LEGACY_FINGERPRINT = "LEGACY_UNFINGERPRINTED"
 START_NAV = 100.0
 POSITION_FRACTION = 0.10
+BENCHMARKS = {"kr": "KOSPI", "us": "SPY"}
 
 
 def _read_csv(path: Path) -> list[dict[str, str]]:
@@ -120,7 +123,67 @@ def _dedupe_within_sleeve(rows: list[dict[str, Any]]) -> tuple[list[dict[str, An
     return list(selected.values()), len(rows) - len(selected)
 
 
-def _simulate(trades: list[dict[str, Any]]) -> dict[str, Any]:
+@lru_cache(maxsize=512)
+def _closes(market: str, symbol: str) -> dict[str, float]:
+    if not symbol or not symbol.replace("-", "").replace(".", "").isalnum():
+        return {}
+    closes = {}
+    for row in _read_csv(ROOT / "data" / "market" / "ohlcv" / f"{market}_{symbol}_daily.csv"):
+        close = _num(row.get("close") or row.get("Close"))
+        day = _text(row.get("date") or row.get("Date"))[:10]
+        if day and close and close > 0 and isfinite(close):
+            closes[day] = close
+    return closes
+
+
+def _daily_valuation(executed: list[tuple[float, dict]]) -> dict:
+    if not executed:
+        return {"valuationStatus": "NO_TRADES", "dailyMarkedMaxDrawdownPct": None, "dailyCurve": []}
+    events = defaultdict(list)
+    for index, (amount, trade) in enumerate(executed):
+        events[trade["fill_date"][:10]].append((0, index, amount, trade))
+        events[trade["exit_date"][:10]].append((1, index, amount, trade))
+    first, last = min(events), max(events)
+    markets = {_text(trade.get("market")).lower() for _, trade in executed}
+    sessions = {market: _closes(market, BENCHMARKS.get(market, "")) for market in markets}
+    days = sorted(set(events) | {day for closes in sessions.values() for day in closes if first <= day <= last})
+    missing_calendars = sorted(market for market, dates in sessions.items() if not dates
+                               or max(dates) < max(trade["exit_date"][:10] for _, trade in executed
+                                                   if _text(trade.get("market")).lower() == market)
+                               or min(dates) > min(trade["fill_date"][:10] for _, trade in executed
+                                                   if _text(trade.get("market")).lower() == market))
+    cash = START_NAV
+    held = {}
+    curve = []
+    missing_marks = 0
+    for day in days:
+        for event, key, amount, trade in sorted(events.get(day, []), key=lambda item: (item[0], item[1])):
+            if event == 0:
+                cash -= amount
+                held[key] = (amount, trade, None)
+            else:
+                held.pop(key)
+                cash += amount * (1 + trade["net_pnl_pct"] / 100)
+        marks = []
+        for key, (amount, trade, previous) in held.items():
+            market, symbol = _text(trade.get("market")).lower(), _text(trade.get("symbol")).upper()
+            close = (_closes(market, symbol).get(day) if day in sessions[market]
+                     or day == trade["fill_date"][:10] else previous)
+            fill = _num(trade.get("fill_price"))
+            if not close or not fill or fill <= 0 or not isfinite(fill):
+                missing_marks += 1
+                continue
+            held[key] = (amount, trade, close)
+            marks.append(amount * close / fill)
+        if len(marks) == len(held):
+            curve.append({"date": day, "nav": round(cash + sum(marks), 4)})
+    complete = not missing_marks and not missing_calendars
+    return {"valuationStatus": "OK" if complete else "INCOMPLETE", "dailyCurve": curve,
+            "missingPositionMarks": missing_marks, "missingCalendars": missing_calendars,
+            "dailyMarkedMaxDrawdownPct": _max_drawdown(curve) if complete else None}
+
+
+def _simulate(trades: list[dict[str, Any]], *, mark_daily: bool = False) -> dict[str, Any]:
     events: list[tuple[str, int, float, str, dict[str, Any]]] = []
     for index, trade in enumerate(trades):
         trade_id = f"{_text(trade.get('journal_id'))}:{index}"
@@ -140,6 +203,7 @@ def _simulate(trades: list[dict[str, Any]]) -> dict[str, Any]:
     dollar_losses = 0.0
     capacity_rejected = 0
     max_invested_pct = 0.0
+    executed = []
 
     for event_date, event_type, _rank, trade_id, trade in events:
         if event_type == 0:
@@ -150,6 +214,7 @@ def _simulate(trades: list[dict[str, Any]]) -> dict[str, Any]:
                 continue
             cash -= allocation
             open_positions[trade_id] = {"allocated": allocation, "trade": trade}
+            executed.append((allocation, trade))
         else:
             position = open_positions.pop(trade_id, None)
             if position is None:
@@ -199,6 +264,7 @@ def _simulate(trades: list[dict[str, Any]]) -> dict[str, Any]:
         "maxDrawdownPct": _max_drawdown(curve),
         "maxInvestedPct": round(max_invested_pct, 4),
         "curve": curve,
+        **(_daily_valuation(executed) if mark_daily else {}),
     }
 
 
@@ -238,17 +304,22 @@ def build() -> dict[str, Any]:
             continue
         grouped[f"{mode}_{horizon}"].append({**journal_row, **evaluation, "net_pnl_pct": net_pnl})
 
-    sleeves: dict[str, dict[str, Any]] = {}
-    for mode in MODES:
-        for horizon in HORIZONS:
-            key = f"{mode}_{horizon}"
-            cohort, fingerprint = _select_latest_fingerprint(grouped.get(key, []))
-            deduped, duplicates = _dedupe_within_sleeve(cohort)
-            sleeve = _simulate(deduped)
-            sleeve["strategyFingerprint"] = fingerprint
-            sleeve["duplicateDecisionRowsRemoved"] = duplicates
-            sleeve["distinctSignalDates"] = len({_text(row.get("as_of_date"))[:10] for row in deduped})
-            sleeves[key] = sleeve
+    def summarize(market: str | None = None) -> dict:
+        sleeves = {}
+        for mode in MODES:
+            for horizon in HORIZONS:
+                key = f"{mode}_{horizon}"
+                rows = [row for row in grouped.get(key, []) if not market or _text(row.get("market")).lower() == market]
+                cohort, fingerprint = _select_latest_fingerprint(rows)
+                deduped, duplicates = _dedupe_within_sleeve(cohort)
+                sleeve = _simulate(deduped, mark_daily=True)
+                sleeve["strategyFingerprint"] = fingerprint
+                sleeve["duplicateDecisionRowsRemoved"] = duplicates
+                sleeve["distinctSignalDates"] = len({_text(row.get("as_of_date"))[:10] for row in deduped})
+                sleeves[key] = sleeve
+        return sleeves
+
+    sleeves = summarize()
 
     ranking = sorted(
         [key for key, sleeve in sleeves.items() if sleeve["trades"] > 0],
@@ -270,10 +341,13 @@ def build() -> dict[str, Any]:
             "actualFillAndExitDatesRequired": True,
             "cohortPolicy": "LATEST_FINGERPRINT_PER_SLEEVE",
             "sameDayEntryPriority": "HIGHEST_FINAL_RANK_SCORE_FIRST",
+            "maxDrawdownPctBasis": "REALIZED_EVENT_CURVE",
+            "dailyMarkedMaxDrawdownPctBasis": "SESSION_CLOSES_FOR_EVALUATED_FORWARD_FILLS",
         },
         "dataQuality": {"excluded": dict(excluded)},
         "ranking": ranking,
         "sleeves": sleeves,
+        "byMarket": {market: summarize(market) for market in BENCHMARKS},
     }
 
 

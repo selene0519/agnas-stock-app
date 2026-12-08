@@ -63,3 +63,29 @@ def test_healthcheck_watches_measurement_stability() -> None:
     idx = s.index("measurement_stability")
     block = s[idx:idx + 1400]
     assert "정산이 멱등하지 않다" in block
+
+
+def test_cross_ledger_does_not_attribute_different_plans_to_cost(monkeypatch):
+    from scripts import check_measurement_stability as measurement
+
+    prediction = {"market": "kr", "symbol": "005930", "mode": "balanced", "horizon": "short",
+                  "createdAt": "2026-12-01", "entryPrice": "100", "stopPrice": "95",
+                  "targetPrice": "110", "exitPrice": "110", "returnPct": "9.9", "exitDate": "2026-12-03"}
+    journal = {**prediction, "as_of_date": "2026-12-01", "journal_id": "one",
+               "entry_price": "100", "stop_price": "95", "target_price": "111"}
+    evaluation = {"journal_id": "one", "exit_date": "2026-12-03",
+                  "gross_pnl_pct": "10", "net_pnl_pct": "9.6"}
+    rows = {measurement.LEDGER_A: [prediction], measurement.JOURNAL_B: [journal],
+            measurement.EVALS_B: [evaluation]}
+    monkeypatch.setattr(measurement, "_rows", rows.get)
+
+    mismatch = measurement.check_cross_ledger()["pairedDiagnostics"]
+    assert mismatch["status"] == "NO_COMPARABLE_PLANS"
+    assert mismatch["counts"] == {"differentPlanPrices": 1}
+    assert mismatch["meanImpliedCostGapPp"] is None
+
+    journal["target_price"] = "110"
+    comparable = measurement.check_cross_ledger()["pairedDiagnostics"]
+    assert comparable["counts"] == {"sameIssuedPlan": 1, "sameExitDate": 1}
+    assert comparable["meanNominalGrossGapPp"] == 0
+    assert comparable["meanImpliedCostGapPp"] == -.3

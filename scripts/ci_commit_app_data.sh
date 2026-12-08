@@ -92,6 +92,9 @@ stage_app_data() {
   # 버려지고 있었다. 정산(mone-settle-validations)만 stage 하고 있었음.
   git add reports/virtual_prediction_ledger.csv reports/recommendation_capture_status.json 2>/dev/null || true
   git add reports/data_freshness_status.json 2>/dev/null || true
+  for path in reports/strategy_forward_timing_status.json reports/strategy_forward_timing_ledger.json; do
+    if [ -f "$path" ]; then git add -- "$path"; fi
+  done
   git add reports/factor_attribution.json 2>/dev/null || true
   # kelly_position_sizes.json 은 개인 보유 기반이라 커밋 제외(.gitignore).
   git add reports/factor_based_filter_adjustments.json 2>/dev/null || true
