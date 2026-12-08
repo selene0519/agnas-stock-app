@@ -16,6 +16,13 @@ lens_prediction_ledger_kr.csv 의 PENDING 예측 중 검증창(validationWindowD
 from __future__ import annotations
 import csv
 import os
+from datetime import date, timedelta
+from pathlib import Path
+
+if __package__:
+    from .kr_close_paths import close_path, private_window_has_gaps
+else:
+    from kr_close_paths import close_path, private_window_has_gaps
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COST = 0.5
@@ -33,7 +40,7 @@ JOURNAL_FIELDS = [
 
 
 def load_ohlcv(symbol: str):
-    path = os.path.join(REPO, "data", "market", "ohlcv", f"kr_{symbol}_daily.csv")
+    path = close_path(Path(REPO) / "data" / "market" / "ohlcv" / f"kr_{symbol}_daily.csv")
     if not os.path.exists(path):
         return []
     out = []
@@ -61,6 +68,12 @@ def settle_one(row: dict):
     if len(after) < window:
         return (False, None, None, None, None, None)  # 아직 만기 전
     try:
+        start = (date.fromisoformat(cap[:10]) + timedelta(days=1)).isoformat()
+    except ValueError:
+        return (False, None, None, None, None, None)
+    if private_window_has_gaps(start, after[window - 1][0], {bar[0] for bar in after[:window]}):
+        return (False, None, None, None, None, None)
+    try:
         entry = float(row["entry"]); stop = float(row["stop"]); target = float(row["target"])
     except (TypeError, ValueError):
         return (False, None, None, None, None, None)
@@ -74,7 +87,7 @@ def settle_one(row: dict):
         if hit_t:
             gross = (target / entry - 1) * 100; exit_date = after[k][0]; held = k + 1; break
     if gross is None:
-        gross = (after[window - 1][3] / entry - 1) * 100
+        gross = (after[window - 1][4] / entry - 1) * 100
     net = gross - COST
     return (True, round(gross, 3), round(net, 3), "WIN" if net > 0 else "LOSS", held, exit_date)
 

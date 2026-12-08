@@ -13,7 +13,7 @@ def test_lens_excludes_stale_future_and_index_bars(tmp_path, monkeypatch):
     bars = {"000001": current, "000002": current[:-1],
             "000003": current + [("2026-12-08", 177, 181, 176, 180)], "KOSPI": current}
     monkeypatch.setattr(lens, "REPO", str(tmp_path))
-    monkeypatch.setattr(lens.glob, "glob", lambda _pattern: [f"kr_{s}_daily.csv" for s in bars])
+    monkeypatch.setattr(lens, "kr_close_files", lambda _directory: [f"kr_{s}_daily.csv" for s in bars])
     monkeypatch.setattr(lens, "load_ohlcv", lambda path: bars[path.split("_")[1]])
     monkeypatch.setattr(lens, "load_name_map", dict)
     monkeypatch.setattr(regime_kr, "latest_regime", lambda _root: ("BEAR", "약세장", {"asOf": basis}))

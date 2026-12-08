@@ -1,0 +1,39 @@
+name: MONE Private KR Close
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/mone-private-kr-close.yml
+  schedule:
+    - cron: "40 11 * * 1-5"  # 20:40 KST
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mone-private-kr-close
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check requests "pandas_market_calendars>=5.3,<6"
+      - name: Collect KRX daily bars into private Postgres
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY || secrets.KIS_APPKEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET || secrets.KIS_APP_SECRET_KEY || secrets.KIS_SECRET }}
+          KIS_IS_MOCK: ${{ secrets.KIS_IS_MOCK }}
+          MONE_BACKEND_URL: ${{ secrets.MONE_BACKEND_URL || 'https://agnas-stock-app.onrender.com' }}
+          MONE_ADMIN_SECRET: ${{ secrets.MONE_ADMIN_SECRET }}
+        run: python scripts/kis_kr_close.py collect

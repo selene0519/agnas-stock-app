@@ -222,6 +222,9 @@ def _get_current_price(symbol: str, market: str) -> float | None:
     # 2) OHLCV 최신 종가 fallback
     try:
         path = _REPO_ROOT / "data" / "market" / "ohlcv" / f"{market}_{symbol}_daily.csv"
+        private = os.environ.get("MONE_PRIVATE_KR_OHLCV_DIR") if market == "kr" else None
+        if private:
+            path = Path(private) / path.name
         if not path.exists():
             return None
         with path.open("r", encoding="utf-8-sig") as f:
@@ -229,6 +232,8 @@ def _get_current_price(symbol: str, market: str) -> float | None:
         if not rows:
             return None
         last = rows[-1]
+        if private and last.get("date") != os.environ.get("MONE_PRIVATE_KR_SESSION"):
+            return None
         val = last.get("close") or last.get("Close") or last.get("currentPrice")
         return float(val) if val else None
     except Exception:

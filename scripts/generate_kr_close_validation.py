@@ -6,6 +6,11 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+if __package__:
+    from .kr_close_paths import KIS_CLOSE_SOURCE, close_path, private_dir
+else:
+    from kr_close_paths import KIS_CLOSE_SOURCE, close_path, private_dir
+
 REPO = Path(__file__).resolve().parents[1]
 REPORTS = REPO / "reports"
 OHLCV_DIR = REPO / "data" / "market" / "ohlcv"
@@ -129,7 +134,11 @@ def load_pending_ledger_fallback(market: str, mode: str, horizon: str, known_sym
 
 
 def close_row(market: str, symbol: str) -> dict | None:
-    for path in [OHLCV_DIR / f"{market}_{symbol}_daily.csv", REPORTS / f"{market}_{symbol}_daily.csv"]:
+    name = f"{market}_{symbol}_daily.csv"
+    paths = [close_path(OHLCV_DIR / name)]
+    if market != "kr" or private_dir() is None:
+        paths.append(REPORTS / name)
+    for path in paths:
         rows = read_csv(path)
         for row in rows:
             date = str(row.get("date") or row.get("Date") or "")[:10]
@@ -152,9 +161,11 @@ def validate_one(market: str, row: dict, mode: str, horizon: str) -> dict:
     close = get_price(ohlcv, ["close", "Close", "종가"])
     if not all(v is not None and v > 0 for v in (entry, high, low, close)):
         return {"date": DATE, "symbol": sym, "name": name, "market": market, "mode": mode, "horizon": horizon, "executed": "false", "result": "DATA_PENDING", "dataStatus": "DATA_PENDING", "reason": "price_fields_missing", "source": row.get("_source", "")}
+    # The public validation report contains simulated results, not private bar fields.
+    bar_fields = {} if ohlcv.get("source") == KIS_CLOSE_SOURCE else {"low": low, "high": high, "close": close}
     executed = bool(low <= entry <= high)  # type: ignore[operator]
     if not executed:
-        return {"date": DATE, "symbol": sym, "name": name, "market": market, "mode": mode, "horizon": horizon, "executed": "false", "entryPrice": entry, "entryText": text_price(entry, market), "exitPrice": "", "returnPct": "", "result": "not_executed", "dataStatus": "NORMAL", "reason": "entry_not_touched", "low": low, "high": high, "close": close, "source": row.get("_source", "")}
+        return {"date": DATE, "symbol": sym, "name": name, "market": market, "mode": mode, "horizon": horizon, "executed": "false", "entryPrice": entry, "entryText": text_price(entry, market), "exitPrice": "", "returnPct": "", "result": "not_executed", "dataStatus": "NORMAL", "reason": "entry_not_touched", **bar_fields, "source": row.get("_source", "")}
     result = "close_exit"
     exit_price = close
     target_hit = bool(target and high and high >= target)
@@ -170,7 +181,7 @@ def validate_one(market: str, row: dict, mode: str, horizon: str) -> dict:
         exit_price = stop
     ret_gross = ((exit_price - entry) / entry) * 100 if entry else 0
     ret = round(ret_gross - COST_PCT.get(market, COST_PCT["kr"]), 4)
-    return {"date": DATE, "symbol": sym, "name": name, "market": market, "mode": mode, "horizon": horizon, "executed": "true", "entryPrice": entry, "entryText": text_price(entry, market), "stopPrice": stop or "", "targetPrice": target or "", "exitPrice": exit_price, "exitText": text_price(exit_price, market), "returnPct": ret, "returnPctText": f"{ret:+.2f}%", "result": result, "dataStatus": "NORMAL", "reason": "", "low": low, "high": high, "close": close, "source": row.get("_source", "")}
+    return {"date": DATE, "symbol": sym, "name": name, "market": market, "mode": mode, "horizon": horizon, "executed": "true", "entryPrice": entry, "entryText": text_price(entry, market), "stopPrice": stop or "", "targetPrice": target or "", "exitPrice": exit_price, "exitText": text_price(exit_price, market), "returnPct": ret, "returnPctText": f"{ret:+.2f}%", "result": result, "dataStatus": "NORMAL", "reason": "", **bar_fields, "source": row.get("_source", "")}
 
 
 def main() -> None:

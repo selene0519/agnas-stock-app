@@ -2022,6 +2022,8 @@ def _load_ohlcv(market: str, symbol: str) -> tuple[pd.DataFrame, str, str]:
     try:
         df, source = data._load_ohlcv(symbol, market)  # type: ignore[attr-defined]
     except Exception:
+        if market == "kr" and os.environ.get("MONE_PRIVATE_KR_OHLCV_DIR"):
+            return pd.DataFrame(), "", "unavailable"
         path = data.REPO_ROOT / "data" / "market" / "ohlcv" / f"{market}_{symbol}_daily.csv"
         if not path.exists():
             return pd.DataFrame(), "", "unavailable"

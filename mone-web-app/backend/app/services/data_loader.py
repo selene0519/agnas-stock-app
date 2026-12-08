@@ -827,6 +827,10 @@ def _find_ohlcv_candidates(symbol: str, market: str) -> list[Path]:
     searches known chart/OHLCV folders and direct filename patterns.
     """
     symbol = normalize_symbol(symbol, market)
+    private = os.environ.get("MONE_PRIVATE_KR_OHLCV_DIR")
+    if private and market == "kr" and re.fullmatch(r"[0-9]{6}", symbol):
+        path = Path(private) / f"kr_{symbol}_daily.csv"
+        return [path] if path.is_file() else []
     names = [
         f"{market}_{symbol}_daily.csv",
         f"{market}_{symbol}_ohlcv.csv",
@@ -991,6 +995,8 @@ def _load_ohlcv(symbol: str, market: str) -> tuple[pd.DataFrame, str]:
         df = _normalize_ohlcv_dataframe(read_csv(path), symbol, market)
         if not df.empty and len(df) >= 5:
             return df, source_label(path)
+    if os.environ.get("MONE_PRIVATE_KR_OHLCV_DIR") and market == "kr" and re.fullmatch(r"[0-9]{6}", normalize_symbol(symbol, market)):
+        return pd.DataFrame(), ""
     fallback_df, fallback_source = _load_actual_close_history(symbol, market)
     if not fallback_df.empty and len(fallback_df) >= 2:
         return fallback_df, fallback_source

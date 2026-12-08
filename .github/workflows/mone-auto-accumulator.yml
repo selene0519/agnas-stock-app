@@ -2,15 +2,18 @@ name: MONE Auto Accumulator
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [MONE Private KR Close]
+    branches: [main]
+    types: [completed]
   push:
     branches:
       - main
     paths:
       - reports/.auto-accumulator-rerun
   schedule:
-    # UTC 기준. KST 07:30 (장전) / 16:30 (국장 마감 후) / 토 06:00 (미장 금요일 마감 후)
+    # 국장 장후 추천은 비공개 종가 수집 완료 후 시작한다.
     - cron: "30 22 * * 0-4"   # KST 07:30 (장전 데이터 수집, 월~금)
-    - cron: "30 7 * * 1-5"    # KST 16:30 (국장 마감 후 수집, 월~금)
     - cron: "0 21 * * 5"      # KST 토 06:00 (미장 금요일 마감 후 수집)
 
 permissions:
@@ -27,6 +30,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     # 분할 후 실측 15.6분(레거시 cloud update 25분과 월요일 주간 작업을
     # 각각 mone-legacy-cloud-update / mone-weekly-refresh로 분리).
@@ -499,6 +503,12 @@ jobs:
 
       - name: Refresh completed benchmark sessions before recommendation generation
         run: python scripts/fetch_benchmark_data.py || echo "::warning::Benchmark refresh incomplete"
+
+      - name: Read private KR closes into the runner
+        env:
+          MONE_BACKEND_URL: ${{ secrets.MONE_BACKEND_URL || 'https://agnas-stock-app.onrender.com' }}
+          MONE_ADMIN_SECRET: ${{ secrets.MONE_ADMIN_SECRET }}
+        run: python scripts/kis_kr_close.py hydrate
 
       - name: Refresh KR closes for the recommendation universe
         run: |
