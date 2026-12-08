@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+from io import BytesIO
 from pathlib import Path
 
 
@@ -90,6 +92,7 @@ def test_collector_rejects_blocked_rows_and_prioritizes_ready_profile(monkeypatc
             return {"items": [base, {**base, "symbol": "BLOCKED", "isTradeBlocked": True}]}
         return {"items": [{**base, "expectedValue": 99, "executionPlan": {"status": "WATCH"}}]}
     notify._collect_recommendations.cache_clear()
+    notify._profile_payloads.cache_clear()
     monkeypatch.setattr(recommendation_contract, "public_recommendations", read)
     try:
         result = notify._collect_recommendations("us")
@@ -98,10 +101,12 @@ def test_collector_rejects_blocked_rows_and_prioritizes_ready_profile(monkeypatc
         assert result[0]["mode"] == "conservative"
     finally:
         notify._collect_recommendations.cache_clear()
+        notify._profile_payloads.cache_clear()
 
 
 def test_main_returns_nonzero_when_telegram_delivery_fails(monkeypatch):
     monkeypatch.setattr(notify, "_send", lambda _message: False)
+    monkeypatch.setattr(notify, "build_observation_messages", lambda _market: ["관찰 목록"])
     monkeypatch.setattr(notify, "build_economic_section", lambda _market: "")
     monkeypatch.setattr(notify, "build_market_news_section", lambda _market: "")
     monkeypatch.setattr(notify, "build_recommendation_section", lambda *_args: "")
@@ -114,6 +119,7 @@ def test_main_returns_nonzero_when_telegram_delivery_fails(monkeypatch):
 def test_main_marks_a_late_scheduled_briefing(monkeypatch):
     sent: list[str] = []
     monkeypatch.setattr(notify, "_send", lambda message: sent.append(message) or True)
+    monkeypatch.setattr(notify, "build_observation_messages", lambda _market: ["관찰 목록"])
     monkeypatch.setattr(notify, "build_economic_section", lambda _market: "")
     monkeypatch.setattr(notify, "build_market_news_section", lambda _market: "")
     monkeypatch.setattr(notify, "build_recommendation_section", lambda *_args: "")
@@ -122,28 +128,55 @@ def test_main_marks_a_late_scheduled_briefing(monkeypatch):
     monkeypatch.setattr(notify.sys, "argv", ["notify_daily_summary.py", "--market", "us"])
 
     assert notify.main() == 0
-    assert "⚠️ 예약 지연 도착" in sent[0]
+    assert "⚠️ 예약 지연 도착" in sent[-1]
+
+
+def test_strategy_digest_keeps_blocked_names_and_current_lens(monkeypatch, tmp_path):
+    basis = "2026-12-07"
+    monkeypatch.setattr(notify, "REPORTS", tmp_path)
+    counts = {f"{mode}_{horizon}": 0 for mode in notify.MODES for horizon in notify.HORIZONS}
+    (tmp_path / "kr_recommendation_gen_status.json").write_text(json.dumps({
+        "marketRegime": {"asOf": basis}, "results": counts,
+    }), encoding="utf-8")
+    profiles = {(mode, horizon): {"items": []} for mode in notify.MODES for horizon in notify.HORIZONS}
+    profiles["aggressive", "swing"] = {"status": "ERROR"}
+    profiles["balanced", "short"] = {"items": [{
+        "symbol": "123456", "name": "회사 & A", "setupReason": "이평선 수렴", "tradeBlockReason": "성과 검증 표본 부족",
+        "publicTradeStatus": "NO_TRADE", "decisionBucket": "오늘 진입", "executionPlan": {"status": "WATCH"},
+    }]}
+    monkeypatch.setattr(notify, "_profile_payloads", lambda _market: profiles)
+    lens_rows = [{"symbol": f"{i:06d}", "name": "테스트" * 12, "asOfDate": basis,
+                  "setup": "BOTTOM_CATCH", "calibrationGate": "PAPER_ONLY"} for i in range(1, 47)]
+    (tmp_path / "regime_lens_candidates_kr.json").write_text(json.dumps({
+        "asOfDate": basis, "candidates": lens_rows,
+    }), encoding="utf-8")
+
+    messages = notify.build_observation_messages("kr")
+    text = "\n".join(messages)
+    assert len(messages) > 1 and all(len(message.encode("utf-16-le")) <= 7600 for message in messages)
+    assert sum(f"<b>{notify._fmt_mode(mode)}·{notify._fmt_horizon(horizon)}</b>" in text
+               for mode, horizon in profiles) == 9
+    assert "공격·스윙</b> · 추천 검증 오류" in text
+    assert "회사 &amp; A</b> (123456) · 균형·단기 · 발굴 근거 이평선 수렴 · 매수 보류 성과 검증 표본 부족" in text
+    assert "국장 렌즈 관찰 46건</b> · 렌즈 자체 검증 통과 0건" in text
+    assert text.count("가상 검증 단계") == 46
+    assert "오늘 진입 심사 통과" not in text
+    assert "확인 대기" in "\n".join(notify._lens_lines("2026-12-08"))
 
 
 def test_send_retries_plain_text_after_telegram_html_error(monkeypatch):
-    class Response:
+    class Response(BytesIO):
         status = 200
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *_args):
-            return False
 
     calls: list[dict] = []
 
     def fake_urlopen(request, timeout):
-        calls.append(__import__("json").loads(request.data))
+        calls.append(json.loads(request.data))
         if len(calls) == 1:
             raise notify.urllib.error.HTTPError(
                 request.full_url, 400, "Bad Request", hdrs=None, fp=None
             )
-        return Response()
+        return Response(b'{"ok": true, "result": {"message_id": 123}}')
 
     monkeypatch.setattr(notify, "BOT_TOKEN", "token")
     monkeypatch.setattr(notify, "CHAT_ID", "chat")
@@ -153,3 +186,15 @@ def test_send_retries_plain_text_after_telegram_html_error(monkeypatch):
     assert notify._send("<b>brief</b> & broken <tag") is True
     assert calls[0]["parse_mode"] == "HTML"
     assert "parse_mode" not in calls[1]
+
+
+def test_http_200_without_telegram_message_receipt_is_not_success(monkeypatch, capsys):
+    response = BytesIO(b'{"ok": false}')
+    response.status = 200
+    monkeypatch.setattr(notify, "BOT_TOKEN", "test-token")
+    monkeypatch.setattr(notify, "CHAT_ID", "test-chat")
+    monkeypatch.setattr(notify, "DRY_RUN", False)
+    monkeypatch.setattr(notify.urllib.request, "urlopen", lambda *_args, **_kwargs: response)
+
+    assert notify._send("briefing") is False
+    assert "확인 ID가 없습니다" in capsys.readouterr().out
