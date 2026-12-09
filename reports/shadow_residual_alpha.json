@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-09T14:15:23.427907+00:00",
+  "generatedAt": "2026-12-09T22:11:19.298071+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -59,11 +59,11 @@
   "data": {
     "rawJournalRows": 6712,
     "forwardIndependentRows": 532,
-    "labeledIndependentDecisions": 501,
-    "distinctSignalDates": 25,
+    "labeledIndependentDecisions": 504,
+    "distinctSignalDates": 26,
     "skipped": {
       "SHORT_ESTIMATION": 13,
-      "UNRESOLVED_EVENT_WINDOW": 18
+      "UNRESOLVED_EVENT_WINDOW": 15
     }
   },
   "validation": {
@@ -94,18 +94,17 @@
       "LOW_OOS_PREDICTIONS",
       "LOW_OOS_SIGNAL_DATES",
       "LOW_SELECTED_OOS_PREDICTIONS",
-      "SELECTED_ALPHA_LOWER_CI_NOT_POSITIVE",
-      "NON_POSITIVE_RANK_IC"
+      "SELECTED_ALPHA_LOWER_CI_NOT_POSITIVE"
     ],
-    "oosPredictions": 1,
-    "oosSignalDates": 1,
+    "oosPredictions": 4,
+    "oosSignalDates": 2,
     "selectedOosPredictions": 0,
     "selectedOosSignalDates": 0,
     "selectedBlockMeanResidualAlphaPct": null,
     "selectedBlockBootstrapCi95": null,
-    "modelRmse": 2.289851,
-    "expandingMeanRmse": 7.908951,
-    "rankIcSpearman": null,
+    "modelRmse": 7.279675,
+    "expandingMeanRmse": 8.526828,
+    "rankIcSpearman": 0.8,
     "temporalLeakageViolations": 0,
     "source": "RECOMPUTED_EXPANDING_WALK_FORWARD_RESEARCH_ONLY",
     "promotionEligible": false
@@ -458,6 +457,24 @@
       "forwardSealStatus": "UNSEALED"
     },
     {
+      "candidateKey": "73c2377d8063b71cb91e4c16",
+      "economicEventKey": "c8cbd82d1ddd32d87db10353",
+      "signalDate": "",
+      "generatedAt": "",
+      "market": "kr",
+      "mode": "balanced",
+      "horizon": "mid",
+      "symbol": "042660",
+      "modelFingerprint": "7f3642213237690bb880",
+      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
+      "trainRows": 0,
+      "trainDates": 0,
+      "status": "INSUFFICIENT_TRAINING_HISTORY",
+      "predictionId": "81e03f58905c36c30243a8041f28",
+      "forwardSealStatus": "UNSEALED"
+    },
+    {
       "candidateKey": "cb9bfc5d81257c5bfbd9ae7c",
       "economicEventKey": "b60367dff64f613b9e99dfb0",
       "signalDate": "",
@@ -491,24 +508,6 @@
       "trainDates": 0,
       "status": "INSUFFICIENT_TRAINING_HISTORY",
       "predictionId": "20551e4cc378e9922cbf5f536a6e",
-      "forwardSealStatus": "UNSEALED"
-    },
-    {
-      "candidateKey": "73c2377d8063b71cb91e4c16",
-      "economicEventKey": "c8cbd82d1ddd32d87db10353",
-      "signalDate": "",
-      "generatedAt": "",
-      "market": "kr",
-      "mode": "balanced",
-      "horizon": "mid",
-      "symbol": "042660",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
-      "trainRows": 0,
-      "trainDates": 0,
-      "status": "INSUFFICIENT_TRAINING_HISTORY",
-      "predictionId": "81e03f58905c36c30243a8041f28",
       "forwardSealStatus": "UNSEALED"
     },
     {
@@ -818,6 +817,24 @@
       "forwardSealStatus": "UNSEALED"
     },
     {
+      "candidateKey": "ff979cfaf1815bec20b43ff7",
+      "economicEventKey": "76c6ffbfbc9b8d22ba6080f8",
+      "signalDate": "",
+      "generatedAt": "",
+      "market": "kr",
+      "mode": "balanced",
+      "horizon": "short",
+      "symbol": "042660",
+      "modelFingerprint": "7f3642213237690bb880",
+      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
+      "trainRows": 0,
+      "trainDates": 0,
+      "status": "INSUFFICIENT_TRAINING_HISTORY",
+      "predictionId": "31008a7bb362b7122da6014f0fbc",
+      "forwardSealStatus": "UNSEALED"
+    },
+    {
       "candidateKey": "cfca97e2258e3460c4e90981",
       "economicEventKey": "c2cb3492a60225ea4de9303f",
       "signalDate": "",
@@ -851,24 +868,6 @@
       "trainDates": 0,
       "status": "INSUFFICIENT_TRAINING_HISTORY",
       "predictionId": "57347eef64176566c158f9c973fd",
-      "forwardSealStatus": "UNSEALED"
-    },
-    {
-      "candidateKey": "ff979cfaf1815bec20b43ff7",
-      "economicEventKey": "76c6ffbfbc9b8d22ba6080f8",
-      "signalDate": "",
-      "generatedAt": "",
-      "market": "kr",
-      "mode": "balanced",
-      "horizon": "short",
-      "symbol": "042660",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
-      "trainRows": 0,
-      "trainDates": 0,
-      "status": "INSUFFICIENT_TRAINING_HISTORY",
-      "predictionId": "31008a7bb362b7122da6014f0fbc",
       "forwardSealStatus": "UNSEALED"
     },
     {
@@ -1178,6 +1177,24 @@
       "forwardSealStatus": "UNSEALED"
     },
     {
+      "candidateKey": "bea88f76852bdf4ca0df586e",
+      "economicEventKey": "c8cbd82d1ddd32d87db10353",
+      "signalDate": "",
+      "generatedAt": "",
+      "market": "kr",
+      "mode": "balanced",
+      "horizon": "swing",
+      "symbol": "042660",
+      "modelFingerprint": "7f3642213237690bb880",
+      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
+      "trainRows": 0,
+      "trainDates": 0,
+      "status": "INSUFFICIENT_TRAINING_HISTORY",
+      "predictionId": "fd72b340da178d46f989d67f1c60",
+      "forwardSealStatus": "UNSEALED"
+    },
+    {
       "candidateKey": "cda96e593609dcf87c40d301",
       "economicEventKey": "b60367dff64f613b9e99dfb0",
       "signalDate": "",
@@ -1211,24 +1228,6 @@
       "trainDates": 0,
       "status": "INSUFFICIENT_TRAINING_HISTORY",
       "predictionId": "79f592bffaded332153ae4a93ce8",
-      "forwardSealStatus": "UNSEALED"
-    },
-    {
-      "candidateKey": "bea88f76852bdf4ca0df586e",
-      "economicEventKey": "c8cbd82d1ddd32d87db10353",
-      "signalDate": "",
-      "generatedAt": "",
-      "market": "kr",
-      "mode": "balanced",
-      "horizon": "swing",
-      "symbol": "042660",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
-      "trainRows": 0,
-      "trainDates": 0,
-      "status": "INSUFFICIENT_TRAINING_HISTORY",
-      "predictionId": "fd72b340da178d46f989d67f1c60",
       "forwardSealStatus": "UNSEALED"
     },
     {
@@ -1538,24 +1537,6 @@
       "forwardSealStatus": "UNSEALED"
     },
     {
-      "candidateKey": "33db9281e557a68ea2124429",
-      "economicEventKey": "b60367dff64f613b9e99dfb0",
-      "signalDate": "",
-      "generatedAt": "",
-      "market": "kr",
-      "mode": "conservative",
-      "horizon": "mid",
-      "symbol": "000990",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
-      "trainRows": 0,
-      "trainDates": 0,
-      "status": "INSUFFICIENT_TRAINING_HISTORY",
-      "predictionId": "a3ef6cf3e11c104cdb174ad56f20",
-      "forwardSealStatus": "UNSEALED"
-    },
-    {
       "candidateKey": "8b42336f0348b3d8ce33f696",
       "economicEventKey": "c8cbd82d1ddd32d87db10353",
       "signalDate": "",
@@ -1571,6 +1552,24 @@
       "trainDates": 0,
       "status": "INSUFFICIENT_TRAINING_HISTORY",
       "predictionId": "5cde3affc2bac5a2ad52141f2c75",
+      "forwardSealStatus": "UNSEALED"
+    },
+    {
+      "candidateKey": "33db9281e557a68ea2124429",
+      "economicEventKey": "b60367dff64f613b9e99dfb0",
+      "signalDate": "",
+      "generatedAt": "",
+      "market": "kr",
+      "mode": "conservative",
+      "horizon": "mid",
+      "symbol": "000990",
+      "modelFingerprint": "7f3642213237690bb880",
+      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
+      "trainRows": 0,
+      "trainDates": 0,
+      "status": "INSUFFICIENT_TRAINING_HISTORY",
+      "predictionId": "a3ef6cf3e11c104cdb174ad56f20",
       "forwardSealStatus": "UNSEALED"
     },
     {
@@ -1898,24 +1897,6 @@
       "forwardSealStatus": "UNSEALED"
     },
     {
-      "candidateKey": "a200528e48ebd2aae7dcdee3",
-      "economicEventKey": "c2cb3492a60225ea4de9303f",
-      "signalDate": "",
-      "generatedAt": "",
-      "market": "kr",
-      "mode": "conservative",
-      "horizon": "short",
-      "symbol": "000990",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
-      "trainRows": 0,
-      "trainDates": 0,
-      "status": "INSUFFICIENT_TRAINING_HISTORY",
-      "predictionId": "696b1cbc4e562adfd1e5c666b80a",
-      "forwardSealStatus": "UNSEALED"
-    },
-    {
       "candidateKey": "d137cf15d65369602f90b1e1",
       "economicEventKey": "76c6ffbfbc9b8d22ba6080f8",
       "signalDate": "",
@@ -1931,6 +1912,24 @@
       "trainDates": 0,
       "status": "INSUFFICIENT_TRAINING_HISTORY",
       "predictionId": "bb3eca9ca8be71e264272b9bf75b",
+      "forwardSealStatus": "UNSEALED"
+    },
+    {
+      "candidateKey": "a200528e48ebd2aae7dcdee3",
+      "economicEventKey": "c2cb3492a60225ea4de9303f",
+      "signalDate": "",
+      "generatedAt": "",
+      "market": "kr",
+      "mode": "conservative",
+      "horizon": "short",
+      "symbol": "000990",
+      "modelFingerprint": "7f3642213237690bb880",
+      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
+      "trainRows": 0,
+      "trainDates": 0,
+      "status": "INSUFFICIENT_TRAINING_HISTORY",
+      "predictionId": "696b1cbc4e562adfd1e5c666b80a",
       "forwardSealStatus": "UNSEALED"
     },
     {
@@ -2258,24 +2257,6 @@
       "forwardSealStatus": "UNSEALED"
     },
     {
-      "candidateKey": "a92acbdaae04bc25170deddb",
-      "economicEventKey": "b60367dff64f613b9e99dfb0",
-      "signalDate": "",
-      "generatedAt": "",
-      "market": "kr",
-      "mode": "conservative",
-      "horizon": "swing",
-      "symbol": "000990",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
-      "trainRows": 0,
-      "trainDates": 0,
-      "status": "INSUFFICIENT_TRAINING_HISTORY",
-      "predictionId": "1cace263ac875d73a4992d1e025c",
-      "forwardSealStatus": "UNSEALED"
-    },
-    {
       "candidateKey": "94f0fa485fe8b2cc56c14224",
       "economicEventKey": "c8cbd82d1ddd32d87db10353",
       "signalDate": "",
@@ -2291,6 +2272,24 @@
       "trainDates": 0,
       "status": "INSUFFICIENT_TRAINING_HISTORY",
       "predictionId": "24318a8ac238bc448102f2efda04",
+      "forwardSealStatus": "UNSEALED"
+    },
+    {
+      "candidateKey": "a92acbdaae04bc25170deddb",
+      "economicEventKey": "b60367dff64f613b9e99dfb0",
+      "signalDate": "",
+      "generatedAt": "",
+      "market": "kr",
+      "mode": "conservative",
+      "horizon": "swing",
+      "symbol": "000990",
+      "modelFingerprint": "7f3642213237690bb880",
+      "trainingDataFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modelInstanceFingerprint": "b2d08b1ac2b7c8aad4734616",
+      "trainRows": 0,
+      "trainDates": 0,
+      "status": "INSUFFICIENT_TRAINING_HISTORY",
+      "predictionId": "1cace263ac875d73a4992d1e025c",
       "forwardSealStatus": "UNSEALED"
     },
     {
@@ -2345,6 +2344,48 @@
       "predictionLower90Pct": -27.586717547823593,
       "baselinePredictionPct": -3.626818493225629,
       "realizedResidualAlphaPct": -11.535769654400886
+    },
+    {
+      "candidateKey": "2d245eeea71ca073f326fa96",
+      "signalDate": "2026-11-10",
+      "labelAvailableDate": "2026-12-09",
+      "trainMaxLabelAvailableDate": "2026-08-25",
+      "trainRows": 501,
+      "trainDates": 25,
+      "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
+      "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
+      "predictedResidualAlphaPct": -4.819552862399074,
+      "predictionLower90Pct": -22.92506817322472,
+      "baselinePredictionPct": -3.3048166452098195,
+      "realizedResidualAlphaPct": -3.2948742848425443
+    },
+    {
+      "candidateKey": "6f8fb16f2b1ef6ddc979beac",
+      "signalDate": "2026-11-10",
+      "labelAvailableDate": "2026-12-09",
+      "trainMaxLabelAvailableDate": "2026-08-25",
+      "trainRows": 501,
+      "trainDates": 25,
+      "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
+      "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
+      "predictedResidualAlphaPct": 1.7027611849412876,
+      "predictionLower90Pct": -16.402754125884357,
+      "baselinePredictionPct": -3.3048166452098195,
+      "realizedResidualAlphaPct": 1.132218103176906
+    },
+    {
+      "candidateKey": "d07c10455ebca2629eae5254",
+      "signalDate": "2026-11-10",
+      "labelAvailableDate": "2026-12-09",
+      "trainMaxLabelAvailableDate": "2026-08-25",
+      "trainRows": 501,
+      "trainDates": 25,
+      "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
+      "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
+      "predictedResidualAlphaPct": -3.147924974184173,
+      "predictionLower90Pct": -21.253440285009816,
+      "baselinePredictionPct": -3.3048166452098195,
+      "realizedResidualAlphaPct": 11.137769256201784
     }
   ]
 }
