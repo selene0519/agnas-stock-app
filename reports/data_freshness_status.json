@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T08:30:04.609796+00:00",
+  "generatedAt": "2026-12-09T00:10:09.843508+00:00",
   "overall": "WARN",
   "criticalFailures": 0,
   "hardFailures": 0,
@@ -9,37 +9,37 @@
     {
       "name": "measurement_stability",
       "status": "WARN",
-      "detail": "두 원장 불일치 — 공통 60건 중 일치 0.0833 (기준 0.9), 평균차 -3.0044%p. 원인은 비용·창 설계 차이(사람 결정 필요)",
+      "detail": "기존 정산을 현재 시세로 재현한 결과 판정 14행, 손익 17행 차이. 최초 정산 당시 OHLCV를 보존하지 않아 원인 미확인.",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "kr_ohlcv",
       "status": "OK",
-      "detail": "0.35d, asOf=2026-12-08",
+      "detail": "1.01d, asOf=2026-12-08",
       "critical": true,
-      "ageDays": 0.35
+      "ageDays": 1.01
     },
     {
       "name": "kr_kospi_ohlcv",
       "status": "OK",
-      "detail": "0.35d, asOf=2026-12-08, kr_KOSPI_daily.csv trailing OHLC is valid",
+      "detail": "1.01d, asOf=2026-12-08, kr_KOSPI_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 0.35
+      "ageDays": 1.01
     },
     {
       "name": "kr_kosdaq_ohlcv",
       "status": "OK",
-      "detail": "0.35d, asOf=2026-12-08, kr_KOSDAQ_daily.csv trailing OHLC is valid",
+      "detail": "1.01d, asOf=2026-12-08, kr_KOSDAQ_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 0.35
+      "ageDays": 1.01
     },
     {
       "name": "kr_recommendations",
       "status": "OK",
-      "detail": "0.01d, asOf=2026-12-08T08:19:07.711296+00:00",
+      "detail": "0.02d, asOf=2026-12-08T23:42:48.501189+00:00",
       "critical": true,
-      "ageDays": 0.01
+      "ageDays": 0.02
     },
     {
       "name": "collector_steps",
@@ -51,51 +51,51 @@
     {
       "name": "collector_partial_failures",
       "status": "WARN",
-      "detail": "kr_close 7건",
+      "detail": "kr_close 9건",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "collector_run",
       "status": "OK",
-      "detail": "0.01d, asOf=2026-12-08T17:21:39+09:00, source=cloud:benchmarks, reportedAt=2026-12-08T17:21:39",
+      "detail": "0.02d, asOf=2026-12-09T08:42:53+09:00, source=cloud:us_close, reportedAt=2026-12-09T08:42:53",
       "critical": true,
-      "ageDays": 0.01
+      "ageDays": 0.02
     },
     {
       "name": "local_collector_run",
       "status": "STALE",
-      "detail": "optional local collector 133.03d old; cloud source remains authoritative",
+      "detail": "optional local collector 133.69d old; cloud source remains authoritative",
       "critical": false,
-      "ageDays": 133.03
+      "ageDays": 133.69
     },
     {
       "name": "vtj_journal",
       "status": "OK",
-      "detail": "0.0d, asOf=2026-12-08T17:26:49+09:00",
+      "detail": "0.02d, asOf=2026-12-09T08:48:05+09:00",
       "critical": false,
-      "ageDays": 0.0
+      "ageDays": 0.02
     },
     {
       "name": "live_calibration",
       "status": "OK",
-      "detail": "0.35d, asOf=2026-12-08",
+      "detail": "0.01d, asOf=2026-12-09",
       "critical": false,
-      "ageDays": 0.35
+      "ageDays": 0.01
     },
     {
       "name": "strategy_win_rates",
       "status": "OK",
-      "detail": "-0.37d, asOf=2026-12-08 17:29:49",
+      "detail": "-0.37d, asOf=2026-12-09 09:09:49",
       "critical": false,
       "ageDays": -0.37
     },
     {
       "name": "prediction_capture",
       "status": "OK",
-      "detail": "0.01d, asOf=2026-12-08T17:21:21.545730+09:00",
+      "detail": "0.02d, asOf=2026-12-09T08:45:07.170605+09:00",
       "critical": true,
-      "ageDays": 0.01
+      "ageDays": 0.02
     },
     {
       "name": "capture_continuity",
@@ -121,7 +121,7 @@
     {
       "name": "live_gate_promotion",
       "status": "OK",
-      "detail": "승격 1/15셀 (기준 effN≥30, 최대 102.8, global effN 108.6 승률 5.2%) — 활성: 0-72|SIDE",
+      "detail": "승격 1/15셀 (기준 effN≥30, 최대 100.5, global effN 106.1 승률 5.2%) — 활성: 0-72|SIDE",
       "critical": false,
       "ageDays": null
     }

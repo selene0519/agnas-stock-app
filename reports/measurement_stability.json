@@ -1,24 +1,36 @@
 {
-  "generatedAt": "2026-07-29T17:00:59.531955+00:00",
+  "generatedAt": "2026-12-09T00:10:09.803120+00:00",
   "stable": false,
   "idempotency": {
-    "ok": true,
-    "judgmentChanges": 0,
-    "valueChanges": 0,
-    "meanBeforePct": -3.8752,
-    "meanAfterPct": -3.8752,
+    "ok": false,
+    "judgmentChanges": 14,
+    "valueChanges": 17,
+    "legacyRowsNotCompared": 3058,
+    "basis": "HISTORICAL_SAME_RULE_REPLAY_CURRENT_OHLCV",
+    "meanBeforePct": -3.7123,
+    "meanAfterPct": -3.5614,
     "note": "이미 정산된 행을 같은 규칙으로 다시 정산했을 때 값이 바뀌면 정산이 실행 시점에 의존한다는 뜻이다."
   },
   "crossLedger": {
     "ok": false,
-    "sharedTrades": 60,
+    "sharedTrades": 348,
     "agreeWithinPp": 0.5,
-    "agreeShare": 0.0833,
+    "agreeShare": 0.0345,
     "minAgreeShare": 0.9,
-    "meanA": -7.9845,
-    "meanB": -4.9801,
-    "meanDiffPp": -3.0044,
-    "medianDiffPp": -1.0095,
+    "meanA": -1.2947,
+    "meanB": -4.3748,
+    "meanDiffPp": 3.0801,
+    "medianDiffPp": 5.2863,
+    "pairedDiagnostics": {
+      "counts": {
+        "differentPlanPrices": 348
+      },
+      "decomposableSamePlanTrades": 0,
+      "status": "NO_COMPARABLE_PLANS",
+      "meanNominalGrossGapPp": null,
+      "meanImpliedCostGapPp": null,
+      "ledgerAEntryBasis": "PUBLISHED_ENTRY_PRICE"
+    },
     "note": "같은 예측인데 값이 다르면 '엣지가 얼마인가'에 답이 두 개가 된다. 원인은 아래 ruleDivergence — 버그가 아니라 설계가 갈린 것이다."
   },
   "ruleDivergence": {
