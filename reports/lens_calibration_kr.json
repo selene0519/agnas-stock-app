@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:43:09.139815+00:00",
+  "generatedAt": "2026-12-09T07:22:14.649180+00:00",
   "asOfDate": "2026-11-24",
   "sources": {
     "live": "reports/lens_live_journal_kr.csv",
@@ -20,50 +20,20 @@
     "BEAR": []
   },
   "calibration": {
-    "BOTTOM_CATCH|BULL": {
-      "setup": "BOTTOM_CATCH",
+    "LEADER_BREAKOUT|BULL": {
+      "setup": "LEADER_BREAKOUT",
       "regime": "BULL",
-      "blendedNetAvgPct": -0.51,
-      "blendedWinRate": 38.4,
+      "blendedNetAvgPct": -1.806,
+      "blendedWinRate": 6.7,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 38.0,
-      "liveRawSamples": 42,
-      "liveNetAvgPct": 0.025,
-      "priorNetAvgPct": -1.018,
-      "priorRawSamples": 2272,
-      "liveFraction": 0.487,
-      "profitFactor": 1.01
-    },
-    "BOTTOM_CATCH|SIDE": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "SIDE",
-      "blendedNetAvgPct": -0.87,
-      "blendedWinRate": 35.6,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 0.8,
-      "liveRawSamples": 1,
-      "liveNetAvgPct": -2.739,
-      "priorNetAvgPct": -0.831,
-      "priorRawSamples": 3149,
-      "liveFraction": 0.02,
-      "profitFactor": 0.0
-    },
-    "BOTTOM_CATCH|BEAR": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.56,
-      "blendedWinRate": 27.0,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 758.8,
-      "liveRawSamples": 851,
-      "liveNetAvgPct": -1.598,
-      "priorNetAvgPct": -0.838,
-      "priorRawSamples": 5207,
-      "liveFraction": 0.95,
-      "profitFactor": 0.55
+      "liveEffectiveSamples": 13.4,
+      "liveRawSamples": 18,
+      "liveNetAvgPct": -7.191,
+      "priorNetAvgPct": null,
+      "priorRawSamples": 0,
+      "liveFraction": 0.251,
+      "profitFactor": 0.24
     },
     "BREAKOUT|BULL": {
       "setup": "BREAKOUT",
@@ -78,6 +48,21 @@
       "priorNetAvgPct": 0.255,
       "priorRawSamples": 9570,
       "liveFraction": 0.083,
+      "profitFactor": 0.0
+    },
+    "BOTTOM_CATCH|SIDE": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "SIDE",
+      "blendedNetAvgPct": -0.87,
+      "blendedWinRate": 35.6,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 0.8,
+      "liveRawSamples": 1,
+      "liveNetAvgPct": -2.739,
+      "priorNetAvgPct": -0.831,
+      "priorRawSamples": 3149,
+      "liveFraction": 0.02,
       "profitFactor": 0.0
     },
     "BREAKOUT|SIDE": {
@@ -95,6 +80,21 @@
       "liveFraction": 0.162,
       "profitFactor": 0.0
     },
+    "BOTTOM_CATCH|BEAR": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -1.56,
+      "blendedWinRate": 27.0,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 758.8,
+      "liveRawSamples": 851,
+      "liveNetAvgPct": -1.598,
+      "priorNetAvgPct": -0.838,
+      "priorRawSamples": 5207,
+      "liveFraction": 0.95,
+      "profitFactor": 0.55
+    },
     "BREAKOUT|BEAR": {
       "setup": "BREAKOUT",
       "regime": "BEAR",
@@ -110,20 +110,20 @@
       "liveFraction": 0.815,
       "profitFactor": 0.51
     },
-    "LEADER_BREAKOUT|BULL": {
-      "setup": "LEADER_BREAKOUT",
+    "BOTTOM_CATCH|BULL": {
+      "setup": "BOTTOM_CATCH",
       "regime": "BULL",
-      "blendedNetAvgPct": -1.806,
-      "blendedWinRate": 6.7,
+      "blendedNetAvgPct": -0.51,
+      "blendedWinRate": 38.4,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 13.4,
-      "liveRawSamples": 18,
-      "liveNetAvgPct": -7.191,
-      "priorNetAvgPct": null,
-      "priorRawSamples": 0,
-      "liveFraction": 0.251,
-      "profitFactor": 0.24
+      "liveEffectiveSamples": 38.0,
+      "liveRawSamples": 42,
+      "liveNetAvgPct": 0.025,
+      "priorNetAvgPct": -1.018,
+      "priorRawSamples": 2272,
+      "liveFraction": 0.487,
+      "profitFactor": 1.01
     }
   }
 }
