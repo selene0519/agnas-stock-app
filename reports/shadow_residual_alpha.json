@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-10T14:22:20.560460+00:00",
+  "generatedAt": "2026-12-10T22:14:06.994152+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 1,
+    "predictionJournalRows": 0,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,7 +139,7 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 1,
+      "appendedRows": 0,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
@@ -147,50 +147,27 @@
       "immutableConflicts": 0,
       "schemaError": null,
       "recordMarket": "all",
-      "candidateRowsConsidered": 1
+      "candidateRowsConsidered": 0
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 1,
+      "predictionRows": 0,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 1,
+      "unresolvedPredictions": 0,
       "immutableConflicts": 0,
       "schemaError": null
     },
     "integrityBlockingReasons": []
   },
   "summary": {
-    "candidates": 1,
-    "predicted": 1,
-    "positiveLower90": 1,
+    "candidates": 0,
+    "predicted": 0,
+    "positiveLower90": 0,
     "evidenceStatus": "WAIT"
   },
-  "predictions": [
-    {
-      "candidateKey": "df5e0c9b5034cdd2d4694098",
-      "economicEventKey": "c2bf43b57f1dee37861e9d43",
-      "signalDate": "2026-12-10",
-      "generatedAt": "2026-12-10T14:22:04.695292+00:00",
-      "market": "kr",
-      "mode": "conservative",
-      "horizon": "mid",
-      "symbol": "012750",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "1b80edc0e000cc7e52371d671a702556deb57143981c58bf22e2a5c6272cc0ac",
-      "modelInstanceFingerprint": "08e2643e885f9dce8ce3aa6a",
-      "trainRows": 504,
-      "trainDates": 26,
-      "status": "PREDICTED",
-      "trainMaxLabelAvailableDate": "2026-12-09",
-      "predictedResidualAlphaPct": 22.339145,
-      "predictionLower90Pct": 4.275237,
-      "baselinePredictionPct": -3.269314,
-      "predictionId": "1062e8e6aaf784935a3d6cef8569",
-      "forwardSealStatus": "SEALED_FORWARD"
-    }
-  ],
+  "predictions": [],
   "forwardOosAudit": [],
   "researchOosAudit": [
     {
