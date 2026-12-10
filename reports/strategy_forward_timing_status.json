@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:01:33.142475+09:00",
+  "generatedAt": "2026-12-10T20:03:41.827678+09:00",
   "status": "SHADOW_ONLY",
   "policyFingerprint": "04ba3e9754c069470330c2e062e56628c705717296198c78b1c918c423ae81fb",
   "policy": {
@@ -75,7 +75,7 @@
     "maxDrawdownPct": 8.0
   },
   "recording": {
-    "kr": "NO_SAME_SESSION_PUBLICATION",
+    "kr": "NO_VALID_SIGNALS",
     "us": "NO_VALID_SIGNALS"
   },
   "readyForReview": 0,
@@ -120,18 +120,18 @@
   "observationEvidence": {
     "version": "closed-session-observations-v1",
     "recording": {
-      "kr": "OUTSIDE_SEAL_WINDOW",
+      "kr": "SEALED_WITHOUT_CANDIDATES",
       "us": "ALREADY_SEALED"
     },
     "paperOnly": true,
     "markets": {
       "kr": {
-        "signalDates": 2,
-        "latestSignalDate": "2026-12-09",
+        "signalDates": 3,
+        "latestSignalDate": "2026-12-10",
         "latestBatch": {
-          "sealedAt": "2026-12-09T16:23:31.776689+09:00",
+          "sealedAt": "2026-12-10T20:03:41.827678+09:00",
           "regime": "BEAR",
-          "generationTimestamp": "2026-12-09T07:21:49.773452+00:00",
+          "generationTimestamp": "2026-12-10T11:02:05.199224+00:00",
           "filterStages": {
             "conservative_short": {
               "PUBLISHED": 0,
