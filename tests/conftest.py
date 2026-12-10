@@ -15,6 +15,16 @@ def pytest_configure(config: pytest.Config) -> None:
     os.environ.setdefault("MONE_FORCE_TEST_WRITE_REDIRECT", "1")
 
 
+@pytest.fixture(scope="module")
+def streamlit_app():
+    """Return the module that owns the Streamlit functions and their globals."""
+    import app
+
+    if hasattr(app, "__path__"):
+        return app._load_legacy_streamlit_app()
+    return app
+
+
 @pytest.fixture(autouse=True)
 def isolate_virtual_trade_journal_files(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     if str(BACKEND_DIR) not in sys.path:
