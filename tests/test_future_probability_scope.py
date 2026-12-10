@@ -1,20 +1,7 @@
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import pandas as pd
 import pytest
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from app import (  # noqa: E402
-    build_future_probability_scope_df,
-    count_future_probability_scope_rows,
-    filter_future_probability_display_scope,
-)
 
 
 def _future_scope_flag_yes(series: pd.Series) -> pd.Series:
@@ -30,18 +17,18 @@ def _future_probability_has_values(row: pd.Series) -> bool:
     return False
 
 
-def test_filter_전체_returns_all_rows():
+def test_filter_전체_returns_all_rows(streamlit_app):
     df = pd.DataFrame(
         [
             {"symbol": "AAPL", "display_group": "보유종목", "is_holding": "예", "is_watchlist": "아니오"},
             {"symbol": "TSLA", "display_group": "관심종목", "is_holding": "아니오", "is_watchlist": "예"},
         ]
     )
-    out = filter_future_probability_display_scope(df, "전체")
+    out = streamlit_app.filter_future_probability_display_scope(df, "전체")
     assert len(out) == 2
 
 
-def test_filter_관심종목_watch_only():
+def test_filter_관심종목_watch_only(streamlit_app):
     df = pd.DataFrame(
         [
             {
@@ -60,11 +47,11 @@ def test_filter_관심종목_watch_only():
             },
         ]
     )
-    out = filter_future_probability_display_scope(df, "관심종목")
+    out = streamlit_app.filter_future_probability_display_scope(df, "관심종목")
     assert list(out["symbol"]) == ["TSLA"]
 
 
-def test_build_scope_falls_back_when_candidate_df_market_filtered_empty(monkeypatch):
+def test_build_scope_falls_back_when_candidate_df_market_filtered_empty(streamlit_app, monkeypatch):
     """Non-empty candidate_df that fails market filter must still load per-file CSV rows."""
 
     def _fake_iter(_market: str | None = None):
@@ -85,23 +72,20 @@ def test_build_scope_falls_back_when_candidate_df_market_filtered_empty(monkeypa
     def _empty_watch(_market: str | None = None):
         return pd.DataFrame()
 
-    monkeypatch.setattr(
-        "app._iter_swing_candidate_rows_for_future_prob",
-        _fake_iter,
-    )
-    monkeypatch.setattr("app.load_future_probability_holdings_sources", _empty_holdings)
-    monkeypatch.setattr("app.load_future_probability_watchlist_sources", _empty_watch)
+    monkeypatch.setattr(streamlit_app, "_iter_swing_candidate_rows_for_future_prob", _fake_iter)
+    monkeypatch.setattr(streamlit_app, "load_future_probability_holdings_sources", _empty_holdings)
+    monkeypatch.setattr(streamlit_app, "load_future_probability_watchlist_sources", _empty_watch)
 
     misleading = pd.DataFrame(
         [{"symbol": "OLD", "market": "한국주식", "prob_up_5d": 0.5}]
     )
-    scope = build_future_probability_scope_df(misleading, market="미국주식")
+    scope = streamlit_app.build_future_probability_scope_df(misleading, market="미국주식")
     assert not scope.empty
     assert "TSLA" in scope["symbol"].astype(str).tolist()
-    assert len(filter_future_probability_display_scope(scope, "전체")) == len(scope)
+    assert len(streamlit_app.filter_future_probability_display_scope(scope, "전체")) == len(scope)
 
 
-def test_build_scope_merges_holdings_with_c_excluded(monkeypatch):
+def test_build_scope_merges_holdings_with_c_excluded(streamlit_app, monkeypatch):
     def _fake_iter(_market: str | None = None):
         row = pd.Series(
             {
@@ -126,21 +110,21 @@ def test_build_scope_merges_holdings_with_c_excluded(monkeypatch):
             ]
         )
 
-    monkeypatch.setattr("app._iter_swing_candidate_rows_for_future_prob", _fake_iter)
-    monkeypatch.setattr("app.load_future_probability_holdings_sources", _holdings)
-    monkeypatch.setattr("app.load_future_probability_watchlist_sources", lambda _m: pd.DataFrame())
+    monkeypatch.setattr(streamlit_app, "_iter_swing_candidate_rows_for_future_prob", _fake_iter)
+    monkeypatch.setattr(streamlit_app, "load_future_probability_holdings_sources", _holdings)
+    monkeypatch.setattr(streamlit_app, "load_future_probability_watchlist_sources", lambda _m: pd.DataFrame())
 
-    scope = build_future_probability_scope_df(None, market="미국주식")
+    scope = streamlit_app.build_future_probability_scope_df(None, market="미국주식")
     symbols = set(scope["symbol"].astype(str))
     assert "TSLA" in symbols
     assert "NVDA" in symbols
-    counts = count_future_probability_scope_rows(scope)
+    counts = streamlit_app.count_future_probability_scope_rows(scope)
     assert counts["전체"] == len(scope)
     assert counts["보유종목"] >= 1
     assert counts["C 제외/관망 포함"] >= 1
 
 
-def test_build_scope_float_prob_and_avg_price_no_typeerror(monkeypatch):
+def test_build_scope_float_prob_and_avg_price_no_typeerror(streamlit_app, monkeypatch):
     """StringDtype 후보 CSV + float prob/avg_price 병합 시 TypeError가 나지 않아야 한다."""
 
     def _fake_iter(_market: str | None = None):
@@ -170,9 +154,9 @@ def test_build_scope_float_prob_and_avg_price_no_typeerror(monkeypatch):
             ]
         )
 
-    monkeypatch.setattr("app._iter_swing_candidate_rows_for_future_prob", _fake_iter)
-    monkeypatch.setattr("app.load_future_probability_holdings_sources", _holdings)
-    monkeypatch.setattr("app.load_future_probability_watchlist_sources", lambda _m: pd.DataFrame())
+    monkeypatch.setattr(streamlit_app, "_iter_swing_candidate_rows_for_future_prob", _fake_iter)
+    monkeypatch.setattr(streamlit_app, "load_future_probability_holdings_sources", _holdings)
+    monkeypatch.setattr(streamlit_app, "load_future_probability_watchlist_sources", lambda _m: pd.DataFrame())
 
     stringy = pd.DataFrame(
         [
@@ -185,7 +169,7 @@ def test_build_scope_float_prob_and_avg_price_no_typeerror(monkeypatch):
         ]
     ).astype("string")
 
-    scope = build_future_probability_scope_df(stringy, market="미국주식")
+    scope = streamlit_app.build_future_probability_scope_df(stringy, market="미국주식")
     assert not scope.empty
     symbols = set(scope["symbol"].astype(str))
     assert "AAPL" in symbols
@@ -197,7 +181,7 @@ def test_build_scope_float_prob_and_avg_price_no_typeerror(monkeypatch):
     assert str(tsla["display_group"]).strip() == "보유종목"
 
 
-def test_filter_counts_match_scopes():
+def test_filter_counts_match_scopes(streamlit_app):
     df = pd.DataFrame(
         [
             {
@@ -221,7 +205,7 @@ def test_filter_counts_match_scopes():
             },
         ]
     )
-    counts = count_future_probability_scope_rows(df)
+    counts = streamlit_app.count_future_probability_scope_rows(df)
     assert counts["전체"] == 2
     assert counts["보유종목"] == 1
     assert counts["C 제외/관망 포함"] == 1
