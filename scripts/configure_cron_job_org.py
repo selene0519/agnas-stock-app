@@ -31,13 +31,23 @@ class BackupJob:
     minute: int
     weekdays: tuple[int, ...]
     inputs: dict[str, str] | None = None
+    timezone: str = TIMEZONE
+    legacy_titles: tuple[str, ...] = ()
 
 
 JOURNAL_JOBS = (
     BackupJob("MONE Backup - Journal 08:25 KST", "mone-vtj-capture.yml", 8, 25, (1, 2, 3, 4, 5)),
     BackupJob("MONE Backup - Journal 16:55 KST", "mone-vtj-capture.yml", 16, 55, (1, 2, 3, 4, 5)),
     BackupJob("MONE Backup - Journal 17:35 KST", "mone-vtj-capture.yml", 17, 35, (1, 2, 3, 4, 5)),
-    BackupJob("MONE Backup - Journal 21:35 KST", "mone-vtj-capture.yml", 21, 35, (1, 2, 3, 4, 5)),
+    BackupJob(
+        "MONE Backup - Journal KR 22:00 KST",
+        "mone-vtj-capture.yml",
+        22,
+        0,
+        (1, 2, 3, 4, 5),
+        {"market": "kr", "journalSession": "AFTER_CLOSE_TRADE"},
+        legacy_titles=("MONE Backup - Journal 21:35 KST",),
+    ),
     BackupJob("MONE Backup - Journal 07:25 KST", "mone-vtj-capture.yml", 7, 25, (2, 3, 4, 5, 6)),
     BackupJob("MONE Backup - Journal 08:05 KST", "mone-vtj-capture.yml", 8, 5, (2, 3, 4, 5, 6)),
 )
@@ -52,20 +62,14 @@ PAPER_JOBS = (
         {"market": "kr"},
     ),
     BackupJob(
-        "MONE Backup - Paper US 22:05 KST",
+        "MONE Backup - Paper US 09:05 ET",
         "mone-ai-paper-trader.yml",
-        22,
+        9,
         5,
         (1, 2, 3, 4, 5),
         {"market": "us"},
-    ),
-    BackupJob(
-        "MONE Backup - Paper US 23:05 KST",
-        "mone-ai-paper-trader.yml",
-        23,
-        5,
-        (1, 2, 3, 4, 5),
-        {"market": "us"},
+        timezone="America/New_York",
+        legacy_titles=("MONE Backup - Paper US 23:05 KST", "MONE Backup - Paper US 22:05 KST"),
     ),
 )
 
@@ -136,7 +140,7 @@ def build_payload(spec: BackupJob, github_token: str) -> dict[str, Any]:
         "requestTimeout": 60,
         "redirectSuccess": False,
         "schedule": {
-            "timezone": TIMEZONE,
+            "timezone": spec.timezone,
             "expiresAt": 0,
             "hours": [spec.hour],
             "mdays": [-1],
@@ -182,9 +186,12 @@ def upsert_jobs(
     created = 0
     updated = 0
     for spec in specs:
-        matches = by_title.get(spec.title, [])
-        if len(matches) > 1:
-            raise CronJobOrgError(f"duplicate existing jobs named {spec.title!r}; resolve them in the console first")
+        matches = []
+        for title in (spec.title, *spec.legacy_titles):
+            jobs_with_title = by_title.get(title, [])
+            if len(jobs_with_title) > 1:
+                raise CronJobOrgError(f"duplicate existing jobs named {title!r}; resolve them in the console first")
+            matches.extend(jobs_with_title)
         payload = build_payload(spec, github_token)
         if matches:
             job_id = int(matches[0]["jobId"])
@@ -192,6 +199,13 @@ def upsert_jobs(
                 client.update_job(job_id, payload)
             print(f"{'WOULD UPDATE' if dry_run else 'UPDATED'}: {spec.title} (id={job_id})")
             updated += 1
+            for legacy in matches[1:]:
+                if legacy.get("enabled") is False:
+                    continue
+                legacy_id = int(legacy["jobId"])
+                if not dry_run:
+                    client.update_job(legacy_id, {"enabled": False})
+                print(f"{'WOULD DISABLE' if dry_run else 'DISABLED'}: {legacy['title']} (id={legacy_id})")
         else:
             if not dry_run:
                 if created:
