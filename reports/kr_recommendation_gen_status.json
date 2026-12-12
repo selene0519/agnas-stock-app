@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-11T22:07:09.662246+00:00",
+  "generatedAt": "2026-12-12T05:15:57.166058+00:00",
   "source": "ohlcv_quant_scanner",
-  "symbols": 0,
+  "symbols": 936,
   "kisSymbols": 0,
   "newsSentimentSymbols": 31,
   "financialSymbols": 5,
   "supplySymbols": 742,
   "scanCoverage": {
     "configuredUniverseSymbols": 973,
-    "ohlcvEligibleSymbols": 0,
-    "coverageRatio": 0.0,
-    "status": "NO_COVERAGE",
-    "missingSymbols": 973,
+    "ohlcvEligibleSymbols": 936,
+    "coverageRatio": 0.962,
+    "status": "OK",
+    "missingSymbols": 37,
     "minimumHistoryRows": 30
   },
   "marketRegime": {
@@ -28,11 +28,11 @@
     "source": "kr_KOSPI_daily.csv"
   },
   "evFiltered": 0,
-  "regimeFiltered": 0,
+  "regimeFiltered": 5613,
   "results": {
     "conservative_short": 0,
     "conservative_swing": 0,
-    "conservative_mid": 0,
+    "conservative_mid": 1,
     "balanced_short": 0,
     "balanced_swing": 0,
     "balanced_mid": 0,
@@ -42,37 +42,44 @@
   },
   "filterStages": {
     "conservative_short": {
+      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
+      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
-      "PUBLISHED": 0,
+      "BULL_CANDLE_QUALITY": 2,
+      "REGIME_SCORE_FLOOR": 933,
+      "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_short": {
+      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
+      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_mid": {
+      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_short": {
-      "MARKET_MODE_DISABLED": 0
+      "MARKET_MODE_DISABLED": 936
     },
     "aggressive_swing": {
-      "MARKET_MODE_DISABLED": 0
+      "MARKET_MODE_DISABLED": 936
     },
     "aggressive_mid": {
-      "MARKET_MODE_DISABLED": 0
+      "MARKET_MODE_DISABLED": 936
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:07:47.441848+00:00",
+  "generatedAt": "2026-12-12T05:17:58.207248+00:00",
   "market": "kr",
   "marketRegime": "BEAR",
   "marketRegimeLabel": "약세장",
@@ -29,7 +29,21 @@
     "winRate": null
   },
   "note": "앱이 지는 이유=전부 거래. 실측상 (+)인 유일 구성(강세장+finalScore≥84)만 실전. 약세/횡보/저점수는 실전 없음(현금 보존). 이게 −1.92%→+0.72%의 차이.",
-  "candidateCount": 0,
+  "candidateCount": 1,
   "actionableCount": 0,
-  "candidates": []
+  "candidates": [
+    {
+      "symbol": "029780",
+      "name": "029780",
+      "finalScore": 72.1,
+      "entry": null,
+      "stop": null,
+      "target": null,
+      "decisionBucket": "오늘 진입",
+      "supplySignal": "FOREIGN_BUY",
+      "eventBadges": "이격도수렴 | 외국인 순매수",
+      "highConviction": false,
+      "gateReason": "관찰만 — 약세장(실전 게이트 OFF)"
+    }
+  ]
 }
