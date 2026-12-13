@@ -4,7 +4,7 @@
   "baseline20dPct": {
     "BULL": 1.935,
     "SIDE": 1.029,
-    "BEAR": 2.105
+    "BEAR": 2.12
   },
   "method": "geometric=train/OOS trade-sim qualified; engine=excess over survivorship baseline",
   "patterns": {
@@ -39,14 +39,14 @@
         "tier": "WEAK",
         "qualified": false,
         "oosN": 171,
-        "oosEvPct": 1.972
+        "oosEvPct": 2.427
       },
       "SIDE": {
         "source": "geo_tradesim",
         "tier": "WEAK",
         "qualified": false,
-        "oosN": 120,
-        "oosEvPct": 1.494
+        "oosN": 122,
+        "oosEvPct": 1.594
       }
     },
     "RESISTANCE_FLIP_SUPPORT": {
@@ -62,14 +62,14 @@
         "tier": "NONE",
         "qualified": false,
         "oosN": 270,
-        "oosEvPct": -0.249
+        "oosEvPct": -0.268
       },
       "SIDE": {
         "source": "geo_tradesim",
         "tier": "NONE",
         "qualified": false,
-        "oosN": 397,
-        "oosEvPct": -0.427
+        "oosN": 412,
+        "oosEvPct": -0.483
       }
     },
     "RISING_CHANNEL": {
@@ -84,17 +84,17 @@
     "DOUBLE_BOTTOM": {
       "BEAR": {
         "source": "geo_tradesim",
-        "tier": "NONE",
+        "tier": "WEAK",
         "qualified": false,
         "oosN": 257,
-        "oosEvPct": -0.056
+        "oosEvPct": 0.105
       },
       "SIDE": {
         "source": "geo_tradesim",
         "tier": "NONE",
         "qualified": false,
-        "oosN": 271,
-        "oosEvPct": -0.956
+        "oosN": 272,
+        "oosEvPct": -0.885
       }
     },
     "INVERSE_HEAD_AND_SHOULDERS": {
@@ -103,7 +103,7 @@
         "tier": "WEAK",
         "qualified": false,
         "oosN": 51,
-        "oosEvPct": 1.334
+        "oosEvPct": 1.326
       }
     },
     "FAILED_BREAKDOWN": {
@@ -111,8 +111,8 @@
         "source": "geo_tradesim",
         "tier": "NONE",
         "qualified": false,
-        "oosN": 89,
-        "oosEvPct": -0.326
+        "oosN": 94,
+        "oosEvPct": -0.236
       }
     },
     "zombie_breakout": {
@@ -139,8 +139,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "NONE",
-        "excessPct": -0.545,
-        "n": 4269
+        "excessPct": -0.57,
+        "n": 4291
       }
     },
     "trend_up_pullback": {
@@ -159,8 +159,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "NONE",
-        "excessPct": -0.405,
-        "n": 1374
+        "excessPct": -0.43,
+        "n": 1386
       }
     },
     "structure_breakdown_risk": {
@@ -179,8 +179,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "WEAK",
-        "excessPct": 1.935,
-        "n": 12538
+        "excessPct": 2.02,
+        "n": 12701
       }
     },
     "resistance_breakout": {
@@ -199,8 +199,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "NONE",
-        "excessPct": 0.025,
-        "n": 154
+        "excessPct": -0.03,
+        "n": 155
       }
     },
     "horizontal_support_rebound": {
@@ -219,8 +219,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "NONE",
-        "excessPct": 0.425,
-        "n": 2822
+        "excessPct": 0.42,
+        "n": 2849
       }
     },
     "overheated_pullback_risk": {
@@ -239,8 +239,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "WEAK",
-        "excessPct": 2.555,
-        "n": 923
+        "excessPct": 2.56,
+        "n": 930
       }
     },
     "overheated_chase_risk": {
@@ -259,7 +259,7 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "WEAK",
-        "excessPct": 3.355,
+        "excessPct": 3.34,
         "n": 164
       }
     },
@@ -279,8 +279,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "WEAK",
-        "excessPct": 1.495,
-        "n": 2122
+        "excessPct": 1.46,
+        "n": 2134
       }
     },
     "downtrend_bounce_trap": {
@@ -293,8 +293,8 @@
       "BEAR": {
         "source": "engine_excess",
         "tier": "WEAK",
-        "excessPct": 8.265,
-        "n": 175
+        "excessPct": 8.29,
+        "n": 176
       }
     }
   }
