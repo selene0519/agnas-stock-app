@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-12T11:23:14.568704+00:00",
+  "generatedAt": "2026-12-13T23:45:58.508753+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -57,7 +57,7 @@
     "fingerprint": "7f3642213237690bb880"
   },
   "data": {
-    "rawJournalRows": 6882,
+    "rawJournalRows": 6887,
     "forwardIndependentRows": 532,
     "labeledIndependentDecisions": 504,
     "distinctSignalDates": 26,
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 0,
+    "predictionJournalRows": 1,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,23 +139,23 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 0,
+      "appendedRows": 1,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "none",
-      "candidateRowsConsidered": 0
+      "recordMarket": "all",
+      "candidateRowsConsidered": 1
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 0,
+      "predictionRows": 1,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 0,
+      "unresolvedPredictions": 1,
       "immutableConflicts": 0,
       "schemaError": null
     },
@@ -172,7 +172,7 @@
       "candidateKey": "60c2e6e77728284ed2b55156",
       "economicEventKey": "e605604da14e77e0138d8f92",
       "signalDate": "2026-12-11",
-      "generatedAt": "2026-12-12T11:22:57.971721+00:00",
+      "generatedAt": "2026-12-13T23:45:42.164837+00:00",
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
@@ -188,7 +188,7 @@
       "predictionLower90Pct": 4.275237,
       "baselinePredictionPct": -3.269314,
       "predictionId": "c620a8f70a003c686ccd51af5694",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     }
   ],
   "forwardOosAudit": [],
