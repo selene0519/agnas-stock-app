@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-14T14:14:57.901090+00:00",
+  "generatedAt": "2026-12-14T22:07:52.934408+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -59,11 +59,11 @@
   "data": {
     "rawJournalRows": 6924,
     "forwardIndependentRows": 532,
-    "labeledIndependentDecisions": 504,
-    "distinctSignalDates": 26,
+    "labeledIndependentDecisions": 506,
+    "distinctSignalDates": 27,
     "skipped": {
       "SHORT_ESTIMATION": 13,
-      "UNRESOLVED_EVENT_WINDOW": 15
+      "UNRESOLVED_EVENT_WINDOW": 13
     }
   },
   "validation": {
@@ -96,15 +96,15 @@
       "LOW_SELECTED_OOS_PREDICTIONS",
       "SELECTED_ALPHA_LOWER_CI_NOT_POSITIVE"
     ],
-    "oosPredictions": 4,
-    "oosSignalDates": 2,
+    "oosPredictions": 6,
+    "oosSignalDates": 3,
     "selectedOosPredictions": 0,
     "selectedOosSignalDates": 0,
     "selectedBlockMeanResidualAlphaPct": null,
     "selectedBlockBootstrapCi95": null,
-    "modelRmse": 7.279675,
-    "expandingMeanRmse": 8.526828,
-    "rankIcSpearman": 0.8,
+    "modelRmse": 9.527388,
+    "expandingMeanRmse": 10.365413,
+    "rankIcSpearman": 0.485714,
     "temporalLeakageViolations": 0,
     "source": "RECOMPUTED_EXPANDING_WALK_FORWARD_RESEARCH_ONLY",
     "promotionEligible": false
@@ -225,6 +225,34 @@
       "predictionLower90Pct": -21.253440285009816,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 11.137769256201784
+    },
+    {
+      "candidateKey": "1fae1f8a61f6b40149f5bce1",
+      "signalDate": "2026-11-13",
+      "labelAvailableDate": "2026-12-14",
+      "trainMaxLabelAvailableDate": "2026-08-25",
+      "trainRows": 501,
+      "trainDates": 25,
+      "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
+      "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
+      "predictedResidualAlphaPct": -4.362806961259869,
+      "predictionLower90Pct": -22.468322272085516,
+      "baselinePredictionPct": -3.3048166452098195,
+      "realizedResidualAlphaPct": 13.715653100767373
+    },
+    {
+      "candidateKey": "c5c0f26b6997189f344986ac",
+      "signalDate": "2026-11-13",
+      "labelAvailableDate": "2026-12-14",
+      "trainMaxLabelAvailableDate": "2026-08-25",
+      "trainRows": 501,
+      "trainDates": 25,
+      "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
+      "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
+      "predictedResidualAlphaPct": 2.2903741156048323,
+      "predictionLower90Pct": -15.815141195220813,
+      "baselinePredictionPct": -3.3048166452098195,
+      "realizedResidualAlphaPct": 4.703127237489314
     }
   ]
 }
