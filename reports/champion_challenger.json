@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-12T07:02:01.664501+00:00",
+  "generatedAt": "2026-12-14T10:40:24.796047+00:00",
   "policy": {
     "version": "champion-challenger-v1.4.0",
     "champion": "TOP_3_RAW_CANDIDATES",
@@ -31,8 +31,8 @@
   },
   "recording": {
     "appended": 0,
-    "conflicts": 1,
-    "skipped": 0,
+    "conflicts": 0,
+    "skipped": 120,
     "total": 2296
   },
   "policyCohort": {
@@ -44,7 +44,7 @@
     "excludedPriorPolicyRows": 140
   },
   "integrity": {
-    "immutableConflicts": 1,
+    "immutableConflicts": 0,
     "timeIntegrityViolations": 0,
     "recordHashViolations": 0,
     "invalidRecordIds": [],
@@ -202,7 +202,6 @@
     "promotionEligible": false,
     "decision": "KEEP_CHALLENGER_SHADOW",
     "blockingReasons": [
-      "IMMUTABLE_DECISION_CONFLICT",
       "LOW_COMPLETE_SIGNAL_DATES",
       "LOW_EVALUATED_CHALLENGER_TRADES",
       "NON_POSITIVE_CHALLENGER_RETURN",
