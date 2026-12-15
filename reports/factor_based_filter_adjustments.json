@@ -1,47 +1,6 @@
 {
-  "updatedAt": "2026-12-15 08:48:28",
-  "basedOnR2": 0.0304,
-  "olsSamples": 3994,
-  "rsiCoefficient": 0.0574,
-  "vrCoefficient": 0.4038,
-  "d20Coefficient": -0.1045,
-  "mom5Coefficient": -0.0785,
-  "adjustments": {
-    "rsi_upper_conservative": 78.0,
-    "rsi_upper_balanced": 81.0,
-    "rsi_upper_aggressive": 84.0,
-    "min_vr_conservative": 0.9,
-    "min_vr_balanced": 0.7,
-    "min_vr_aggressive": 0.5,
-    "d20_max_short": 6.0,
-    "d20_max_swing": 8.0,
-    "d20_max_mid": 11.0,
-    "momentum5_insight": "음의 모멘텀이 수익 기여"
-  },
-  "byMarket": {
-    "kr": {
-      "status": "OK",
-      "r2": 0.0065,
-      "n": 1117,
-      "adjustments": {}
-    },
-    "us": {
-      "status": "APPLIED",
-      "r2": 0.05,
-      "n": 2877,
-      "adjustments": {
-        "rsi_upper_conservative": 78.0,
-        "rsi_upper_balanced": 81.0,
-        "rsi_upper_aggressive": 84.0,
-        "min_vr_conservative": 0.9,
-        "min_vr_balanced": 0.7,
-        "min_vr_aggressive": 0.5,
-        "d20_max_short": 6.0,
-        "d20_max_swing": 8.0,
-        "d20_max_mid": 11.0,
-        "momentum5_insight": "음의 모멘텀이 수익 기여"
-      }
-    }
-  },
-  "status": "APPLIED"
+  "status": "LOW_R2",
+  "r2": 0.0296,
+  "message": "R²=0.0296 미약 — 조정 없음 (최소 0.03 필요).",
+  "adjustments": {}
 }
