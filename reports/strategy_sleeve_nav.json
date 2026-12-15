@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T11:21:19.214374+00:00",
+  "generatedAt": "2026-12-15T16:42:41.899281+00:00",
   "basis": {
     "positionFraction": 0.1,
     "startNav": 100.0,
@@ -9,11 +9,11 @@
     "forwardSourcesOnly": true
   },
   "dataQuality": {
-    "totalTrades": 2811,
-    "estimatedTimingTrades": 2811,
+    "totalTrades": 2834,
+    "estimatedTimingTrades": 2834,
     "estimatedTimingNote": "exitDate가 없는 과거 정산분은 만기일로 실현 시점을 근사했다. 곡선의 시점 정확도만 영향받고 최종 NAV는 영향받지 않는다.",
     "excluded": {
-      "nonRealized": 250,
+      "nonRealized": 252,
       "replaySource": 0,
       "beforeCleanWindow": 660,
       "unknownSleeve": 0,
@@ -26,9 +26,9 @@
   },
   "byRegime": {
     "UNRECORDED": {
-      "trades": 2811,
-      "winRate": 0.4077,
-      "avgReturnPct": -0.241,
+      "trades": 2834,
+      "winRate": 0.4065,
+      "avgReturnPct": -0.2431,
       "sampleWarning": null
     }
   },
@@ -2042,16 +2042,16 @@
       ]
     },
     "conservative_mid": {
-      "trades": 507,
-      "nav": 81.2717,
-      "totalReturnPct": -18.7283,
-      "winRate": 0.2367,
-      "avgReturnPct": -0.4072,
-      "avgGainPct": 1.006,
-      "avgLossPct": -0.8454,
-      "payoffRatio": 1.19,
-      "maxDrawdownPct": 19.08,
-      "estimatedTimingTrades": 507,
+      "trades": 517,
+      "nav": 80.9578,
+      "totalReturnPct": -19.0422,
+      "winRate": 0.234,
+      "avgReturnPct": -0.4068,
+      "avgGainPct": 1.0005,
+      "avgLossPct": -0.8368,
+      "payoffRatio": 1.196,
+      "maxDrawdownPct": 19.42,
+      "estimatedTimingTrades": 517,
       "curve": [
         {
           "date": "2026-08-12",
@@ -5094,6 +5094,66 @@
           "nav": 81.2717,
           "symbol": "ELF",
           "returnPct": -0.9793
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 81.2255,
+          "symbol": "AAPL",
+          "returnPct": -0.569
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 81.2206,
+          "symbol": "ABBV",
+          "returnPct": -0.06
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 81.1572,
+          "symbol": "ABNB",
+          "returnPct": -0.7804
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 81.1309,
+          "symbol": "AMZN",
+          "returnPct": -0.3244
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 81.0904,
+          "symbol": "CEG",
+          "returnPct": -0.4988
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 81.011,
+          "symbol": "ELF",
+          "returnPct": -0.9793
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 80.94,
+          "symbol": "GS",
+          "returnPct": -0.8768
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 80.9353,
+          "symbol": "JNJ",
+          "returnPct": -0.0581
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 80.9629,
+          "symbol": "JPM",
+          "returnPct": 0.3406
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 80.9578,
+          "symbol": "SCHD",
+          "returnPct": -0.0626
         }
       ]
     },
@@ -6698,16 +6758,16 @@
       ]
     },
     "balanced_mid": {
-      "trades": 487,
-      "nav": 100.3845,
-      "totalReturnPct": 0.3845,
-      "winRate": 0.5195,
-      "avgReturnPct": 0.0094,
-      "avgGainPct": 0.901,
-      "avgLossPct": -0.9545,
-      "payoffRatio": 0.944,
+      "trades": 493,
+      "nav": 99.9631,
+      "totalReturnPct": -0.0369,
+      "winRate": 0.5172,
+      "avgReturnPct": 0.0009,
+      "avgGainPct": 0.9175,
+      "avgLossPct": -0.9812,
+      "payoffRatio": 0.935,
       "maxDrawdownPct": 5.54,
-      "estimatedTimingTrades": 487,
+      "estimatedTimingTrades": 493,
       "curve": [
         {
           "date": "2026-08-26",
@@ -9630,6 +9690,42 @@
           "nav": 100.3845,
           "symbol": "MCD",
           "returnPct": 5.6575
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 99.4659,
+          "symbol": "CELH",
+          "returnPct": -9.1509
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 99.3751,
+          "symbol": "DIS",
+          "returnPct": -0.9126
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 99.3692,
+          "symbol": "HD",
+          "returnPct": -0.06
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 99.3641,
+          "symbol": "LLY",
+          "returnPct": -0.0507
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 99.4008,
+          "symbol": "MA",
+          "returnPct": 0.3689
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 99.9631,
+          "symbol": "MCD",
+          "returnPct": 5.6575
         }
       ]
     },
@@ -11456,16 +11552,16 @@
       ]
     },
     "aggressive_mid": {
-      "trades": 928,
-      "nav": 86.8791,
-      "totalReturnPct": -13.1209,
-      "winRate": 0.4159,
-      "avgReturnPct": -0.1497,
-      "avgGainPct": 0.9669,
-      "avgLossPct": -0.9449,
-      "payoffRatio": 1.023,
+      "trades": 935,
+      "nav": 86.5631,
+      "totalReturnPct": -13.4369,
+      "winRate": 0.416,
+      "avgReturnPct": -0.1525,
+      "avgGainPct": 0.9642,
+      "avgLossPct": -0.948,
+      "payoffRatio": 1.017,
       "maxDrawdownPct": 18.02,
-      "estimatedTimingTrades": 928,
+      "estimatedTimingTrades": 935,
       "curve": [
         {
           "date": "2026-08-26",
@@ -17032,6 +17128,48 @@
         {
           "date": "2026-12-15",
           "nav": 86.8791,
+          "symbol": "PG",
+          "returnPct": 1.6597
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.5387,
+          "symbol": "COST",
+          "returnPct": -3.9183
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.491,
+          "symbol": "DIS",
+          "returnPct": -0.551
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.4814,
+          "symbol": "HD",
+          "returnPct": -0.1105
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.4029,
+          "symbol": "JNJ",
+          "returnPct": -0.9084
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.4092,
+          "symbol": "LLY",
+          "returnPct": 0.073
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.4196,
+          "symbol": "NVO",
+          "returnPct": 0.1213
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 86.5631,
           "symbol": "PG",
           "returnPct": 1.6597
         }

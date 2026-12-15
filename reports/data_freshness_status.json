@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T11:21:39.977128+00:00",
+  "generatedAt": "2026-12-15T16:42:57.388306+00:00",
   "overall": "WARN",
   "criticalFailures": 0,
   "hardFailures": 0,
@@ -16,30 +16,30 @@
     {
       "name": "kr_ohlcv",
       "status": "OK",
-      "detail": "1.47d, asOf=2026-12-14",
+      "detail": "0.7d, asOf=2026-12-15",
       "critical": true,
-      "ageDays": 1.47
+      "ageDays": 0.7
     },
     {
       "name": "kr_kospi_ohlcv",
       "status": "OK",
-      "detail": "1.47d, asOf=2026-12-14, kr_KOSPI_daily.csv trailing OHLC is valid",
+      "detail": "0.7d, asOf=2026-12-15, kr_KOSPI_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 1.47
+      "ageDays": 0.7
     },
     {
       "name": "kr_kosdaq_ohlcv",
       "status": "OK",
-      "detail": "1.47d, asOf=2026-12-14, kr_KOSDAQ_daily.csv trailing OHLC is valid",
+      "detail": "0.7d, asOf=2026-12-15, kr_KOSDAQ_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 1.47
+      "ageDays": 0.7
     },
     {
       "name": "kr_recommendations",
       "status": "OK",
-      "detail": "0.49d, asOf=2026-12-14T23:40:34.533025+00:00",
+      "detail": "0.01d, asOf=2026-12-15T16:32:49.142673+00:00",
       "critical": true,
-      "ageDays": 0.49
+      "ageDays": 0.01
     },
     {
       "name": "collector_steps",
@@ -58,70 +58,70 @@
     {
       "name": "collector_run",
       "status": "OK",
-      "detail": "0.49d, asOf=2026-12-15T08:40:38+09:00, source=cloud:us_close, reportedAt=2026-12-15T08:40:38",
+      "detail": "0.01d, asOf=2026-12-16T01:32:53+09:00, source=cloud:us_close, reportedAt=2026-12-16T01:32:53",
       "critical": true,
-      "ageDays": 0.49
+      "ageDays": 0.01
     },
     {
       "name": "local_collector_run",
       "status": "STALE",
-      "detail": "optional local collector 140.15d old; cloud source remains authoritative",
+      "detail": "optional local collector 140.38d old; cloud source remains authoritative",
       "critical": false,
-      "ageDays": 140.15
+      "ageDays": 140.38
     },
     {
       "name": "vtj_journal",
       "status": "OK",
-      "detail": "0.12d, asOf=2026-12-15T17:35:43+09:00",
+      "detail": "0.15d, asOf=2026-12-15T22:08:46+09:00",
       "critical": false,
-      "ageDays": 0.12
+      "ageDays": 0.15
     },
     {
       "name": "live_calibration",
       "status": "OK",
-      "detail": "0.47d, asOf=2026-12-15",
+      "detail": "-0.3d, asOf=2026-12-16",
       "critical": false,
-      "ageDays": 0.47
+      "ageDays": -0.3
     },
     {
       "name": "strategy_win_rates",
       "status": "OK",
-      "detail": "-0.37d, asOf=2026-12-15 20:21:19",
+      "detail": "-0.37d, asOf=2026-12-16 01:42:41",
       "critical": false,
       "ageDays": -0.37
     },
     {
       "name": "prediction_capture",
       "status": "OK",
-      "detail": "0.48d, asOf=2026-12-15T08:47:59.110439+09:00",
+      "detail": "0.0d, asOf=2026-12-16T01:36:23.858414+09:00",
       "critical": true,
-      "ageDays": 0.48
+      "ageDays": 0.0
     },
     {
       "name": "capture_continuity",
       "status": "OK",
-      "detail": "확정 거래일 10일 중 정상 실행 10일 (저장 대상 0건 6일)",
+      "detail": "확정 거래일 11일 중 정상 실행 11일 (저장 대상 0건 7일)",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "settlement_backlog",
       "status": "OK",
-      "detail": "만기경과 미정산 0건 / 대기중 360건",
+      "detail": "만기경과 미정산 0건 / 대기중 335건",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "clean_window_samples",
       "status": "OK",
-      "detail": "clean window(2026-07-10) 정산표본 2811건 / 전체 정산 3471건 / 원장 4081행",
+      "detail": "clean window(2026-07-10) 정산표본 2834건 / 전체 정산 3494건 / 원장 4081행",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "live_gate_promotion",
       "status": "OK",
-      "detail": "승격 1/15셀 (기준 effN≥30, 최대 184.4, global effN 189.3 승률 2.6%) — 활성: 0-72|SIDE",
+      "detail": "승격 1/15셀 (기준 effN≥30, 최대 210.7, global effN 215.5 승률 2.2%) — 활성: 0-72|SIDE",
       "critical": false,
       "ageDays": null
     }
