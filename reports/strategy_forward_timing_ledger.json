@@ -6888,6 +6888,738 @@
               "setup": "상승·지수 대비 상대강세"
             }
           ]
+        },
+        "2026-12-16": {
+          "sealedAt": "2026-12-17T07:17:47.426733+09:00",
+          "regime": "BEAR",
+          "generationTimestamp": "2026-12-16T22:12:15.149375+00:00",
+          "filterStages": {
+            "conservative_short": {
+              "REGIME_SCORE_FLOOR": 141,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "conservative_swing": {
+              "REGIME_SCORE_FLOOR": 141,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "conservative_mid": {
+              "REGIME_SCORE_FLOOR": 141,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "balanced_short": {
+              "REGIME_SCORE_FLOOR": 141,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "balanced_swing": {
+              "REGIME_SCORE_FLOOR": 141,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "balanced_mid": {
+              "REGIME_SCORE_FLOOR": 141,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "aggressive_short": {
+              "MARKET_MODE_DISABLED": 141
+            },
+            "aggressive_swing": {
+              "MARKET_MODE_DISABLED": 141
+            },
+            "aggressive_mid": {
+              "MARKET_MODE_DISABLED": 141
+            }
+          },
+          "candidates": [
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "AVGO",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 360.67999267578125,
+                "stop": 342.8591306413923,
+                "target": 396.3217167445591,
+                "score": 8.934872856559439,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 369.260009765625
+              },
+              "name": "Broadcom",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +14.0% · 지수 대비 +18.0%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "ORCL",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 112.41999816894531,
+                "stop": 106.17760370526995,
+                "target": 124.90478709629603,
+                "score": 6.837921135283274,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 120.9000015258789
+              },
+              "name": "Oracle",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +13.2% · 지수 대비 +17.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "SHOP",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 168.25999450683594,
+                "stop": 159.730458177839,
+                "target": 185.3190671648298,
+                "score": 4.659272841127772,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 172.0500030517578
+              },
+              "name": "Shopify",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +9.2% · 지수 대비 +13.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 29.415041879245212,
+                "target": 36.719917385918755,
+                "score": 44.44305437169162,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +50.6% · 지수 대비 +55.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 418.67931333269394,
+                "target": 528.4513403756278,
+                "score": 42.42393983194806,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +47.2% · 지수 대비 +52.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "NET",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 348.510009765625,
+                "stop": 312.7139439719064,
+                "target": 420.1021413530622,
+                "score": 15.069248274253116,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 389.0
+              },
+              "name": "Cloudflare",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +22.4% · 지수 대비 +27.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "APP",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 448.2099914550781,
+                "stop": 402.5288541521345,
+                "target": 539.5722660609654,
+                "score": 37.54959898983348,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 459.125
+              },
+              "name": "AppLovin",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +36.3% · 지수 대비 +46.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 28.603389045170374,
+                "target": 38.34322305406843,
+                "score": 32.426372976574505,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +33.5% · 지수 대비 +43.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 406.4824214390346,
+                "target": 552.8451241629464,
+                "score": 21.801587813337946,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +21.5% · 지수 대비 +31.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 26.980083377020698,
+                "target": 41.589834390367784,
+                "score": 109.90608762335594,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +115.2% · 지수 대비 +121.0%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "OKTA",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 209.5399932861328,
+                "stop": 164.7088068825858,
+                "target": 299.20236609322683,
+                "score": 79.5026503479503,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 244.99000549316406
+              },
+              "name": "Okta",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +85.4% · 지수 대비 +91.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 382.08863765171594,
+                "target": 601.6326917375837,
+                "score": 57.44574288984654,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +61.4% · 지수 대비 +67.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "AVGO",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 360.67999267578125,
+                "stop": 339.71427263532365,
+                "target": 406.80457676478795,
+                "score": 24.954816644281763,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 369.260009765625
+              },
+              "name": "Broadcom",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +14.0% · 지수 대비 +18.0%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "ORCL",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 112.41999816894531,
+                "stop": 105.07600468226842,
+                "target": 128.5767838396345,
+                "score": 23.679454413622537,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 120.9000015258789
+              },
+              "name": "Oracle",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +13.2% · 지수 대비 +17.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "SHOP",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 168.25999450683594,
+                "stop": 158.2252458844866,
+                "target": 190.33644147600447,
+                "score": 17.750698180438363,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 172.0500030517578
+              },
+              "name": "Shopify",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +9.2% · 지수 대비 +13.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 28.985343320029124,
+                "target": 38.15224591663905,
+                "score": 80.84120365738139,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +50.6% · 지수 대비 +55.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 412.2221352713449,
+                "target": 549.9752672467913,
+                "score": 75.75229391593139,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +47.2% · 지수 대비 +52.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "RGTI",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 10.420000076293945,
+                "stop": 8.926428743771144,
+                "target": 13.705857007844108,
+                "score": 39.70644562435987,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 12.350000381469727
+              },
+              "name": "Rigetti",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +23.2% · 지수 대비 +28.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "APP",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 448.2099914550781,
+                "stop": 394.4674769810268,
+                "target": 566.4435232979911,
+                "score": 64.50493068441179,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 459.125
+              },
+              "name": "AppLovin",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +36.3% · 지수 대비 +46.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 28.030457632882253,
+                "target": 40.252994428362165,
+                "score": 60.30049992950291,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +33.5% · 지수 대비 +43.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 397.8728506905692,
+                "target": 581.5436933244978,
+                "score": 42.30308425281342,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +21.5% · 지수 대비 +31.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 26.12068625858852,
+                "target": 44.45449145180839,
+                "score": 178.6100776283239,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +115.2% · 지수 대비 +121.0%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "OKTA",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 209.5399932861328,
+                "stop": 156.79742104666573,
+                "target": 325.5736522129604,
+                "score": 133.8826347888762,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 244.99000549316406
+              },
+              "name": "Okta",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +85.4% · 지수 대비 +91.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 369.1742815290179,
+                "target": 644.6805454799107,
+                "score": 97.85932259622513,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +61.4% · 지수 대비 +67.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "AVGO",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 360.67999267578125,
+                "stop": 336.56941462925505,
+                "target": 420.95643779209684,
+                "score": 35.02383936480402,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 369.260009765625
+              },
+              "name": "Broadcom",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +14.0% · 지수 대비 +18.0%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "ORCL",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 112.41999816894531,
+                "stop": 103.97440565926688,
+                "target": 133.5339794431414,
+                "score": 34.04228961398268,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 120.9000015258789
+              },
+              "name": "Oracle",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +13.2% · 지수 대비 +17.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "ALAB",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-16",
+                "entry": 207.41000366210938,
+                "stop": 182.36941044398716,
+                "target": 270.0114867074149,
+                "score": 30.237884281848327,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 240.0500030517578
+              },
+              "name": "Astera Labs",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +7.9% · 지수 대비 +11.9%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 28.55564476081303,
+                "target": 40.08588943311146,
+                "score": 106.19954943438134,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +50.6% · 지수 대비 +55.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 405.7649572099958,
+                "target": 579.032568522862,
+                "score": 102.90667676572924,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +47.2% · 지수 대비 +52.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "COHR",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-16",
+                "entry": 258.9800109863281,
+                "stop": 221.75204865591866,
+                "target": 352.04991681235174,
+                "score": 53.697581214875115,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 276.75
+              },
+              "name": "Coherent",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +22.8% · 지수 대비 +27.8%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "APP",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 448.2099914550781,
+                "stop": 386.4060998099191,
+                "target": 602.7197205679757,
+                "score": 86.30067811335176,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 459.125
+              },
+              "name": "AppLovin",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +36.3% · 지수 대비 +46.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 27.457526220594133,
+                "target": 42.83118578365871,
+                "score": 77.13482337374151,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +33.5% · 지수 대비 +43.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 389.2632799421038,
+                "target": 620.2867616925921,
+                "score": 56.63060945810341,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +21.5% · 지수 대비 +31.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "S",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 31.850000381469727,
+                "stop": 25.261289140156336,
+                "target": 48.321778484753196,
+                "score": 236.274264124602,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 34.189998626708984
+              },
+              "name": "SentinelOne",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +115.2% · 지수 대비 +121.0%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "OKTA",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 209.5399932861328,
+                "stop": 148.8860352107457,
+                "target": 361.1748884746006,
+                "score": 178.02734162342176,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 244.99000549316406
+              },
+              "name": "Okta",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +85.4% · 지수 대비 +91.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "us",
+                "symbol": "PANW",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-16",
+                "entry": 455.2699890136719,
+                "stop": 356.2599254063198,
+                "target": 702.7951480320521,
+                "score": 132.09893106841824,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 481.239990234375
+              },
+              "name": "Palo Alto Networks",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +61.4% · 지수 대비 +67.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            }
+          ]
         }
       }
     }

@@ -1,18 +1,18 @@
 {
   "status": "OK",
   "market": "all",
-  "sampleCount": 809,
+  "sampleCount": 812,
   "excludedInconsistentOutcomeCount": 3,
-  "excludedBySourcePolicyCount": 3710,
+  "excludedBySourcePolicyCount": 3725,
   "calibrationBasis": "forward_only(SOURCE_CALIBRATION_WEIGHTS>0)",
   "sourceBreakdown": [
     {
       "sourceType": "FORWARD_RESEARCH_TRADE",
       "calibrationWeight": 0.0,
       "admissible": false,
-      "n": 1899,
-      "winRate": 0.1264,
-      "avgPnlPct": -2.741
+      "n": 1914,
+      "winRate": 0.1254,
+      "avgPnlPct": -2.734
     },
     {
       "sourceType": "HISTORICAL_REPLAY",
@@ -26,14 +26,14 @@
       "sourceType": "FORWARD_PAPER_TRADE",
       "calibrationWeight": 1.0,
       "admissible": true,
-      "n": 812,
-      "winRate": 0.2919,
-      "avgPnlPct": -3.048
+      "n": 815,
+      "winRate": 0.2908,
+      "avgPnlPct": -3.059
     }
   ],
-  "baseWinRate": 0.2892,
-  "baseAvgPnlPct": -3.063,
-  "generatedAt": "2026-12-17T06:01:59",
+  "baseWinRate": 0.2882,
+  "baseAvgPnlPct": -3.074,
+  "generatedAt": "2026-12-17T07:18:38",
   "autoApplied": false,
   "manualApprovalRequired": true,
   "calibrationSummary": {
@@ -109,14 +109,14 @@
       "manualApprovalRequired": true
     },
     {
-      "feedbackId": "4da9f839c81fc608605a",
+      "feedbackId": "70ae3d5fc1b06f39f592",
       "market": "all",
       "mode": "balanced",
       "horizon": "mid",
-      "n": 114,
-      "winRate": 0.2368,
-      "avgPnlPct": -4.002,
-      "multiplier": 0.683,
+      "n": 117,
+      "winRate": 0.2308,
+      "avgPnlPct": -4.055,
+      "multiplier": 0.678,
       "direction": "REDUCE",
       "suggestedOnly": true,
       "manualApprovalRequired": true

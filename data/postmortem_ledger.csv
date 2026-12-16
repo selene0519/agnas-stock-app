@@ -1,7 +1,7 @@
 symbol,market,recommendationDate,validationDate,winLossResult,failureType,failureReasonTags,chartSignalAtEntry,trendlineLearningStatus,supportResistanceStatus,newsEventTag,disclosureEventTag,earningsEventTag,macroEventTag,sectorEventTag,eventRiskScore,mdd,stopTouched,targetTouched,dataSourceType,eventDataSourceType,postmortemSummary,createdAt
 RDDT,us,,2026-10-27,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,positive_news,neutral_disclosure,,,,0.0,-3.606,True,False,HIGH,cached,RDDT STOP_FIRST | 결과=STOP_HIT 수익률=-3.6061% | 원인태그=[high_volatility_entry] | 뉴스:positive_news | 매크로:inflation_risk (출처 최신성 미검증),2026-10-27T07:25:58
 AMD,us,,2026-09-14,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-6.1,True,False,HIGH,,AMD STOP_FIRST | 결과=STOP_HIT 수익률=-6.0997%,2026-09-14T23:05:11
-HD,us,,2026-07-21,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-7.617,True,False,MED,,HD STOP_FIRST | 결과=STOP_HIT 수익률=-7.6173%,2026-07-21T23:27:17
+HD,us,,2026-12-17,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-6.264,True,False,MED,,HD STOP_FIRST | 결과=STOP_HIT 수익률=-6.2642%,2026-12-17T07:18:11
 ABNB,us,,2026-09-09,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-5.505,True,False,MED,,ABNB STOP_FIRST | 결과=STOP_HIT 수익률=-5.5051%,2026-09-09T23:03:55
 003490,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-9.242,True,False,HIGH,,003490 STOP_FIRST | 결과=STOP_HIT 수익률=-9.2422%,2026-07-29T16:16:46
 HOOD,us,,2026-10-29,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-14.228,True,False,HIGH,,HOOD STOP_FIRST | 결과=STOP_HIT 수익률=-14.2281% | 원인태그=[high_volatility_entry],2026-10-29T07:11:56
@@ -34,7 +34,7 @@ TEM,us,,2026-10-23,STOP_HIT,STOP_FIRST,"high_volatility_entry,deep_drawdown_entr
 032830,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-10.098,True,False,HIGH,,032830 STOP_FIRST | 결과=STOP_HIT 수익률=-10.0976%,2026-07-29T06:10:19
 145020,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-15.49,True,False,HIGH,,145020 STOP_FIRST | 결과=STOP_HIT 수익률=-15.4899%,2026-07-29T16:16:46
 INTC,us,,2026-10-10,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-11.591,True,False,HIGH,,INTC STOP_FIRST | 결과=STOP_HIT 수익률=-11.5908% | 원인태그=[high_volatility_entry],2026-10-10T06:56:54
-COHR,us,,2026-12-16,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,neutral_news,neutral_disclosure,,,,0.0,-0.3,True,False,HIGH,cached,COHR STOP_FIRST | 결과=STOP_HIT 수익률=-0.2997% | 원인태그=[high_volatility_entry] | 매크로:volatility_risk (출처 최신성 미검증),2026-12-16T07:13:53
+COHR,us,,2026-12-17,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,positive_news,neutral_disclosure,,,,0.0,-0.3,True,False,HIGH,cached,COHR STOP_FIRST | 결과=STOP_HIT 수익률=-0.2997% | 원인태그=[high_volatility_entry] | 뉴스:positive_news | 실적:earnings_beat | 매크로:volatility_risk (출처 최신성 미검증),2026-12-17T07:18:11
 009150,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,20.01,,True,False,HIGH,,009150 STOP_FIRST | 결과=STOP_HIT 수익률=1.4525%,2026-07-29T06:10:20
 000660,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,15.86,-2.521,True,False,HIGH,,000660 STOP_FIRST | 결과=STOP_HIT 수익률=-2.5213%,2026-07-29T06:10:21
 LYFT,us,,2026-09-09,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-8.004,True,False,MED,,LYFT STOP_FIRST | 결과=STOP_HIT 수익률=-8.0043% | 원인태그=[high_volatility_entry],2026-09-09T16:18:21
@@ -54,8 +54,8 @@ SE,us,,2026-09-09,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,
 133690,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-2.143,True,False,MED,,133690 STOP_FIRST | 결과=STOP_HIT 수익률=-2.1428%,2026-07-29T06:10:19
 LRCX,us,,2026-10-15,STOP_HIT,STOP_FIRST,"high_volatility_entry,deep_drawdown_entry",,NO_DATA,not_used,,,,,,0.0,-7.604,True,False,HIGH,,"LRCX STOP_FIRST | 결과=STOP_HIT 수익률=-7.6041% | 원인태그=[high_volatility_entry,deep_drawdown_entry]",2026-10-15T07:00:29
 240810,kr,,2026-10-15,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-16.083,True,False,HIGH,,240810 STOP_FIRST | 결과=STOP_HIT 수익률=-16.0831% | 원인태그=[high_volatility_entry],2026-10-15T09:59:58
-LLY,us,,2026-10-05,TIME_EXIT_NEAR_STOP,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-2.016,False,False,HIGH,,LLY STOP_FIRST | 결과=TIME_EXIT_NEAR_STOP 수익률=-2.0156%,2026-10-05T23:08:16
-PG,us,,2026-10-01,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-3.581,True,False,MED,,PG STOP_FIRST | 결과=STOP_HIT 수익률=-3.5806%,2026-10-01T23:06:06
+LLY,us,,2026-12-17,STOP_HIT,STOP_FIRST,overbought_entry,,NO_DATA,not_used,,,,,,0.0,-7.768,True,False,HIGH,,LLY STOP_FIRST | 결과=STOP_HIT 수익률=-7.7681% | 원인태그=[overbought_entry],2026-12-17T07:18:11
+PG,us,,2026-12-17,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-4.21,True,False,MED,,PG STOP_FIRST | 결과=STOP_HIT 수익률=-4.2102%,2026-12-17T07:18:11
 DIS,us,,2026-09-09,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-5.458,True,False,MED,,DIS STOP_FIRST | 결과=STOP_HIT 수익률=-5.4582%,2026-09-09T23:03:55
 011070,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,18.72,-4.266,True,False,HIGH,,011070 STOP_FIRST | 결과=STOP_HIT 수익률=-4.2661%,2026-07-29T06:10:20
 005380,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,22.7,-6.083,True,False,HIGH,,005380 STOP_FIRST | 결과=STOP_HIT 수익률=-6.0835%,2026-07-29T06:10:20
@@ -94,7 +94,7 @@ UNH,us,,2026-09-23,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-4.006,Tr
 214150,kr,,2026-07-29,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-10.836,True,False,HIGH,,214150 STOP_FIRST | 결과=STOP_HIT 수익률=-10.8356%,2026-07-29T16:16:46
 META,us,,2026-11-26,STOP_HIT,STOP_FIRST,"negative_news,high_volatility_entry",,NO_DATA,not_used,negative_news,neutral_disclosure,,,,0.0,-4.938,True,False,HIGH,cached,"META STOP_FIRST | 결과=STOP_HIT 수익률=-4.9377% | 원인태그=[negative_news,high_volatility_entry] | 뉴스:negative_news | 매크로:volatility_risk (출처 최신성 미검증)",2026-11-26T13:10:18
 RBLX,us,,2026-09-29,STOP_HIT,STOP_FIRST,"high_volatility_entry,overbought_entry",,NO_DATA,not_used,,,,,,0.0,-10.411,True,False,MED,,"RBLX STOP_FIRST | 결과=STOP_HIT 수익률=-10.4105% | 원인태그=[high_volatility_entry,overbought_entry]",2026-09-29T16:16:23
-AAPL,us,,2026-12-16,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,neutral_news,neutral_disclosure,,,,0.0,-4.786,True,False,HIGH,cached,AAPL STOP_FIRST | 결과=STOP_HIT 수익률=-4.7862% | 매크로:volatility_risk (출처 최신성 미검증),2026-12-16T07:13:53
+AAPL,us,,2026-12-17,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,neutral_news,neutral_disclosure,,,,0.0,-4.786,True,False,HIGH,cached,AAPL STOP_FIRST | 결과=STOP_HIT 수익률=-4.7862% | 매크로:volatility_risk (출처 최신성 미검증),2026-12-17T07:18:11
 ABBV,us,,2026-09-09,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-4.516,True,False,MED,,ABBV STOP_FIRST | 결과=STOP_HIT 수익률=-4.5164%,2026-09-09T23:03:55
 017670,kr,,2026-08-10,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-10.872,True,False,HIGH,,017670 STOP_FIRST | 결과=STOP_HIT 수익률=-10.8724% | 원인태그=[high_volatility_entry],2026-08-10T16:17:18
 HPE,us,,2026-11-06,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-14.939,True,False,HIGH,,HPE STOP_FIRST | 결과=STOP_HIT 수익률=-14.9389% | 원인태그=[high_volatility_entry],2026-11-06T07:16:00
@@ -112,7 +112,7 @@ MDB,us,,2026-09-28,STOP_HIT,STOP_FIRST,"high_volatility_entry,deep_drawdown_entr
 PLTR,us,,2026-11-04,STOP_HIT,STOP_FIRST,overbought_entry,,NO_DATA,not_used,,,,,,0.0,-12.232,True,False,HIGH,,PLTR STOP_FIRST | 결과=STOP_HIT 수익률=-12.2322% | 원인태그=[overbought_entry],2026-11-04T07:23:48
 CRWD,us,,2026-12-08,TIME_EXIT_NEAR_STOP,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,,False,False,HIGH,,CRWD STOP_FIRST | 결과=TIME_EXIT_NEAR_STOP 수익률=9.54% | 원인태그=[high_volatility_entry],2026-12-08T06:25:25
 NET,us,,2026-10-31,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-10.163,True,False,HIGH,,NET STOP_FIRST | 결과=STOP_HIT 수익률=-10.1628% | 원인태그=[high_volatility_entry],2026-10-31T07:09:04
-LITE,us,,2026-12-16,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,neutral_news,neutral_disclosure,,,,0.0,-0.3,True,False,HIGH,cached,LITE STOP_FIRST | 결과=STOP_HIT 수익률=-0.2997% | 원인태그=[high_volatility_entry] | 매크로:volatility_risk (출처 최신성 미검증),2026-12-16T07:13:53
+LITE,us,,2026-12-17,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,neutral_news,neutral_disclosure,,,,0.0,-0.3,True,False,HIGH,cached,LITE STOP_FIRST | 결과=STOP_HIT 수익률=-0.2997% | 원인태그=[high_volatility_entry] | 실적:earnings_beat | 매크로:volatility_risk (출처 최신성 미검증),2026-12-17T07:18:11
 MA,us,,2026-09-08,STOP_HIT,STOP_FIRST,overbought_entry,,NO_DATA,not_used,,,,,,0.0,-3.805,True,False,MED,,MA STOP_FIRST | 결과=STOP_HIT 수익률=-3.8054% | 원인태그=[overbought_entry],2026-09-08T23:03:14
 ADBE,us,,2026-09-10,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-4.78,True,False,MED,,ADBE STOP_FIRST | 결과=STOP_HIT 수익률=-4.78%,2026-09-10T23:03:18
 PATH,us,,2026-09-08,STOP_HIT,STOP_FIRST,"high_volatility_entry,deep_drawdown_entry",,NO_DATA,not_used,,,,,,0.0,-7.194,True,False,HIGH,,"PATH STOP_FIRST | 결과=STOP_HIT 수익률=-7.1939% | 원인태그=[high_volatility_entry,deep_drawdown_entry]",2026-09-08T23:03:14
@@ -141,10 +141,10 @@ WDC,us,,2026-12-14,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,33.05,-4.65,T
 GM,us,,2026-09-25,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-5.547,True,False,MED,,GM STOP_FIRST | 결과=STOP_HIT 수익률=-5.5471%,2026-09-25T16:17:39
 XLE,us,,2026-12-07,TIME_EXIT_NEAR_STOP,STOP_FIRST,none,,NO_DATA,not_used,,,,,,6.74,-0.343,False,False,HIGH,,XLE STOP_FIRST | 결과=TIME_EXIT_NEAR_STOP 수익률=-0.3434%,2026-12-07T13:20:47
 CRM,us,,2026-09-28,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-6.869,True,False,HIGH,,CRM STOP_FIRST | 결과=STOP_HIT 수익률=-6.8688%,2026-09-28T23:05:28
-GOOGL,us,,2026-12-12,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,neutral_news,neutral_disclosure,,,,0.0,-8.041,True,False,HIGH,cached,GOOGL STOP_FIRST | 결과=STOP_HIT 수익률=-8.0414% | 원인태그=[high_volatility_entry] | 매크로:volatility_risk (출처 최신성 미검증),2026-12-12T07:08:03
+GOOGL,us,,2026-12-17,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,positive_news,neutral_disclosure,,,,0.0,-6.692,True,False,HIGH,cached,GOOGL STOP_FIRST | 결과=STOP_HIT 수익률=-6.6925% | 원인태그=[high_volatility_entry] | 뉴스:positive_news | 매크로:volatility_risk (출처 최신성 미검증),2026-12-17T07:18:11
 VRTX,us,,2026-12-09,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,13.91,-4.557,True,False,HIGH,,VRTX STOP_FIRST | 결과=STOP_HIT 수익률=-4.5569%,2026-12-09T16:25:08
 NOW,us,,2026-10-30,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-11.832,True,False,HIGH,,NOW STOP_FIRST | 결과=STOP_HIT 수익률=-11.8325% | 원인태그=[high_volatility_entry],2026-10-30T07:13:08
-AVAV,us,,2026-12-16,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,positive_news,neutral_disclosure,,,,0.0,-0.3,True,False,HIGH,cached,AVAV STOP_FIRST | 결과=STOP_HIT 수익률=-0.2997% | 원인태그=[high_volatility_entry] | 뉴스:positive_news | 실적:earnings_beat | 매크로:volatility_risk (출처 최신성 미검증),2026-12-16T07:13:53
+AVAV,us,,2026-12-17,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,positive_news,neutral_disclosure,,,,0.0,-0.3,True,False,HIGH,cached,AVAV STOP_FIRST | 결과=STOP_HIT 수익률=-0.2997% | 원인태그=[high_volatility_entry] | 뉴스:positive_news | 실적:earnings_beat | 매크로:volatility_risk (출처 최신성 미검증),2026-12-17T07:18:11
 SPCX,us,,2026-10-31,STOP_HIT,STOP_FIRST,high_volatility_entry,,NO_DATA,not_used,,,,,,0.0,-9.423,True,False,MED,,SPCX STOP_FIRST | 결과=STOP_HIT 수익률=-9.4231% | 원인태그=[high_volatility_entry],2026-10-31T07:09:04
 KO,us,,2026-10-02,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,0.0,-3.887,True,False,MED,,KO STOP_FIRST | 결과=STOP_HIT 수익률=-3.8872%,2026-10-02T16:19:23
 WMT,us,,2026-12-16,STOP_HIT,STOP_FIRST,none,,NO_DATA,not_used,,,,,,13.35,-5.18,True,False,HIGH,,WMT STOP_FIRST | 결과=STOP_HIT 수익률=-5.18%,2026-12-16T01:37:33
