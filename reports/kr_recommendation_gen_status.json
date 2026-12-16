@@ -1,34 +1,34 @@
 {
-  "generatedAt": "2026-12-16T05:42:54.966710+00:00",
+  "generatedAt": "2026-12-16T10:25:27.491965+00:00",
   "source": "ohlcv_quant_scanner",
-  "symbols": 936,
+  "symbols": 0,
   "kisSymbols": 0,
-  "newsSentimentSymbols": 2,
+  "newsSentimentSymbols": 14,
   "financialSymbols": 5,
   "supplySymbols": 742,
   "scanCoverage": {
     "configuredUniverseSymbols": 973,
-    "ohlcvEligibleSymbols": 936,
-    "coverageRatio": 0.962,
-    "status": "OK",
-    "missingSymbols": 37,
+    "ohlcvEligibleSymbols": 0,
+    "coverageRatio": 0.0,
+    "status": "NO_COVERAGE",
+    "missingSymbols": 973,
     "minimumHistoryRows": 30
   },
   "marketRegime": {
     "regime": "BEAR",
     "label": "약세장",
     "scoreAdjust": -15.0,
-    "description": "KOSPI 60일 추세 -25.4%, 거래량비 2.87",
-    "kospiLatest": 5010.0,
-    "distToMa20": -1.86,
-    "trend60": -25.42,
+    "description": "KOSPI 60일 추세 -24.9%, 거래량비 2.87",
+    "kospiLatest": 5040.0,
+    "distToMa20": -1.25,
+    "trend60": -24.95,
     "volRatio": 2.871,
     "definition": "trend60+거래량(약추세만)",
-    "asOf": "2026-12-15",
+    "asOf": "2026-12-16",
     "source": "kr_KOSPI_daily.csv"
   },
   "evFiltered": 0,
-  "regimeFiltered": 5616,
+  "regimeFiltered": 0,
   "results": {
     "conservative_short": 0,
     "conservative_swing": 0,
@@ -42,43 +42,37 @@
   },
   "filterStages": {
     "conservative_short": {
-      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
-      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
-      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_short": {
-      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
-      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_mid": {
-      "REGIME_SCORE_FLOOR": 936,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_short": {
-      "MARKET_MODE_DISABLED": 936
+      "MARKET_MODE_DISABLED": 0
     },
     "aggressive_swing": {
-      "MARKET_MODE_DISABLED": 936
+      "MARKET_MODE_DISABLED": 0
     },
     "aggressive_mid": {
-      "MARKET_MODE_DISABLED": 936
+      "MARKET_MODE_DISABLED": 0
     }
   }
 }
