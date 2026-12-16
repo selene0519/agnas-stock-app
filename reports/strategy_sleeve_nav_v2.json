@@ -1,6 +1,6 @@
 {
   "status": "OK",
-  "generatedAt": "2026-12-16T10:35:29.187392+00:00",
+  "generatedAt": "2026-12-16T22:25:42.888949+00:00",
   "basis": {
     "startNav": 100.0,
     "positionFraction": 0.1,
@@ -18,8 +18,8 @@
   },
   "dataQuality": {
     "excluded": {
-      "notEvaluated": 75,
-      "nonForwardSource": 6163
+      "notEvaluated": 72,
+      "nonForwardSource": 6166
     }
   },
   "ranking": [
@@ -1963,25 +1963,25 @@
       "distinctSignalDates": 15
     },
     "balanced_mid": {
-      "trades": 2,
-      "candidateTrades": 2,
+      "trades": 5,
+      "candidateTrades": 5,
       "capacityRejectedTrades": 0,
-      "nav": 97.823,
-      "cash": 97.823,
+      "nav": 96.0079,
+      "cash": 96.0079,
       "openPositions": 0,
-      "totalReturnPct": -2.177,
+      "totalReturnPct": -3.9921,
       "winRate": 0.0,
-      "avgNetPnlPct": -10.885,
+      "avgNetPnlPct": -8.0025,
       "payoffRatio": null,
       "profitFactor": 0.0,
-      "maxDrawdownPct": 2.177,
-      "maxInvestedPct": 20.0,
+      "maxDrawdownPct": 3.9921,
+      "maxInvestedPct": 40.0,
       "curve": [
         {
           "date": "2026-11-20",
           "nav": 99.1815,
-          "cash": 89.1815,
-          "openPositions": 1,
+          "cash": 69.1815,
+          "openPositions": 3,
           "symbol": "AMZN",
           "market": "us",
           "netPnlPct": -8.1848
@@ -1989,54 +1989,149 @@
         {
           "date": "2026-11-20",
           "nav": 97.823,
-          "cash": 97.823,
-          "openPositions": 0,
+          "cash": 77.823,
+          "openPositions": 2,
           "symbol": "ANET",
           "market": "us",
           "netPnlPct": -13.5853
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 97.4111,
+          "cash": 77.4111,
+          "openPositions": 2,
+          "symbol": "PG",
+          "market": "us",
+          "netPnlPct": -4.2102
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 96.7847,
+          "cash": 86.7847,
+          "openPositions": 1,
+          "symbol": "HD",
+          "market": "us",
+          "netPnlPct": -6.2642
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 96.0079,
+          "cash": 96.0079,
+          "openPositions": 0,
+          "symbol": "LLY",
+          "market": "us",
+          "netPnlPct": -7.7681
         }
       ],
       "valuationStatus": "OK",
       "dailyCurve": [
         {
           "date": "2026-11-11",
-          "nav": 99.795
+          "nav": 99.8199
         },
         {
           "date": "2026-11-12",
-          "nav": 99.8417
+          "nav": 99.7968
         },
         {
           "date": "2026-11-13",
-          "nav": 99.813
+          "nav": 99.8812
         },
         {
           "date": "2026-11-16",
-          "nav": 99.4851
+          "nav": 99.4319
         },
         {
           "date": "2026-11-17",
-          "nav": 99.4903
+          "nav": 99.0809
         },
         {
           "date": "2026-11-18",
-          "nav": 99.8527
+          "nav": 99.1754
         },
         {
           "date": "2026-11-19",
-          "nav": 99.0712
+          "nav": 98.1457
         },
         {
           "date": "2026-11-20",
-          "nav": 97.823
+          "nav": 96.9372
+        },
+        {
+          "date": "2026-11-23",
+          "nav": 97.2604
+        },
+        {
+          "date": "2026-11-24",
+          "nav": 97.7789
+        },
+        {
+          "date": "2026-11-25",
+          "nav": 97.8887
+        },
+        {
+          "date": "2026-11-27",
+          "nav": 97.9153
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 97.7322
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 97.6107
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 97.8752
+        },
+        {
+          "date": "2026-12-03",
+          "nav": 97.6967
+        },
+        {
+          "date": "2026-12-04",
+          "nav": 97.9144
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 97.8632
+        },
+        {
+          "date": "2026-12-08",
+          "nav": 97.7413
+        },
+        {
+          "date": "2026-12-09",
+          "nav": 97.6592
+        },
+        {
+          "date": "2026-12-10",
+          "nav": 97.0847
+        },
+        {
+          "date": "2026-12-11",
+          "nav": 97.1067
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 96.8245
+        },
+        {
+          "date": "2026-12-15",
+          "nav": 96.3989
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 96.0079
         }
       ],
       "missingPositionMarks": 0,
       "missingCalendars": [],
-      "dailyMarkedMaxDrawdownPct": 2.177,
+      "dailyMarkedMaxDrawdownPct": 3.9921,
       "strategyFingerprint": "939110ccf3780f362d6a836f",
       "duplicateDecisionRowsRemoved": 0,
-      "distinctSignalDates": 2
+      "distinctSignalDates": 3
     },
     "aggressive_short": {
       "trades": 43,
@@ -7361,25 +7456,25 @@
         "distinctSignalDates": 14
       },
       "balanced_mid": {
-        "trades": 2,
-        "candidateTrades": 2,
+        "trades": 5,
+        "candidateTrades": 5,
         "capacityRejectedTrades": 0,
-        "nav": 97.823,
-        "cash": 97.823,
+        "nav": 96.0079,
+        "cash": 96.0079,
         "openPositions": 0,
-        "totalReturnPct": -2.177,
+        "totalReturnPct": -3.9921,
         "winRate": 0.0,
-        "avgNetPnlPct": -10.885,
+        "avgNetPnlPct": -8.0025,
         "payoffRatio": null,
         "profitFactor": 0.0,
-        "maxDrawdownPct": 2.177,
-        "maxInvestedPct": 20.0,
+        "maxDrawdownPct": 3.9921,
+        "maxInvestedPct": 40.0,
         "curve": [
           {
             "date": "2026-11-20",
             "nav": 99.1815,
-            "cash": 89.1815,
-            "openPositions": 1,
+            "cash": 69.1815,
+            "openPositions": 3,
             "symbol": "AMZN",
             "market": "us",
             "netPnlPct": -8.1848
@@ -7387,54 +7482,149 @@
           {
             "date": "2026-11-20",
             "nav": 97.823,
-            "cash": 97.823,
-            "openPositions": 0,
+            "cash": 77.823,
+            "openPositions": 2,
             "symbol": "ANET",
             "market": "us",
             "netPnlPct": -13.5853
+          },
+          {
+            "date": "2026-12-16",
+            "nav": 97.4111,
+            "cash": 77.4111,
+            "openPositions": 2,
+            "symbol": "PG",
+            "market": "us",
+            "netPnlPct": -4.2102
+          },
+          {
+            "date": "2026-12-16",
+            "nav": 96.7847,
+            "cash": 86.7847,
+            "openPositions": 1,
+            "symbol": "HD",
+            "market": "us",
+            "netPnlPct": -6.2642
+          },
+          {
+            "date": "2026-12-16",
+            "nav": 96.0079,
+            "cash": 96.0079,
+            "openPositions": 0,
+            "symbol": "LLY",
+            "market": "us",
+            "netPnlPct": -7.7681
           }
         ],
         "valuationStatus": "OK",
         "dailyCurve": [
           {
             "date": "2026-11-11",
-            "nav": 99.795
+            "nav": 99.8199
           },
           {
             "date": "2026-11-12",
-            "nav": 99.8417
+            "nav": 99.7968
           },
           {
             "date": "2026-11-13",
-            "nav": 99.813
+            "nav": 99.8812
           },
           {
             "date": "2026-11-16",
-            "nav": 99.4851
+            "nav": 99.4319
           },
           {
             "date": "2026-11-17",
-            "nav": 99.4903
+            "nav": 99.0809
           },
           {
             "date": "2026-11-18",
-            "nav": 99.8527
+            "nav": 99.1754
           },
           {
             "date": "2026-11-19",
-            "nav": 99.0712
+            "nav": 98.1457
           },
           {
             "date": "2026-11-20",
-            "nav": 97.823
+            "nav": 96.9372
+          },
+          {
+            "date": "2026-11-23",
+            "nav": 97.2604
+          },
+          {
+            "date": "2026-11-24",
+            "nav": 97.7789
+          },
+          {
+            "date": "2026-11-25",
+            "nav": 97.8887
+          },
+          {
+            "date": "2026-11-27",
+            "nav": 97.9153
+          },
+          {
+            "date": "2026-11-30",
+            "nav": 97.7322
+          },
+          {
+            "date": "2026-12-01",
+            "nav": 97.6107
+          },
+          {
+            "date": "2026-12-02",
+            "nav": 97.8752
+          },
+          {
+            "date": "2026-12-03",
+            "nav": 97.6967
+          },
+          {
+            "date": "2026-12-04",
+            "nav": 97.9144
+          },
+          {
+            "date": "2026-12-07",
+            "nav": 97.8632
+          },
+          {
+            "date": "2026-12-08",
+            "nav": 97.7413
+          },
+          {
+            "date": "2026-12-09",
+            "nav": 97.6592
+          },
+          {
+            "date": "2026-12-10",
+            "nav": 97.0847
+          },
+          {
+            "date": "2026-12-11",
+            "nav": 97.1067
+          },
+          {
+            "date": "2026-12-14",
+            "nav": 96.8245
+          },
+          {
+            "date": "2026-12-15",
+            "nav": 96.3989
+          },
+          {
+            "date": "2026-12-16",
+            "nav": 96.0079
           }
         ],
         "missingPositionMarks": 0,
         "missingCalendars": [],
-        "dailyMarkedMaxDrawdownPct": 2.177,
+        "dailyMarkedMaxDrawdownPct": 3.9921,
         "strategyFingerprint": "939110ccf3780f362d6a836f",
         "duplicateDecisionRowsRemoved": 0,
-        "distinctSignalDates": 2
+        "distinctSignalDates": 3
       },
       "aggressive_short": {
         "trades": 42,

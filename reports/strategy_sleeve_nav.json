@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T10:35:28.429646+00:00",
+  "generatedAt": "2026-12-16T22:25:41.689851+00:00",
   "basis": {
     "positionFraction": 0.1,
     "startNav": 100.0,
@@ -9,8 +9,8 @@
     "forwardSourcesOnly": true
   },
   "dataQuality": {
-    "totalTrades": 2834,
-    "estimatedTimingTrades": 2834,
+    "totalTrades": 2835,
+    "estimatedTimingTrades": 2835,
     "estimatedTimingNote": "exitDate가 없는 과거 정산분은 만기일로 실현 시점을 근사했다. 곡선의 시점 정확도만 영향받고 최종 NAV는 영향받지 않는다.",
     "excluded": {
       "nonRealized": 275,
@@ -26,8 +26,8 @@
   },
   "byRegime": {
     "UNRECORDED": {
-      "trades": 2834,
-      "winRate": 0.4065,
+      "trades": 2835,
+      "winRate": 0.4063,
       "avgReturnPct": -0.2431,
       "sampleWarning": null
     }
@@ -2042,16 +2042,16 @@
       ]
     },
     "conservative_mid": {
-      "trades": 517,
-      "nav": 80.9578,
-      "totalReturnPct": -19.0422,
-      "winRate": 0.234,
-      "avgReturnPct": -0.4068,
+      "trades": 518,
+      "nav": 80.9529,
+      "totalReturnPct": -19.0471,
+      "winRate": 0.2336,
+      "avgReturnPct": -0.4061,
       "avgGainPct": 1.0005,
-      "avgLossPct": -0.8368,
-      "payoffRatio": 1.196,
+      "avgLossPct": -0.8349,
+      "payoffRatio": 1.198,
       "maxDrawdownPct": 19.42,
-      "estimatedTimingTrades": 517,
+      "estimatedTimingTrades": 518,
       "curve": [
         {
           "date": "2026-08-12",
@@ -5154,6 +5154,12 @@
           "nav": 80.9578,
           "symbol": "SCHD",
           "returnPct": -0.0626
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 80.9529,
+          "symbol": "ABBV",
+          "returnPct": -0.06
         }
       ]
     },
