@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:41:45.418161+00:00",
+  "generatedAt": "2026-12-16T05:43:16.192725+00:00",
   "asOfDate": "2026-12-01",
   "sources": {
     "live": "reports/lens_live_journal_kr.csv",
@@ -20,6 +20,21 @@
     "BEAR": []
   },
   "calibration": {
+    "LEADER_BREAKOUT|BULL": {
+      "setup": "LEADER_BREAKOUT",
+      "regime": "BULL",
+      "blendedNetAvgPct": -1.77,
+      "blendedWinRate": 6.6,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 13.1,
+      "liveRawSamples": 18,
+      "liveNetAvgPct": -7.191,
+      "priorNetAvgPct": null,
+      "priorRawSamples": 0,
+      "liveFraction": 0.246,
+      "profitFactor": 0.24
+    },
     "BOTTOM_CATCH|SIDE": {
       "setup": "BOTTOM_CATCH",
       "regime": "SIDE",
@@ -33,51 +48,6 @@
       "priorNetAvgPct": -0.831,
       "priorRawSamples": 3149,
       "liveFraction": 0.02,
-      "profitFactor": 0.0
-    },
-    "BREAKOUT|BEAR": {
-      "setup": "BREAKOUT",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.45,
-      "blendedWinRate": 26.6,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 191.9,
-      "liveRawSamples": 240,
-      "liveNetAvgPct": -1.52,
-      "priorNetAvgPct": -1.112,
-      "priorRawSamples": 3368,
-      "liveFraction": 0.828,
-      "profitFactor": 0.53
-    },
-    "BOTTOM_CATCH|BEAR": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.056,
-      "blendedWinRate": 31.0,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 810.3,
-      "liveRawSamples": 924,
-      "liveNetAvgPct": -1.071,
-      "priorNetAvgPct": -0.755,
-      "priorRawSamples": 5576,
-      "liveFraction": 0.953,
-      "profitFactor": 0.68
-    },
-    "BREAKOUT|BULL": {
-      "setup": "BREAKOUT",
-      "regime": "BULL",
-      "blendedNetAvgPct": -0.08,
-      "blendedWinRate": 39.0,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 3.5,
-      "liveRawSamples": 4,
-      "liveNetAvgPct": -3.874,
-      "priorNetAvgPct": 0.255,
-      "priorRawSamples": 9570,
-      "liveFraction": 0.081,
       "profitFactor": 0.0
     },
     "BREAKOUT|SIDE": {
@@ -95,20 +65,35 @@
       "liveFraction": 0.159,
       "profitFactor": 0.0
     },
-    "LEADER_BREAKOUT|BULL": {
-      "setup": "LEADER_BREAKOUT",
-      "regime": "BULL",
-      "blendedNetAvgPct": -1.77,
-      "blendedWinRate": 6.6,
+    "BOTTOM_CATCH|BEAR": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -1.056,
+      "blendedWinRate": 31.0,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 13.1,
-      "liveRawSamples": 18,
-      "liveNetAvgPct": -7.191,
-      "priorNetAvgPct": null,
-      "priorRawSamples": 0,
-      "liveFraction": 0.246,
-      "profitFactor": 0.24
+      "liveEffectiveSamples": 810.3,
+      "liveRawSamples": 924,
+      "liveNetAvgPct": -1.071,
+      "priorNetAvgPct": -0.755,
+      "priorRawSamples": 5576,
+      "liveFraction": 0.953,
+      "profitFactor": 0.68
+    },
+    "BREAKOUT|BEAR": {
+      "setup": "BREAKOUT",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -1.45,
+      "blendedWinRate": 26.6,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 191.9,
+      "liveRawSamples": 240,
+      "liveNetAvgPct": -1.52,
+      "priorNetAvgPct": -1.112,
+      "priorRawSamples": 3368,
+      "liveFraction": 0.828,
+      "profitFactor": 0.53
     },
     "BOTTOM_CATCH|BULL": {
       "setup": "BOTTOM_CATCH",
@@ -124,6 +109,21 @@
       "priorRawSamples": 2272,
       "liveFraction": 0.48,
       "profitFactor": 1.01
+    },
+    "BREAKOUT|BULL": {
+      "setup": "BREAKOUT",
+      "regime": "BULL",
+      "blendedNetAvgPct": -0.08,
+      "blendedWinRate": 39.0,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 3.5,
+      "liveRawSamples": 4,
+      "liveNetAvgPct": -3.874,
+      "priorNetAvgPct": 0.255,
+      "priorRawSamples": 9570,
+      "liveFraction": 0.081,
+      "profitFactor": 0.0
     }
   }
 }
