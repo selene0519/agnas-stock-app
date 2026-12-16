@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T10:25:57.815177+00:00",
-  "asOfDate": "2026-12-01",
+  "generatedAt": "2026-12-16T13:13:53.386200+00:00",
+  "asOfDate": "2026-12-02",
   "sources": {
     "live": "reports/lens_live_journal_kr.csv",
     "prior": "reports/lens_journal_kr.csv"
@@ -12,7 +12,7 @@
     "refEdgePct": 0.62,
     "priorStrengthK": 40.0
   },
-  "liveSamplesTotal": 1239,
+  "liveSamplesTotal": 1251,
   "note": "라이브 forward 실측 우선 + 백테스트 prior shrinkage. 라이브(lens_live_journal)가 쌓일수록 생존편향 제거되고 liveFraction↑. 현재 liveSamplesTotal이 0이면 사실상 백테스트 prior.",
   "activeSetupByRegime": {
     "BULL": [],
@@ -20,55 +20,55 @@
     "BEAR": []
   },
   "calibration": {
-    "BREAKOUT|BEAR": {
-      "setup": "BREAKOUT",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.45,
-      "blendedWinRate": 26.6,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 191.9,
-      "liveRawSamples": 240,
-      "liveNetAvgPct": -1.52,
-      "priorNetAvgPct": -1.112,
-      "priorRawSamples": 3368,
-      "liveFraction": 0.828,
-      "profitFactor": 0.53
-    },
-    "BOTTOM_CATCH|BEAR": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.056,
-      "blendedWinRate": 31.0,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 810.3,
-      "liveRawSamples": 924,
-      "liveNetAvgPct": -1.071,
-      "priorNetAvgPct": -0.755,
-      "priorRawSamples": 5576,
-      "liveFraction": 0.953,
-      "profitFactor": 0.68
-    },
     "LEADER_BREAKOUT|BULL": {
       "setup": "LEADER_BREAKOUT",
       "regime": "BULL",
-      "blendedNetAvgPct": -1.77,
-      "blendedWinRate": 6.6,
+      "blendedNetAvgPct": -1.765,
+      "blendedWinRate": 6.5,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 13.1,
+      "liveEffectiveSamples": 13.0,
       "liveRawSamples": 18,
       "liveNetAvgPct": -7.191,
       "priorNetAvgPct": null,
       "priorRawSamples": 0,
-      "liveFraction": 0.246,
+      "liveFraction": 0.245,
       "profitFactor": 0.24
+    },
+    "BREAKOUT|SIDE": {
+      "setup": "BREAKOUT",
+      "regime": "SIDE",
+      "blendedNetAvgPct": -0.443,
+      "blendedWinRate": 36.3,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 7.5,
+      "liveRawSamples": 10,
+      "liveNetAvgPct": -4.501,
+      "priorNetAvgPct": 0.32,
+      "priorRawSamples": 7013,
+      "liveFraction": 0.158,
+      "profitFactor": 0.0
+    },
+    "BOTTOM_CATCH|BEAR": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -0.999,
+      "blendedWinRate": 31.4,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 815.2,
+      "liveRawSamples": 932,
+      "liveNetAvgPct": -1.012,
+      "priorNetAvgPct": -0.737,
+      "priorRawSamples": 5668,
+      "liveFraction": 0.953,
+      "profitFactor": 0.69
     },
     "BREAKOUT|BULL": {
       "setup": "BREAKOUT",
       "regime": "BULL",
-      "blendedNetAvgPct": -0.08,
+      "blendedNetAvgPct": -0.079,
       "blendedWinRate": 39.0,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
@@ -78,36 +78,6 @@
       "priorNetAvgPct": 0.255,
       "priorRawSamples": 9570,
       "liveFraction": 0.081,
-      "profitFactor": 0.0
-    },
-    "BOTTOM_CATCH|BULL": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "BULL",
-      "blendedNetAvgPct": -0.517,
-      "blendedWinRate": 38.3,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 37.0,
-      "liveRawSamples": 42,
-      "liveNetAvgPct": 0.025,
-      "priorNetAvgPct": -1.018,
-      "priorRawSamples": 2272,
-      "liveFraction": 0.48,
-      "profitFactor": 1.01
-    },
-    "BREAKOUT|SIDE": {
-      "setup": "BREAKOUT",
-      "regime": "SIDE",
-      "blendedNetAvgPct": -0.445,
-      "blendedWinRate": 36.3,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 7.5,
-      "liveRawSamples": 10,
-      "liveNetAvgPct": -4.501,
-      "priorNetAvgPct": 0.32,
-      "priorRawSamples": 7013,
-      "liveFraction": 0.159,
       "profitFactor": 0.0
     },
     "BOTTOM_CATCH|SIDE": {
@@ -124,6 +94,36 @@
       "priorRawSamples": 3149,
       "liveFraction": 0.02,
       "profitFactor": 0.0
+    },
+    "BREAKOUT|BEAR": {
+      "setup": "BREAKOUT",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -1.51,
+      "blendedWinRate": 26.0,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 195.2,
+      "liveRawSamples": 244,
+      "liveNetAvgPct": -1.581,
+      "priorNetAvgPct": -1.163,
+      "priorRawSamples": 3386,
+      "liveFraction": 0.83,
+      "profitFactor": 0.51
+    },
+    "BOTTOM_CATCH|BULL": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "BULL",
+      "blendedNetAvgPct": -0.518,
+      "blendedWinRate": 38.3,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 36.8,
+      "liveRawSamples": 42,
+      "liveNetAvgPct": 0.025,
+      "priorNetAvgPct": -1.018,
+      "priorRawSamples": 2272,
+      "liveFraction": 0.479,
+      "profitFactor": 1.01
     }
   }
 }
