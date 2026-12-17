@@ -1,104 +1,195 @@
 {
   "version": "relative-strength-v1",
   "market": "us",
-  "asOf": "2026-12-16",
-  "regime": "BEAR",
-  "status": "BEAR_DEFENSIVE",
-  "lensNote": "Bear: RS dispersion is gone; rotate to low-volatility defensives (halve the drawdown) instead of chasing returns.",
+  "asOf": "2026-12-17",
+  "regime": "SIDE",
+  "status": "OK",
+  "lensNote": "Long the RS leaders, avoid the laggards. RS edge holds in BULL/SIDE.",
   "universeCount": 137,
-  "leaders": [],
-  "laggardsToAvoid": [],
-  "defensiveHolds": [
+  "leaders": [
     {
-      "symbol": "BRK-B",
-      "rs60Pct": 10.86,
-      "relToIndexPp": 20.85,
-      "vol60Pct": 0.97
+      "symbol": "RBLX",
+      "rs60Pct": 45.91,
+      "relToIndexPp": 52.25,
+      "vol60Pct": 4.56
     },
     {
-      "symbol": "KO",
-      "rs60Pct": 5.11,
-      "relToIndexPp": 15.1,
-      "vol60Pct": 1.13
+      "symbol": "APP",
+      "rs60Pct": 42.77,
+      "relToIndexPp": 49.11,
+      "vol60Pct": 5.72
     },
     {
-      "symbol": "COST",
-      "rs60Pct": 12.69,
-      "relToIndexPp": 22.67,
-      "vol60Pct": 1.24
-    },
-    {
-      "symbol": "PG",
-      "rs60Pct": 16.57,
-      "relToIndexPp": 26.56,
-      "vol60Pct": 1.33
-    },
-    {
-      "symbol": "SP500",
-      "rs60Pct": -10.18,
-      "relToIndexPp": -0.2,
-      "vol60Pct": 1.33
-    },
-    {
-      "symbol": "ABBV",
-      "rs60Pct": 7.27,
-      "relToIndexPp": 17.26,
-      "vol60Pct": 1.36
-    },
-    {
-      "symbol": "AAPL",
-      "rs60Pct": -3.88,
-      "relToIndexPp": 6.11,
-      "vol60Pct": 1.37
-    },
-    {
-      "symbol": "BAC",
-      "rs60Pct": -20.32,
-      "relToIndexPp": -10.33,
-      "vol60Pct": 1.42
-    },
-    {
-      "symbol": "JPM",
-      "rs60Pct": -14.11,
-      "relToIndexPp": -4.13,
-      "vol60Pct": 1.44
-    },
-    {
-      "symbol": "V",
-      "rs60Pct": 15.72,
-      "relToIndexPp": 25.71,
-      "vol60Pct": 1.45
-    },
-    {
-      "symbol": "MA",
-      "rs60Pct": 15.61,
-      "relToIndexPp": 25.59,
-      "vol60Pct": 1.47
+      "symbol": "S",
+      "rs60Pct": 33.03,
+      "relToIndexPp": 39.37,
+      "vol60Pct": 4.65
     },
     {
       "symbol": "DIS",
-      "rs60Pct": 21.6,
-      "relToIndexPp": 31.58,
+      "rs60Pct": 22.14,
+      "relToIndexPp": 28.48,
       "vol60Pct": 1.49
     },
     {
-      "symbol": "PEP",
-      "rs60Pct": 3.74,
-      "relToIndexPp": 13.73,
-      "vol60Pct": 1.52
+      "symbol": "ABNB",
+      "rs60Pct": 21.97,
+      "relToIndexPp": 28.31,
+      "vol60Pct": 2.59
     },
     {
-      "symbol": "PFE",
-      "rs60Pct": -8.7,
-      "relToIndexPp": 1.29,
-      "vol60Pct": 1.56
+      "symbol": "SQQQ",
+      "rs60Pct": 21.12,
+      "relToIndexPp": 27.46,
+      "vol60Pct": 6.27
+    },
+    {
+      "symbol": "CELH",
+      "rs60Pct": 18.51,
+      "relToIndexPp": 24.84,
+      "vol60Pct": 3.15
+    },
+    {
+      "symbol": "PANW",
+      "rs60Pct": 18.48,
+      "relToIndexPp": 24.82,
+      "vol60Pct": 4.16
+    },
+    {
+      "symbol": "DUOL",
+      "rs60Pct": 17.95,
+      "relToIndexPp": 24.29,
+      "vol60Pct": 4.73
     },
     {
       "symbol": "MCD",
-      "rs60Pct": 11.44,
-      "relToIndexPp": 21.43,
-      "vol60Pct": 1.59
+      "rs60Pct": 17.35,
+      "relToIndexPp": 23.69,
+      "vol60Pct": 1.45
+    },
+    {
+      "symbol": "V",
+      "rs60Pct": 17.18,
+      "relToIndexPp": 23.52,
+      "vol60Pct": 1.45
+    },
+    {
+      "symbol": "SHOP",
+      "rs60Pct": 17.06,
+      "relToIndexPp": 23.4,
+      "vol60Pct": 3.62
+    },
+    {
+      "symbol": "PG",
+      "rs60Pct": 16.63,
+      "relToIndexPp": 22.97,
+      "vol60Pct": 1.33
+    },
+    {
+      "symbol": "MA",
+      "rs60Pct": 15.33,
+      "relToIndexPp": 21.67,
+      "vol60Pct": 1.46
+    },
+    {
+      "symbol": "LLY",
+      "rs60Pct": 15.12,
+      "relToIndexPp": 21.46,
+      "vol60Pct": 1.93
     }
   ],
-  "note": "Research/paper only. Capital preservation, not return."
+  "laggardsToAvoid": [
+    {
+      "symbol": "INTC",
+      "rs60Pct": -52.21,
+      "relToIndexPp": -45.87,
+      "vol60Pct": 6.15
+    },
+    {
+      "symbol": "ACHR",
+      "rs60Pct": -52.36,
+      "relToIndexPp": -46.03,
+      "vol60Pct": 4.9
+    },
+    {
+      "symbol": "COIN",
+      "rs60Pct": -53.13,
+      "relToIndexPp": -46.79,
+      "vol60Pct": 4.37
+    },
+    {
+      "symbol": "HIMS",
+      "rs60Pct": -54.24,
+      "relToIndexPp": -47.91,
+      "vol60Pct": 4.91
+    },
+    {
+      "symbol": "BMNR",
+      "rs60Pct": -54.44,
+      "relToIndexPp": -48.1,
+      "vol60Pct": 5.27
+    },
+    {
+      "symbol": "NBIS",
+      "rs60Pct": -54.84,
+      "relToIndexPp": -48.5,
+      "vol60Pct": 8.01
+    },
+    {
+      "symbol": "AI",
+      "rs60Pct": -55.34,
+      "relToIndexPp": -49.0,
+      "vol60Pct": 5.83
+    },
+    {
+      "symbol": "SOUN",
+      "rs60Pct": -56.57,
+      "relToIndexPp": -50.23,
+      "vol60Pct": 4.48
+    },
+    {
+      "symbol": "ASTS",
+      "rs60Pct": -56.72,
+      "relToIndexPp": -50.38,
+      "vol60Pct": 6.31
+    },
+    {
+      "symbol": "AAOI",
+      "rs60Pct": -63.15,
+      "relToIndexPp": -56.81,
+      "vol60Pct": 7.73
+    },
+    {
+      "symbol": "MSTR",
+      "rs60Pct": -63.75,
+      "relToIndexPp": -57.41,
+      "vol60Pct": 5.21
+    },
+    {
+      "symbol": "MARA",
+      "rs60Pct": -64.79,
+      "relToIndexPp": -58.46,
+      "vol60Pct": 6.27
+    },
+    {
+      "symbol": "SMR",
+      "rs60Pct": -69.12,
+      "relToIndexPp": -62.79,
+      "vol60Pct": 5.26
+    },
+    {
+      "symbol": "IREN",
+      "rs60Pct": -71.97,
+      "relToIndexPp": -65.63,
+      "vol60Pct": 7.81
+    },
+    {
+      "symbol": "SNDK",
+      "rs60Pct": -94.69,
+      "relToIndexPp": -88.35,
+      "vol60Pct": 13.11
+    }
+  ],
+  "defensiveHolds": [],
+  "note": "Research/paper only."
 }
