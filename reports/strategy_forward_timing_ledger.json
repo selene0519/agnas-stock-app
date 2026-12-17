@@ -1760,6 +1760,738 @@
             }
           },
           "candidates": []
+        },
+        "2026-12-17": {
+          "sealedAt": "2026-12-17T21:30:57.683455+09:00",
+          "regime": "BEAR",
+          "generationTimestamp": "2026-12-17T12:27:19.870246+00:00",
+          "filterStages": {
+            "conservative_short": {
+              "REGIME_SCORE_FLOOR": 937,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "conservative_swing": {
+              "REGIME_SCORE_FLOOR": 937,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "conservative_mid": {
+              "REGIME_SCORE_FLOOR": 937,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "balanced_short": {
+              "REGIME_SCORE_FLOOR": 937,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "balanced_swing": {
+              "REGIME_SCORE_FLOOR": 937,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "balanced_mid": {
+              "REGIME_SCORE_FLOOR": 937,
+              "PUBLISHED": 0,
+              "NOT_REACHED_AFTER_LIMIT": 0
+            },
+            "aggressive_short": {
+              "MARKET_MODE_DISABLED": 937
+            },
+            "aggressive_swing": {
+              "MARKET_MODE_DISABLED": 937
+            },
+            "aggressive_mid": {
+              "MARKET_MODE_DISABLED": 937
+            }
+          },
+          "candidates": [
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "001450",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 44650.0,
+                "stop": 42577.21428571428,
+                "target": 48795.57142857143,
+                "score": 9.442792436855322,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 39600.0
+              },
+              "name": "현대해상",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +14.5% · 지수 대비 +18.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 77131.0,
+                "target": 95338.0,
+                "score": 8.293924542808531,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +16.5% · 지수 대비 +20.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "087010",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 80300.0,
+                "stop": 71528.0,
+                "target": 97844.0,
+                "score": 7.4279957403691945,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 107000.0
+              },
+              "name": "펩트론",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +16.7% · 지수 대비 +20.4%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 182518.0357142857,
+                "target": 243963.92857142858,
+                "score": 72.66443527018463,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +86.6% · 지수 대비 +86.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 228500.0,
+                "stop": 204657.5,
+                "target": 276185.0,
+                "score": 32.31273669006026,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +47.1% · 지수 대비 +46.8%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000250",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 197900.0,
+                "stop": 182126.42857142858,
+                "target": 229447.14285714284,
+                "score": 27.66269678357835,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 205500.0
+              },
+              "name": "삼천당제약",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +38.0% · 지수 대비 +37.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 228500.0,
+                "stop": 196710.0,
+                "target": 292080.0,
+                "score": 69.85442078896028,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +59.1% · 지수 대비 +84.4%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 73085.0,
+                "target": 103430.0,
+                "score": 69.71552698990311,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +56.4% · 지수 대비 +81.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 175690.7142857143,
+                "target": 257618.57142857142,
+                "score": 64.49869836085418,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +52.9% · 지수 대비 +78.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "008930",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 62900.0,
+                "stop": 53446.78571428571,
+                "target": 81806.42857142858,
+                "score": 135.7738594722589,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 62900.0
+              },
+              "name": "한미사이언스",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +103.6% · 지수 대비 +144.5%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "161890",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 138800.0,
+                "stop": 119565.71428571429,
+                "target": 177268.57142857142,
+                "score": 96.32208270147638,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 145000.0
+              },
+              "name": "한국콜마",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +62.0% · 지수 대비 +102.9%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000400",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 2650.0,
+                "stop": 2460.5714285714284,
+                "target": 3028.857142857143,
+                "score": 73.19108997307153,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 2750.0
+              },
+              "name": "롯데손해보험",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +34.7% · 지수 대비 +75.6%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "087010",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 80300.0,
+                "stop": 69980.0,
+                "target": 103004.0,
+                "score": 28.76220309407077,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 107000.0
+              },
+              "name": "펩트론",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +16.7% · 지수 대비 +20.4%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 76060.0,
+                "target": 98908.0,
+                "score": 28.47944464185269,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +16.5% · 지수 대비 +20.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 183722.85714285716,
+                "target": 245409.7142857143,
+                "score": 27.689528675466114,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +16.0% · 지수 대비 +19.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 178903.57142857142,
+                "target": 256012.14285714287,
+                "score": 129.56438819214296,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +86.6% · 지수 대비 +86.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 228500.0,
+                "stop": 200450.0,
+                "target": 290210.0,
+                "score": 70.39493201624053,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +47.1% · 지수 대비 +46.8%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000250",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 197900.0,
+                "stop": 179342.85714285716,
+                "target": 238725.7142857143,
+                "score": 56.70143286356802,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 205500.0
+              },
+              "name": "삼천당제약",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +38.0% · 지수 대비 +37.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 228500.0,
+                "stop": 191100.0,
+                "target": 310780.0,
+                "score": 113.93060833435146,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +59.1% · 지수 대비 +84.4%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 71300.0,
+                "target": 109380.0,
+                "score": 109.83323048862292,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +56.4% · 지수 대비 +81.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 170871.42857142858,
+                "target": 273682.85714285716,
+                "score": 104.53893299790819,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +52.9% · 지수 대비 +78.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "008930",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 62900.0,
+                "stop": 51778.57142857143,
+                "target": 87367.14285714287,
+                "score": 196.282899355369,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 62900.0
+              },
+              "name": "한미사이언스",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +103.6% · 지수 대비 +144.5%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "161890",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 138800.0,
+                "stop": 116171.42857142858,
+                "target": 188582.85714285716,
+                "score": 133.88358361180659,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 145000.0
+              },
+              "name": "한국콜마",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +62.0% · 지수 대비 +102.9%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 65350.0,
+                "target": 122470.0,
+                "score": 96.20625142486313,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +36.8% · 지수 대비 +77.8%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "001450",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 44650.0,
+                "stop": 41845.642857142855,
+                "target": 51660.892857142855,
+                "score": 47.593102579040014,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 39600.0
+              },
+              "name": "현대해상",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +14.5% · 지수 대비 +18.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "319660",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 94600.0,
+                "stop": 85442.71428571429,
+                "target": 117493.21428571429,
+                "score": 45.30353584049802,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 98600.0
+              },
+              "name": "피에스케이",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +15.2% · 지수 대비 +18.9%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "095610",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-17",
+                "entry": 102100.0,
+                "stop": 91168.42857142858,
+                "target": 129428.92857142857,
+                "score": 44.7944391117002,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 109300.0
+              },
+              "name": "테스",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +13.2% · 지수 대비 +16.9%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 175289.10714285716,
+                "target": 272277.23214285716,
+                "score": 180.6042985830509,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +86.6% · 지수 대비 +86.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 228500.0,
+                "stop": 196242.5,
+                "target": 309143.75,
+                "score": 104.08270306178781,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +47.1% · 지수 대비 +46.8%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "018260",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-17",
+                "entry": 293500.0,
+                "stop": 256326.25,
+                "target": 386434.375,
+                "score": 79.55545467705491,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 299000.0
+              },
+              "name": "삼성에스디에스",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +35.9% · 지수 대비 +35.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 228500.0,
+                "stop": 185490.0,
+                "target": 336025.0,
+                "score": 153.61237159910965,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +59.1% · 지수 대비 +84.4%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 203000.0,
+                "stop": 166052.14285714287,
+                "target": 295369.64285714284,
+                "score": 138.71912510391184,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 197500.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +52.9% · 지수 대비 +78.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 69515.0,
+                "target": 117412.5,
+                "score": 138.3906009957109,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +56.4% · 지수 대비 +81.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "008930",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 62900.0,
+                "stop": 50110.357142857145,
+                "target": 94874.10714285714,
+                "score": 255.40071858949435,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 62900.0
+              },
+              "name": "한미사이언스",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +103.6% · 지수 대비 +144.5%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "161890",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 138800.0,
+                "stop": 112777.14285714286,
+                "target": 203857.14285714284,
+                "score": 165.29790037323497,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 145000.0
+              },
+              "name": "한국콜마",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +62.0% · 지수 대비 +102.9%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-17",
+                "entry": 83200.0,
+                "stop": 62672.5,
+                "target": 134518.75,
+                "score": 114.98918584172554,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +36.8% · 지수 대비 +77.8%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            }
+          ]
         }
       },
       "us": {

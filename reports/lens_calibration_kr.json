@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T03:05:47.188410+00:00",
-  "asOfDate": "2026-12-02",
+  "generatedAt": "2026-12-17T12:27:48.070213+00:00",
+  "asOfDate": "2026-12-03",
   "sources": {
     "live": "reports/lens_live_journal_kr.csv",
     "prior": "reports/lens_journal_kr.csv"
@@ -12,7 +12,7 @@
     "refEdgePct": 0.62,
     "priorStrengthK": 40.0
   },
-  "liveSamplesTotal": 1251,
+  "liveSamplesTotal": 1265,
   "note": "라이브 forward 실측 우선 + 백테스트 prior shrinkage. 라이브(lens_live_journal)가 쌓일수록 생존편향 제거되고 liveFraction↑. 현재 liveSamplesTotal이 0이면 사실상 백테스트 prior.",
   "activeSetupByRegime": {
     "BULL": [],
@@ -23,7 +23,7 @@
     "BREAKOUT|SIDE": {
       "setup": "BREAKOUT",
       "regime": "SIDE",
-      "blendedNetAvgPct": -0.443,
+      "blendedNetAvgPct": -0.44,
       "blendedWinRate": 36.3,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
@@ -50,25 +50,55 @@
       "liveFraction": 0.02,
       "profitFactor": 0.0
     },
+    "BOTTOM_CATCH|BULL": {
+      "setup": "BOTTOM_CATCH",
+      "regime": "BULL",
+      "blendedNetAvgPct": -0.519,
+      "blendedWinRate": 38.3,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 36.7,
+      "liveRawSamples": 42,
+      "liveNetAvgPct": 0.025,
+      "priorNetAvgPct": -1.018,
+      "priorRawSamples": 2272,
+      "liveFraction": 0.478,
+      "profitFactor": 1.01
+    },
+    "BREAKOUT|BEAR": {
+      "setup": "BREAKOUT",
+      "regime": "BEAR",
+      "blendedNetAvgPct": -1.511,
+      "blendedWinRate": 26.0,
+      "gate": "SUPPRESSED_LOW_EDGE",
+      "sizeMultiplier": 0.0,
+      "liveEffectiveSamples": 198.5,
+      "liveRawSamples": 248,
+      "liveNetAvgPct": -1.579,
+      "priorNetAvgPct": -1.173,
+      "priorRawSamples": 3391,
+      "liveFraction": 0.832,
+      "profitFactor": 0.51
+    },
     "BOTTOM_CATCH|BEAR": {
       "setup": "BOTTOM_CATCH",
       "regime": "BEAR",
-      "blendedNetAvgPct": -0.999,
+      "blendedNetAvgPct": -0.997,
       "blendedWinRate": 31.4,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 815.2,
-      "liveRawSamples": 932,
-      "liveNetAvgPct": -1.012,
-      "priorNetAvgPct": -0.737,
-      "priorRawSamples": 5668,
-      "liveFraction": 0.953,
+      "liveEffectiveSamples": 821.9,
+      "liveRawSamples": 942,
+      "liveNetAvgPct": -1.015,
+      "priorNetAvgPct": -0.623,
+      "priorRawSamples": 5783,
+      "liveFraction": 0.954,
       "profitFactor": 0.69
     },
     "LEADER_BREAKOUT|BULL": {
       "setup": "LEADER_BREAKOUT",
       "regime": "BULL",
-      "blendedNetAvgPct": -1.765,
+      "blendedNetAvgPct": -1.76,
       "blendedWinRate": 6.5,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
@@ -80,25 +110,10 @@
       "liveFraction": 0.245,
       "profitFactor": 0.24
     },
-    "BOTTOM_CATCH|BULL": {
-      "setup": "BOTTOM_CATCH",
-      "regime": "BULL",
-      "blendedNetAvgPct": -0.518,
-      "blendedWinRate": 38.3,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 36.8,
-      "liveRawSamples": 42,
-      "liveNetAvgPct": 0.025,
-      "priorNetAvgPct": -1.018,
-      "priorRawSamples": 2272,
-      "liveFraction": 0.479,
-      "profitFactor": 1.01
-    },
     "BREAKOUT|BULL": {
       "setup": "BREAKOUT",
       "regime": "BULL",
-      "blendedNetAvgPct": -0.079,
+      "blendedNetAvgPct": -0.078,
       "blendedWinRate": 39.0,
       "gate": "SUPPRESSED_LOW_EDGE",
       "sizeMultiplier": 0.0,
@@ -109,21 +124,6 @@
       "priorRawSamples": 9570,
       "liveFraction": 0.081,
       "profitFactor": 0.0
-    },
-    "BREAKOUT|BEAR": {
-      "setup": "BREAKOUT",
-      "regime": "BEAR",
-      "blendedNetAvgPct": -1.51,
-      "blendedWinRate": 26.0,
-      "gate": "SUPPRESSED_LOW_EDGE",
-      "sizeMultiplier": 0.0,
-      "liveEffectiveSamples": 195.2,
-      "liveRawSamples": 244,
-      "liveNetAvgPct": -1.581,
-      "priorNetAvgPct": -1.163,
-      "priorRawSamples": 3386,
-      "liveFraction": 0.83,
-      "profitFactor": 0.51
     }
   }
 }

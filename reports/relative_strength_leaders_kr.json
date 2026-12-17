@@ -1,104 +1,195 @@
 {
   "version": "relative-strength-v1",
   "market": "kr",
-  "asOf": "2026-12-16",
-  "regime": "BEAR",
-  "status": "BEAR_DEFENSIVE",
-  "lensNote": "Bear: RS dispersion is gone; rotate to low-volatility defensives (halve the drawdown) instead of chasing returns.",
+  "asOf": "2026-12-17",
+  "regime": "SIDE",
+  "status": "OK",
+  "lensNote": "Long the RS leaders, avoid the laggards. RS edge holds in BULL/SIDE.",
   "universeCount": 954,
-  "leaders": [],
-  "laggardsToAvoid": [],
-  "defensiveHolds": [
+  "leaders": [
     {
-      "symbol": "260870",
-      "rs60Pct": -0.12,
-      "relToIndexPp": 24.83,
-      "vol60Pct": 0.3
+      "symbol": "051630",
+      "rs60Pct": 669.46,
+      "relToIndexPp": 694.71,
+      "vol60Pct": 29.34
     },
     {
-      "symbol": "088980",
-      "rs60Pct": -2.97,
-      "relToIndexPp": 21.99,
-      "vol60Pct": 0.6
+      "symbol": "095910",
+      "rs60Pct": 609.8,
+      "relToIndexPp": 635.05,
+      "vol60Pct": 93.36
     },
     {
-      "symbol": "049720",
-      "rs60Pct": -3.16,
-      "relToIndexPp": 21.8,
-      "vol60Pct": 0.94
+      "symbol": "018000",
+      "rs60Pct": 552.68,
+      "relToIndexPp": 577.93,
+      "vol60Pct": 38.81
     },
     {
-      "symbol": "035250",
-      "rs60Pct": -10.03,
-      "relToIndexPp": 14.92,
-      "vol60Pct": 1.1
+      "symbol": "053800",
+      "rs60Pct": 500.94,
+      "relToIndexPp": 526.19,
+      "vol60Pct": 16.91
     },
     {
-      "symbol": "415640",
-      "rs60Pct": -4.91,
-      "relToIndexPp": 20.04,
-      "vol60Pct": 1.11
+      "symbol": "092870",
+      "rs60Pct": 440.32,
+      "relToIndexPp": 465.56,
+      "vol60Pct": 7.36
     },
     {
-      "symbol": "000220",
-      "rs60Pct": -0.65,
-      "relToIndexPp": 24.3,
-      "vol60Pct": 1.14
+      "symbol": "263860",
+      "rs60Pct": 372.26,
+      "relToIndexPp": 397.51,
+      "vol60Pct": 29.93
     },
     {
-      "symbol": "029780",
-      "rs60Pct": -8.19,
-      "relToIndexPp": 16.76,
-      "vol60Pct": 1.27
+      "symbol": "351320",
+      "rs60Pct": 367.03,
+      "relToIndexPp": 392.28,
+      "vol60Pct": 9.07
     },
     {
-      "symbol": "024110",
-      "rs60Pct": -13.74,
-      "relToIndexPp": 11.21,
-      "vol60Pct": 1.29
+      "symbol": "368600",
+      "rs60Pct": 280.36,
+      "relToIndexPp": 305.61,
+      "vol60Pct": 36.92
     },
     {
-      "symbol": "006090",
-      "rs60Pct": -2.79,
-      "relToIndexPp": 22.17,
-      "vol60Pct": 1.41
+      "symbol": "468530",
+      "rs60Pct": 267.53,
+      "relToIndexPp": 292.78,
+      "vol60Pct": 8.86
     },
     {
-      "symbol": "027710",
-      "rs60Pct": 9.68,
-      "relToIndexPp": 34.63,
-      "vol60Pct": 1.44
+      "symbol": "042510",
+      "rs60Pct": 260.5,
+      "relToIndexPp": 285.74,
+      "vol60Pct": 8.71
     },
     {
-      "symbol": "279570",
-      "rs60Pct": -12.52,
-      "relToIndexPp": 12.43,
-      "vol60Pct": 1.48
+      "symbol": "356680",
+      "rs60Pct": 192.42,
+      "relToIndexPp": 217.67,
+      "vol60Pct": 15.59
     },
     {
-      "symbol": "010960",
-      "rs60Pct": 5.17,
-      "relToIndexPp": 30.13,
-      "vol60Pct": 1.49
+      "symbol": "077500",
+      "rs60Pct": 183.61,
+      "relToIndexPp": 208.85,
+      "vol60Pct": 5.32
     },
     {
-      "symbol": "030000",
-      "rs60Pct": -1.25,
-      "relToIndexPp": 23.7,
-      "vol60Pct": 1.5
+      "symbol": "109670",
+      "rs60Pct": 171.2,
+      "relToIndexPp": 196.44,
+      "vol60Pct": 10.22
     },
     {
-      "symbol": "117580",
-      "rs60Pct": -3.11,
-      "relToIndexPp": 21.84,
-      "vol60Pct": 1.51
+      "symbol": "456010",
+      "rs60Pct": 165.39,
+      "relToIndexPp": 190.64,
+      "vol60Pct": 13.74
     },
     {
-      "symbol": "033780",
-      "rs60Pct": -6.62,
-      "relToIndexPp": 18.33,
-      "vol60Pct": 1.53
+      "symbol": "208640",
+      "rs60Pct": 152.05,
+      "relToIndexPp": 177.3,
+      "vol60Pct": 41.62
     }
   ],
-  "note": "Research/paper only. Capital preservation, not return."
+  "laggardsToAvoid": [
+    {
+      "symbol": "290650",
+      "rs60Pct": -58.32,
+      "relToIndexPp": -33.07,
+      "vol60Pct": 10.71
+    },
+    {
+      "symbol": "060230",
+      "rs60Pct": -58.55,
+      "relToIndexPp": -33.3,
+      "vol60Pct": 6.38
+    },
+    {
+      "symbol": "394420",
+      "rs60Pct": -58.82,
+      "relToIndexPp": -33.57,
+      "vol60Pct": 6.95
+    },
+    {
+      "symbol": "071950",
+      "rs60Pct": -60.88,
+      "relToIndexPp": -35.63,
+      "vol60Pct": 7.41
+    },
+    {
+      "symbol": "051980",
+      "rs60Pct": -61.92,
+      "relToIndexPp": -36.67,
+      "vol60Pct": 7.34
+    },
+    {
+      "symbol": "091440",
+      "rs60Pct": -62.05,
+      "relToIndexPp": -36.8,
+      "vol60Pct": 7.86
+    },
+    {
+      "symbol": "320000",
+      "rs60Pct": -62.64,
+      "relToIndexPp": -37.39,
+      "vol60Pct": 7.53
+    },
+    {
+      "symbol": "475830",
+      "rs60Pct": -62.66,
+      "relToIndexPp": -37.42,
+      "vol60Pct": 8.05
+    },
+    {
+      "symbol": "348370",
+      "rs60Pct": -63.13,
+      "relToIndexPp": -37.89,
+      "vol60Pct": 10.27
+    },
+    {
+      "symbol": "291810",
+      "rs60Pct": -63.51,
+      "relToIndexPp": -38.27,
+      "vol60Pct": 9.36
+    },
+    {
+      "symbol": "276730",
+      "rs60Pct": -65.32,
+      "relToIndexPp": -40.07,
+      "vol60Pct": 6.61
+    },
+    {
+      "symbol": "439960",
+      "rs60Pct": -66.33,
+      "relToIndexPp": -41.08,
+      "vol60Pct": 6.09
+    },
+    {
+      "symbol": "101670",
+      "rs60Pct": -71.78,
+      "relToIndexPp": -46.53,
+      "vol60Pct": 8.3
+    },
+    {
+      "symbol": "026910",
+      "rs60Pct": -73.51,
+      "relToIndexPp": -48.26,
+      "vol60Pct": 8.66
+    },
+    {
+      "symbol": "270520",
+      "rs60Pct": -92.07,
+      "relToIndexPp": -66.83,
+      "vol60Pct": 10.59
+    }
+  ],
+  "defensiveHolds": [],
+  "note": "Research/paper only."
 }
