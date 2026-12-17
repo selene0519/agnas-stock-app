@@ -11,7 +11,7 @@
       "status": "NORMAL",
       "version": "v3.6.1-operational-stable",
       "market": "kr",
-      "updatedAt": "2026-12-17 21:08:07 KST",
+      "updatedAt": "2026-12-17 21:42:06 KST",
       "readinessScore": 100,
       "readinessLabel": "운영 가능",
       "warnings": [
@@ -51,42 +51,42 @@
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:02"
+          "updatedAt": "2026-12-17 21:43:45"
         },
         {
           "path": "reports/mone_v36_final_trade_validation_kr_balanced_swing.csv",
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:02"
+          "updatedAt": "2026-12-17 21:43:46"
         },
         {
           "path": "reports/mone_v36_final_prediction_validation_kr.csv",
           "exists": true,
           "status": "OK",
-          "ageHours": 0.02,
-          "updatedAt": "2026-12-17 21:09:52"
+          "ageHours": 0.01,
+          "updatedAt": "2026-12-17 21:43:36"
         },
         {
           "path": "reports/mone_v36_final_macro_events_kr.csv",
           "exists": true,
           "status": "OK",
-          "ageHours": 0.02,
-          "updatedAt": "2026-12-17 21:09:48"
+          "ageHours": 0.01,
+          "updatedAt": "2026-12-17 21:43:33"
         },
         {
           "path": "reports/mone_v36_final_data_center_kr.csv",
           "exists": true,
           "status": "OK",
-          "ageHours": 0.02,
-          "updatedAt": "2026-12-17 21:09:48"
+          "ageHours": 0.01,
+          "updatedAt": "2026-12-17 21:43:33"
         },
         {
           "path": "predictions.csv",
           "exists": true,
           "status": "OK",
-          "ageHours": 0.08,
-          "updatedAt": "2026-12-17 21:05:45"
+          "ageHours": 0.09,
+          "updatedAt": "2026-12-17 21:39:18"
         }
       ],
       "summary": [
@@ -107,7 +107,7 @@
         },
         {
           "label": "마지막 업데이트",
-          "value": "2026-12-17 21:08:07 KST",
+          "value": "2026-12-17 21:42:06 KST",
           "note": "reports/data 기준"
         },
         {
@@ -140,14 +140,14 @@
             "files": 500,
             "csvFiles": 500,
             "rows": 57371,
-            "latestUpdatedAt": "2026-12-17 21:05:45",
+            "latestUpdatedAt": "2026-12-17 21:39:18",
             "target": "차트·기술분석 > 차트 보기",
             "examples": [
               "data/market/ohlcv/us_XOM_daily.csv",
               "data/market/ohlcv/us_XLF_daily.csv",
               "data/market/ohlcv/us_V_daily.csv",
               "data/market/ohlcv/us_UNH_daily.csv",
-              "data/market/ohlcv/us_UBER_daily.csv"
+              "data/market/ohlcv/us_TSM_daily.csv"
             ],
             "message": "표시 가능한 CSV 행이 감지됨"
           },
@@ -158,14 +158,14 @@
             "files": 49,
             "csvFiles": 49,
             "rows": 45,
-            "latestUpdatedAt": "2026-12-17 21:05:45",
+            "latestUpdatedAt": "2026-12-17 21:39:18",
             "target": "장중 체크 / 오늘 매수 검토 / 기업분석",
             "examples": [
               "reports/v93_flow_cards_kr.csv",
+              "reports/v92_master_investors_us.csv",
+              "reports/v92_master_investors_kr.csv",
               "reports/v93_flow_cards_us.csv",
-              "reports/v92_flow_cards_us.csv",
-              "reports/v92_flow_clean_kr.csv",
-              "reports/v92_flow_clean_us.csv"
+              "reports/v92_flow_source_diagnosis_us.csv"
             ],
             "message": "표시 가능한 CSV 행이 감지됨"
           },
@@ -176,7 +176,7 @@
             "files": 5,
             "csvFiles": 5,
             "rows": 452,
-            "latestUpdatedAt": "2026-12-17 21:08:07",
+            "latestUpdatedAt": "2026-12-17 21:42:06",
             "target": "장중 체크 / 오늘 매수 검토",
             "examples": [
               "data/stockapp/intraday_quote_snapshot_us.csv",
@@ -194,13 +194,13 @@
             "files": 4,
             "csvFiles": 4,
             "rows": 10617,
-            "latestUpdatedAt": "2026-12-17 21:05:45",
+            "latestUpdatedAt": "2026-12-17 21:39:18",
             "target": "뉴스·기업분석 > 공시",
             "examples": [
               "reports/disclosures_kr_history.csv",
               "reports/dart_financial_data_kr.csv",
-              "data/disclosures/disclosures_kr.csv",
-              "data/fundamental/dart_company_profile_kr.csv"
+              "data/fundamental/dart_company_profile_kr.csv",
+              "data/disclosures/disclosures_kr.csv"
             ],
             "message": "표시 가능한 CSV 행이 감지됨"
           },
@@ -318,11 +318,21 @@
           "runs": [
             {
               "name": "MONE Auto Accumulator",
-              "event": "workflow_run",
+              "event": "workflow_dispatch",
               "status": "in_progress",
               "conclusion": null,
+              "created_at": "2026-12-17T12:37:05Z",
+              "updated_at": "2026-12-17T12:37:10Z",
+              "head_branch": "main",
+              "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50054456960"
+            },
+            {
+              "name": "MONE Auto Accumulator",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
               "created_at": "2026-12-17T12:03:07Z",
-              "updated_at": "2026-12-17T12:03:11Z",
+              "updated_at": "2026-12-17T12:33:44Z",
               "head_branch": "main",
               "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50048296661"
             },
@@ -605,16 +615,6 @@
               "updated_at": "2026-12-16T21:20:08Z",
               "head_branch": "main",
               "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/49907542109"
-            },
-            {
-              "name": "MONE Auto Accumulator",
-              "event": "workflow_run",
-              "status": "completed",
-              "conclusion": "success",
-              "created_at": "2026-12-16T20:26:12Z",
-              "updated_at": "2026-12-16T21:04:50Z",
-              "head_branch": "main",
-              "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/49896819578"
             }
           ],
           "failedWorkflows": [],
@@ -629,14 +629,14 @@
             "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50043269975"
           },
           "latestWorkflowDispatch": {
-            "name": "MONE Private KR Close",
+            "name": "MONE Auto Accumulator",
             "event": "workflow_dispatch",
-            "status": "completed",
-            "conclusion": "success",
-            "created_at": "2026-12-17T11:45:14Z",
-            "updated_at": "2026-12-17T12:03:05Z",
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2026-12-17T12:37:05Z",
+            "updated_at": "2026-12-17T12:37:10Z",
             "head_branch": "main",
-            "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50045205331"
+            "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50054456960"
           },
           "latestAutomationRun": {
             "name": "Render Warmup Ping",
@@ -665,7 +665,7 @@
       "status": "NORMAL",
       "version": "v3.6.1-operational-stable",
       "market": "us",
-      "updatedAt": "2026-12-17 21:08:07 KST",
+      "updatedAt": "2026-12-17 21:42:06 KST",
       "readinessScore": 85,
       "readinessLabel": "운영 가능",
       "warnings": [
@@ -706,42 +706,42 @@
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:42"
+          "updatedAt": "2026-12-17 21:44:22"
         },
         {
           "path": "reports/mone_v36_final_trade_validation_us_balanced_swing.csv",
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:43"
+          "updatedAt": "2026-12-17 21:44:22"
         },
         {
           "path": "reports/mone_v36_final_prediction_validation_us.csv",
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:32"
+          "updatedAt": "2026-12-17 21:44:13"
         },
         {
           "path": "reports/mone_v36_final_macro_events_us.csv",
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:29"
+          "updatedAt": "2026-12-17 21:44:10"
         },
         {
           "path": "reports/mone_v36_final_data_center_us.csv",
           "exists": true,
           "status": "OK",
           "ageHours": 0.01,
-          "updatedAt": "2026-12-17 21:10:29"
+          "updatedAt": "2026-12-17 21:44:10"
         },
         {
           "path": "predictions.csv",
           "exists": true,
           "status": "OK",
           "ageHours": 0.09,
-          "updatedAt": "2026-12-17 21:05:45"
+          "updatedAt": "2026-12-17 21:39:18"
         }
       ],
       "summary": [
@@ -762,7 +762,7 @@
         },
         {
           "label": "마지막 업데이트",
-          "value": "2026-12-17 21:08:07 KST",
+          "value": "2026-12-17 21:42:06 KST",
           "note": "reports/data 기준"
         },
         {
@@ -795,14 +795,14 @@
             "files": 500,
             "csvFiles": 500,
             "rows": 57371,
-            "latestUpdatedAt": "2026-12-17 21:05:45",
+            "latestUpdatedAt": "2026-12-17 21:39:18",
             "target": "차트·기술분석 > 차트 보기",
             "examples": [
               "data/market/ohlcv/us_XOM_daily.csv",
               "data/market/ohlcv/us_XLF_daily.csv",
               "data/market/ohlcv/us_V_daily.csv",
               "data/market/ohlcv/us_UNH_daily.csv",
-              "data/market/ohlcv/us_UBER_daily.csv"
+              "data/market/ohlcv/us_TSM_daily.csv"
             ],
             "message": "표시 가능한 CSV 행이 감지됨"
           },
@@ -813,14 +813,14 @@
             "files": 49,
             "csvFiles": 49,
             "rows": 45,
-            "latestUpdatedAt": "2026-12-17 21:05:45",
+            "latestUpdatedAt": "2026-12-17 21:39:18",
             "target": "장중 체크 / 오늘 매수 검토 / 기업분석",
             "examples": [
               "reports/v93_flow_cards_kr.csv",
+              "reports/v92_master_investors_us.csv",
+              "reports/v92_master_investors_kr.csv",
               "reports/v93_flow_cards_us.csv",
-              "reports/v92_flow_cards_us.csv",
-              "reports/v92_flow_clean_kr.csv",
-              "reports/v92_flow_clean_us.csv"
+              "reports/v92_flow_source_diagnosis_us.csv"
             ],
             "message": "표시 가능한 CSV 행이 감지됨"
           },
@@ -831,7 +831,7 @@
             "files": 5,
             "csvFiles": 5,
             "rows": 452,
-            "latestUpdatedAt": "2026-12-17 21:08:07",
+            "latestUpdatedAt": "2026-12-17 21:42:06",
             "target": "장중 체크 / 오늘 매수 검토",
             "examples": [
               "data/stockapp/intraday_quote_snapshot_us.csv",
@@ -849,13 +849,13 @@
             "files": 4,
             "csvFiles": 4,
             "rows": 10617,
-            "latestUpdatedAt": "2026-12-17 21:05:45",
+            "latestUpdatedAt": "2026-12-17 21:39:18",
             "target": "뉴스·기업분석 > 공시",
             "examples": [
               "reports/disclosures_kr_history.csv",
               "reports/dart_financial_data_kr.csv",
-              "data/disclosures/disclosures_kr.csv",
-              "data/fundamental/dart_company_profile_kr.csv"
+              "data/fundamental/dart_company_profile_kr.csv",
+              "data/disclosures/disclosures_kr.csv"
             ],
             "message": "표시 가능한 CSV 행이 감지됨"
           },
@@ -973,11 +973,21 @@
           "runs": [
             {
               "name": "MONE Auto Accumulator",
-              "event": "workflow_run",
+              "event": "workflow_dispatch",
               "status": "in_progress",
               "conclusion": null,
+              "created_at": "2026-12-17T12:37:05Z",
+              "updated_at": "2026-12-17T12:37:10Z",
+              "head_branch": "main",
+              "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50054456960"
+            },
+            {
+              "name": "MONE Auto Accumulator",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
               "created_at": "2026-12-17T12:03:07Z",
-              "updated_at": "2026-12-17T12:03:11Z",
+              "updated_at": "2026-12-17T12:33:44Z",
               "head_branch": "main",
               "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50048296661"
             },
@@ -1260,16 +1270,6 @@
               "updated_at": "2026-12-16T21:20:08Z",
               "head_branch": "main",
               "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/49907542109"
-            },
-            {
-              "name": "MONE Auto Accumulator",
-              "event": "workflow_run",
-              "status": "completed",
-              "conclusion": "success",
-              "created_at": "2026-12-16T20:26:12Z",
-              "updated_at": "2026-12-16T21:04:50Z",
-              "head_branch": "main",
-              "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/49896819578"
             }
           ],
           "failedWorkflows": [],
@@ -1284,14 +1284,14 @@
             "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50043269975"
           },
           "latestWorkflowDispatch": {
-            "name": "MONE Private KR Close",
+            "name": "MONE Auto Accumulator",
             "event": "workflow_dispatch",
-            "status": "completed",
-            "conclusion": "success",
-            "created_at": "2026-12-17T11:45:14Z",
-            "updated_at": "2026-12-17T12:03:05Z",
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2026-12-17T12:37:05Z",
+            "updated_at": "2026-12-17T12:37:10Z",
             "head_branch": "main",
-            "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50045205331"
+            "html_url": "https://github.com/selene0519/agnas-stock-app/actions/runs/50054456960"
           },
           "latestAutomationRun": {
             "name": "Render Warmup Ping",
@@ -1558,8 +1558,8 @@
     "us": 80
   },
   "macroEventCount": {
-    "kr": 61,
+    "kr": 75,
     "us": 1721
   },
-  "generatedAt": "2026-12-17 21:11:34"
+  "generatedAt": "2026-12-17 21:45:09"
 }
