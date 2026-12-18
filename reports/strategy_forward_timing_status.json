@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T23:17:54.644431+09:00",
+  "generatedAt": "2026-12-19T02:25:34.685868+09:00",
   "status": "SHADOW_ONLY",
   "policyFingerprint": "04ba3e9754c069470330c2e062e56628c705717296198c78b1c918c423ae81fb",
   "policy": {
@@ -75,8 +75,8 @@
     "maxDrawdownPct": 8.0
   },
   "recording": {
-    "kr": "NO_VALID_SIGNALS",
-    "us": "NO_VALID_SIGNALS"
+    "kr": "SEALED",
+    "us": "NO_SAME_SESSION_PUBLICATION"
   },
   "readyForReview": 0,
   "timingEvidencePolicy": {
@@ -121,7 +121,7 @@
     "version": "closed-session-observations-v1",
     "recording": {
       "kr": "ALREADY_SEALED",
-      "us": "ALREADY_SEALED"
+      "us": "OUTSIDE_SEAL_WINDOW"
     },
     "paperOnly": true,
     "markets": {
@@ -6342,8 +6342,8 @@
   },
   "coverage": {
     "kr": {
-      "signalDates": 2,
-      "latestSignalDate": "2026-12-11"
+      "signalDates": 3,
+      "latestSignalDate": "2026-12-18"
     },
     "us": {
       "signalDates": 0,
@@ -6639,13 +6639,13 @@
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
-      "sealedSignals": 2,
+      "sealedSignals": 3,
       "publishedMethods": {
-        "OBSERVE": 2
+        "OBSERVE": 3
       },
       "paperTimingComparisons": {
         "NEXT_OPEN": {
-          "sealedSignals": 2,
+          "sealedSignals": 3,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -6658,13 +6658,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 2
+              "outside_mature_window": 3
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "NEXT_CLOSE": {
-          "sealedSignals": 2,
+          "sealedSignals": 3,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -6677,13 +6677,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 2
+              "outside_mature_window": 3
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "LIMIT_TOUCH": {
-          "sealedSignals": 2,
+          "sealedSignals": 3,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -6696,13 +6696,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 2
+              "outside_mature_window": 3
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "BREAKOUT_CONFIRM_CLOSE": {
-          "sealedSignals": 2,
+          "sealedSignals": 3,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -6715,13 +6715,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 2
+              "outside_mature_window": 3
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "PULLBACK_RECLAIM": {
-          "sealedSignals": 2,
+          "sealedSignals": 3,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -6734,7 +6734,7 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 2
+              "outside_mature_window": 3
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
@@ -6757,7 +6757,7 @@
         "worstNetTradePct": null,
         "profitFactor": null,
         "excluded": {
-          "no_executable_entry_plan": 2
+          "no_executable_entry_plan": 3
         }
       },
       "challenger": {
@@ -6772,7 +6772,7 @@
         "worstNetTradePct": null,
         "profitFactor": null,
         "excluded": {
-          "no_executable_entry_plan": 2
+          "no_executable_entry_plan": 3
         }
       },
       "doubleSlippage": {
@@ -6787,7 +6787,7 @@
         "worstNetTradePct": null,
         "profitFactor": null,
         "excluded": {
-          "no_executable_entry_plan": 2
+          "no_executable_entry_plan": 3
         }
       },
       "status": "COLLECTING",
