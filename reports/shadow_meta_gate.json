@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-18T02:17:39.964006+00:00",
+  "generatedAt": "2026-12-18T18:11:33.318123+00:00",
   "policy": {
     "version": "shadow-meta-v1.2.3",
     "maxTake": 3,
@@ -35,14 +35,50 @@
     "source": "reports/shadow_residual_alpha.json"
   },
   "summary": {
-    "candidates": 0,
+    "candidates": 1,
     "take": 0,
     "wait": 0,
-    "reject": 0,
+    "reject": 1,
     "abstain": true
   },
   "take": [],
-  "decisions": [],
+  "decisions": [
+    {
+      "decisionId": "a99d15a8f9434260bdd2114b",
+      "policyVersion": "shadow-meta-v1.2.3",
+      "policyFingerprint": "0bb3379dfc7bec772798",
+      "candidateKey": "cc1d8277a0233d32cd18ebf0",
+      "signalDate": "2026-12-18",
+      "generatedAt": "2026-12-18T17:21:41.389282+00:00",
+      "market": "kr",
+      "mode": "conservative",
+      "horizon": "mid",
+      "symbol": "000400",
+      "name": "000400",
+      "decision": "REJECT",
+      "reasons": [
+        "DATA_NOT_NORMAL",
+        "RESIDUAL_ALPHA_MODEL_NOT_PROVEN"
+      ],
+      "score": 74.7,
+      "expectedValue": 0.99,
+      "riskRewardRatio": 2.75,
+      "entryPrice": 2665.0,
+      "stopPrice": 2517.0,
+      "targetPrice": 3072.0,
+      "sector": "UNKNOWN",
+      "beta": null,
+      "modelProbabilityDisplayOnly": 33.1,
+      "residualAlphaModelEvidence": "WAIT",
+      "predictedResidualAlphaPct": 22.2797,
+      "residualAlphaLower90Pct": 4.231521,
+      "residualAlphaModelFingerprint": "7f3642213237690bb880",
+      "residualAlphaModelInstanceFingerprint": "60cb808fa95fde83f3692a00",
+      "residualAlphaPredictionId": "5372532f823c67c075a4a4747f01",
+      "residualAlphaForwardSealStatus": "UNSEALED",
+      "recommendationSource": "mone_v36_final_recommendations_kr_conservative_mid.csv"
+    }
+  ],
   "cellEvidence": {
     "kr|aggressive|mid": {
       "independentDecisions": 27,

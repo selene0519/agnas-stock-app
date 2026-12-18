@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T02:17:52.442854+00:00",
+  "generatedAt": "2026-12-18T18:11:48.547638+00:00",
   "overall": "WARN",
   "criticalFailures": 0,
   "hardFailures": 0,
@@ -16,30 +16,30 @@
     {
       "name": "kr_ohlcv",
       "status": "OK",
-      "detail": "1.1d, asOf=2026-12-17",
+      "detail": "0.76d, asOf=2026-12-18",
       "critical": true,
-      "ageDays": 1.1
+      "ageDays": 0.76
     },
     {
       "name": "kr_kospi_ohlcv",
       "status": "OK",
-      "detail": "1.1d, asOf=2026-12-17, kr_KOSPI_daily.csv trailing OHLC is valid",
+      "detail": "0.76d, asOf=2026-12-18, kr_KOSPI_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 1.1
+      "ageDays": 0.76
     },
     {
       "name": "kr_kosdaq_ohlcv",
       "status": "OK",
-      "detail": "1.1d, asOf=2026-12-17, kr_KOSDAQ_daily.csv trailing OHLC is valid",
+      "detail": "0.76d, asOf=2026-12-18, kr_KOSDAQ_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 1.1
+      "ageDays": 0.76
     },
     {
       "name": "kr_recommendations",
       "status": "OK",
-      "detail": "0.01d, asOf=2026-12-18T02:05:31.972266+00:00",
+      "detail": "0.03d, asOf=2026-12-18T17:21:41.389282+00:00",
       "critical": true,
-      "ageDays": 0.01
+      "ageDays": 0.03
     },
     {
       "name": "collector_steps",
@@ -58,70 +58,70 @@
     {
       "name": "collector_run",
       "status": "OK",
-      "detail": "0.01d, asOf=2026-12-18T11:05:37+09:00, source=cloud:us_close, reportedAt=2026-12-18T11:05:37",
+      "detail": "0.03d, asOf=2026-12-19T02:21:47+09:00, source=cloud:us_close, reportedAt=2026-12-19T02:21:47",
       "critical": true,
-      "ageDays": 0.01
+      "ageDays": 0.03
     },
     {
       "name": "local_collector_run",
       "status": "STALE",
-      "detail": "optional local collector 142.78d old; cloud source remains authoritative",
+      "detail": "optional local collector 143.44d old; cloud source remains authoritative",
       "critical": false,
-      "ageDays": 142.78
+      "ageDays": 143.44
     },
     {
       "name": "vtj_journal",
       "status": "OK",
-      "detail": "0.03d, asOf=2026-12-18T10:30:07+09:00",
+      "detail": "0.16d, asOf=2026-12-18T23:27:04+09:00",
       "critical": false,
-      "ageDays": 0.03
+      "ageDays": 0.16
     },
     {
       "name": "live_calibration",
       "status": "OK",
-      "detail": "0.1d, asOf=2026-12-18",
+      "detail": "-0.24d, asOf=2026-12-19",
       "critical": false,
-      "ageDays": 0.1
+      "ageDays": -0.24
     },
     {
       "name": "strategy_win_rates",
       "status": "OK",
-      "detail": "-0.37d, asOf=2026-12-18 11:17:36",
+      "detail": "-0.37d, asOf=2026-12-19 03:11:28",
       "critical": false,
       "ageDays": -0.37
     },
     {
       "name": "prediction_capture",
       "status": "OK",
-      "detail": "0.01d, asOf=2026-12-18T11:10:37.832933+09:00",
+      "detail": "0.16d, asOf=2026-12-18T23:17:53.895520+09:00",
       "critical": true,
-      "ageDays": 0.01
+      "ageDays": 0.16
     },
     {
       "name": "capture_continuity",
       "status": "OK",
-      "detail": "확정 거래일 13일 중 정상 실행 13일 (저장 대상 0건 9일)",
+      "detail": "확정 거래일 14일 중 정상 실행 14일 (저장 대상 0건 10일)",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "settlement_backlog",
-      "status": "WARN",
-      "detail": "만기경과 미정산 21건 / 대기중 334건",
+      "status": "OK",
+      "detail": "만기경과 미정산 0건 / 대기중 313건",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "clean_window_samples",
       "status": "OK",
-      "detail": "clean window(2026-07-10) 정산표본 2862건 / 전체 정산 3522건 / 원장 4136행",
+      "detail": "clean window(2026-07-10) 정산표본 2880건 / 전체 정산 3540건 / 원장 4136행",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "live_gate_promotion",
       "status": "OK",
-      "detail": "승격 1/15셀 (기준 effN≥30, 최대 250.3, global effN 254.9 승률 1.8%) — 활성: 0-72|SIDE",
+      "detail": "승격 1/15셀 (기준 effN≥30, 최대 263.7, global effN 268.1 승률 1.6%) — 활성: 0-72|SIDE",
       "critical": false,
       "ageDays": null
     }
