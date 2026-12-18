@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-18T18:46:36.503672+00:00",
+  "generatedAt": "2026-12-18T22:07:41.901728+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 0,
+    "predictionJournalRows": 1,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,23 +139,23 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 0,
+      "appendedRows": 1,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "none",
-      "candidateRowsConsidered": 0
+      "recordMarket": "all",
+      "candidateRowsConsidered": 1
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 0,
+      "predictionRows": 1,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 0,
+      "unresolvedPredictions": 1,
       "immutableConflicts": 0,
       "schemaError": null
     },
@@ -172,7 +172,7 @@
       "candidateKey": "cc1d8277a0233d32cd18ebf0",
       "economicEventKey": "a75e085c93c813f9260dccb4",
       "signalDate": "2026-12-18",
-      "generatedAt": "2026-12-18T17:21:41.389282+00:00",
+      "generatedAt": "2026-12-18T22:07:27.524704+00:00",
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
@@ -188,7 +188,7 @@
       "predictionLower90Pct": 4.231521,
       "baselinePredictionPct": -3.221304,
       "predictionId": "5372532f823c67c075a4a4747f01",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     }
   ],
   "forwardOosAudit": [],
