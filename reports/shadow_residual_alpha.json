@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-19T00:37:10.975461+00:00",
+  "generatedAt": "2026-12-20T23:43:35.068463+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -57,7 +57,7 @@
     "fingerprint": "7f3642213237690bb880"
   },
   "data": {
-    "rawJournalRows": 7202,
+    "rawJournalRows": 7207,
     "forwardIndependentRows": 532,
     "labeledIndependentDecisions": 506,
     "distinctSignalDates": 27,
@@ -102,8 +102,8 @@
     "selectedOosSignalDates": 0,
     "selectedBlockMeanResidualAlphaPct": null,
     "selectedBlockBootstrapCi95": null,
-    "modelRmse": 9.527388,
-    "expandingMeanRmse": 10.365413,
+    "modelRmse": 9.808057,
+    "expandingMeanRmse": 10.666998,
     "rankIcSpearman": 0.485714,
     "temporalLeakageViolations": 0,
     "source": "RECOMPUTED_EXPANDING_WALK_FORWARD_RESEARCH_ONLY",
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 0,
+    "predictionJournalRows": 1,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,23 +139,23 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 0,
+      "appendedRows": 1,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "none",
-      "candidateRowsConsidered": 0
+      "recordMarket": "all",
+      "candidateRowsConsidered": 1
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 0,
+      "predictionRows": 1,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 0,
+      "unresolvedPredictions": 1,
       "immutableConflicts": 0,
       "schemaError": null
     },
@@ -172,23 +172,23 @@
       "candidateKey": "cc1d8277a0233d32cd18ebf0",
       "economicEventKey": "a75e085c93c813f9260dccb4",
       "signalDate": "2026-12-18",
-      "generatedAt": "2026-12-19T00:36:57.566777+00:00",
+      "generatedAt": "2026-12-20T23:43:23.233894+00:00",
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
       "symbol": "000400",
       "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "d51ac170b537349618c3c89b3981c22f0455db450d3e03a3822e2201503d3786",
-      "modelInstanceFingerprint": "60cb808fa95fde83f3692a00",
+      "trainingDataFingerprint": "e148d7d187d6eb9c6d3ed8844a16569ac5f8871c08900564d0704a36bb4cf2e2",
+      "modelInstanceFingerprint": "96c420fd4cb5a11671c8ef1b",
       "trainRows": 506,
       "trainDates": 27,
       "status": "PREDICTED",
       "trainMaxLabelAvailableDate": "2026-12-14",
       "predictedResidualAlphaPct": 22.2797,
-      "predictionLower90Pct": 4.231521,
-      "baselinePredictionPct": -3.221304,
+      "predictionLower90Pct": 4.229728,
+      "baselinePredictionPct": -3.218025,
       "predictionId": "5372532f823c67c075a4a4747f01",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     }
   ],
   "forwardOosAudit": [],
@@ -219,7 +219,7 @@
       "predictedResidualAlphaPct": -4.819552862399074,
       "predictionLower90Pct": -22.92506817322472,
       "baselinePredictionPct": -3.3048166452098195,
-      "realizedResidualAlphaPct": -3.2948742848425443
+      "realizedResidualAlphaPct": -3.217988999620232
     },
     {
       "candidateKey": "6f8fb16f2b1ef6ddc979beac",
@@ -233,7 +233,7 @@
       "predictedResidualAlphaPct": 1.7027611849412876,
       "predictionLower90Pct": -16.402754125884357,
       "baselinePredictionPct": -3.3048166452098195,
-      "realizedResidualAlphaPct": 1.132218103176906
+      "realizedResidualAlphaPct": 1.5933615528243246
     },
     {
       "candidateKey": "d07c10455ebca2629eae5254",
@@ -247,7 +247,7 @@
       "predictedResidualAlphaPct": -3.147924974184173,
       "predictionLower90Pct": -21.253440285009816,
       "baselinePredictionPct": -3.3048166452098195,
-      "realizedResidualAlphaPct": 11.137769256201784
+      "realizedResidualAlphaPct": 11.301959060668999
     },
     {
       "candidateKey": "1fae1f8a61f6b40149f5bce1",
@@ -261,7 +261,7 @@
       "predictedResidualAlphaPct": -4.362806961259869,
       "predictionLower90Pct": -22.468322272085516,
       "baselinePredictionPct": -3.3048166452098195,
-      "realizedResidualAlphaPct": 13.715653100767373
+      "realizedResidualAlphaPct": 14.440765299758088
     },
     {
       "candidateKey": "c5c0f26b6997189f344986ac",
@@ -275,7 +275,7 @@
       "predictedResidualAlphaPct": 2.2903741156048323,
       "predictionLower90Pct": -15.815141195220813,
       "baselinePredictionPct": -3.3048166452098195,
-      "realizedResidualAlphaPct": 4.703127237489314
+      "realizedResidualAlphaPct": 4.934986650276423
     }
   ]
 }
