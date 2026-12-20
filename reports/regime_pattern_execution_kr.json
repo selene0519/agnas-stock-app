@@ -2,7 +2,7 @@
   "status": "OK",
   "market": "kr",
   "fromDate": "2011-01-01",
-  "toDate": "2026-12-13",
+  "toDate": "2026-12-20",
   "splitDate": "2022-01-01",
   "trainFoldDate": "2017-01-01",
   "entryStage": "BUY_ZONE",
@@ -472,6 +472,65 @@
           "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
       },
+      "ASCENDING_TRIANGLE:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 155,
+          "winRate": 0.4903,
+          "avgNetReturn": 0.015859,
+          "avgGrossReturn": 0.017859,
+          "medianNetReturn": -0.004456,
+          "profitFactor": 1.374,
+          "stopRate": 0.3742,
+          "targetRate": 0.2323,
+          "avgHoldDays": 12.62
+        },
+        "train": {
+          "sampleCount": 65,
+          "winRate": 0.4769,
+          "avgNetReturn": 0.011192,
+          "avgGrossReturn": 0.013192,
+          "medianNetReturn": -0.020745,
+          "profitFactor": 1.299,
+          "stopRate": 0.4615,
+          "targetRate": 0.2154,
+          "avgHoldDays": 12.4
+        },
+        "trainEarly": {
+          "sampleCount": 17,
+          "winRate": 0.5294,
+          "avgNetReturn": 0.008117,
+          "avgGrossReturn": 0.010117,
+          "medianNetReturn": 0.032125,
+          "profitFactor": 1.217,
+          "stopRate": 0.4118,
+          "targetRate": 0.1765,
+          "avgHoldDays": 13.82
+        },
+        "trainLate": {
+          "sampleCount": 48,
+          "winRate": 0.4583,
+          "avgNetReturn": 0.012281,
+          "avgGrossReturn": 0.014281,
+          "medianNetReturn": -0.027994,
+          "profitFactor": 1.328,
+          "stopRate": 0.4792,
+          "targetRate": 0.2292,
+          "avgHoldDays": 11.9
+        },
+        "outOfSample": {
+          "sampleCount": 90,
+          "winRate": 0.5,
+          "avgNetReturn": 0.01923,
+          "avgGrossReturn": 0.02123,
+          "medianNetReturn": 0.005994,
+          "profitFactor": 1.417,
+          "stopRate": 0.3111,
+          "targetRate": 0.2444,
+          "avgHoldDays": 12.78
+        },
+        "qualified": true,
+        "rejectionReasons": []
+      },
       "CUP_AND_HANDLE:BUY_ZONE:CONFIRMED_CANDLE": {
         "all": {
           "sampleCount": 4,
@@ -532,188 +591,6 @@
           "TRAIN_LOW_SAMPLE",
           "OUT_OF_SAMPLE_LOW_SAMPLE"
         ]
-      },
-      "ASCENDING_TRIANGLE:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 155,
-          "winRate": 0.4903,
-          "avgNetReturn": 0.015859,
-          "avgGrossReturn": 0.017859,
-          "medianNetReturn": -0.004456,
-          "profitFactor": 1.374,
-          "stopRate": 0.3742,
-          "targetRate": 0.2323,
-          "avgHoldDays": 12.62
-        },
-        "train": {
-          "sampleCount": 65,
-          "winRate": 0.4769,
-          "avgNetReturn": 0.011192,
-          "avgGrossReturn": 0.013192,
-          "medianNetReturn": -0.020745,
-          "profitFactor": 1.299,
-          "stopRate": 0.4615,
-          "targetRate": 0.2154,
-          "avgHoldDays": 12.4
-        },
-        "trainEarly": {
-          "sampleCount": 17,
-          "winRate": 0.5294,
-          "avgNetReturn": 0.008117,
-          "avgGrossReturn": 0.010117,
-          "medianNetReturn": 0.032125,
-          "profitFactor": 1.217,
-          "stopRate": 0.4118,
-          "targetRate": 0.1765,
-          "avgHoldDays": 13.82
-        },
-        "trainLate": {
-          "sampleCount": 48,
-          "winRate": 0.4583,
-          "avgNetReturn": 0.012281,
-          "avgGrossReturn": 0.014281,
-          "medianNetReturn": -0.027994,
-          "profitFactor": 1.328,
-          "stopRate": 0.4792,
-          "targetRate": 0.2292,
-          "avgHoldDays": 11.9
-        },
-        "outOfSample": {
-          "sampleCount": 90,
-          "winRate": 0.5,
-          "avgNetReturn": 0.01923,
-          "avgGrossReturn": 0.02123,
-          "medianNetReturn": 0.005994,
-          "profitFactor": 1.417,
-          "stopRate": 0.3111,
-          "targetRate": 0.2444,
-          "avgHoldDays": 12.78
-        },
-        "qualified": true,
-        "rejectionReasons": []
-      },
-      "FALLING_WEDGE_BREAKOUT:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 180,
-          "winRate": 0.5056,
-          "avgNetReturn": 0.018525,
-          "avgGrossReturn": 0.020525,
-          "medianNetReturn": 0.001503,
-          "profitFactor": 1.429,
-          "stopRate": 0.3167,
-          "targetRate": 0.2167,
-          "avgHoldDays": 14.29
-        },
-        "train": {
-          "sampleCount": 93,
-          "winRate": 0.4624,
-          "avgNetReturn": -0.013245,
-          "avgGrossReturn": -0.011245,
-          "medianNetReturn": -0.034143,
-          "profitFactor": 0.751,
-          "stopRate": 0.3871,
-          "targetRate": 0.1505,
-          "avgHoldDays": 14.95
-        },
-        "trainEarly": {
-          "sampleCount": 24,
-          "winRate": 0.5,
-          "avgNetReturn": 0.004236,
-          "avgGrossReturn": 0.006236,
-          "medianNetReturn": -0.006339,
-          "profitFactor": 1.108,
-          "stopRate": 0.375,
-          "targetRate": 0.0833,
-          "avgHoldDays": 15.71
-        },
-        "trainLate": {
-          "sampleCount": 69,
-          "winRate": 0.4493,
-          "avgNetReturn": -0.019326,
-          "avgGrossReturn": -0.017326,
-          "medianNetReturn": -0.036117,
-          "profitFactor": 0.668,
-          "stopRate": 0.3913,
-          "targetRate": 0.1739,
-          "avgHoldDays": 14.68
-        },
-        "outOfSample": {
-          "sampleCount": 87,
-          "winRate": 0.5517,
-          "avgNetReturn": 0.052486,
-          "avgGrossReturn": 0.054486,
-          "medianNetReturn": 0.01754,
-          "profitFactor": 2.624,
-          "stopRate": 0.2414,
-          "targetRate": 0.2874,
-          "avgHoldDays": 13.59
-        },
-        "qualified": false,
-        "rejectionReasons": [
-          "TRAIN_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
-          "TRAIN_LATE_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
-        ]
-      },
-      "RESISTANCE_FLIP_SUPPORT:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 53,
-          "winRate": 0.4717,
-          "avgNetReturn": 0.010447,
-          "avgGrossReturn": 0.012447,
-          "medianNetReturn": -0.006915,
-          "profitFactor": 1.666,
-          "stopRate": 0.5283,
-          "targetRate": 0.4528,
-          "avgHoldDays": 3.3
-        },
-        "train": {
-          "sampleCount": 27,
-          "winRate": 0.4444,
-          "avgNetReturn": 0.005965,
-          "avgGrossReturn": 0.007965,
-          "medianNetReturn": -0.009185,
-          "profitFactor": 1.448,
-          "stopRate": 0.5556,
-          "targetRate": 0.4074,
-          "avgHoldDays": 3.0
-        },
-        "trainEarly": {
-          "sampleCount": 5,
-          "winRate": 0.2,
-          "avgNetReturn": -0.009912,
-          "avgGrossReturn": -0.007912,
-          "medianNetReturn": -0.022169,
-          "profitFactor": 0.456,
-          "stopRate": 0.8,
-          "targetRate": 0.2,
-          "avgHoldDays": 2.6
-        },
-        "trainLate": {
-          "sampleCount": 22,
-          "winRate": 0.5,
-          "avgNetReturn": 0.009574,
-          "avgGrossReturn": 0.011574,
-          "medianNetReturn": 0.00528,
-          "profitFactor": 1.785,
-          "stopRate": 0.5,
-          "targetRate": 0.4545,
-          "avgHoldDays": 3.09
-        },
-        "outOfSample": {
-          "sampleCount": 26,
-          "winRate": 0.5,
-          "avgNetReturn": 0.015101,
-          "avgGrossReturn": 0.017101,
-          "medianNetReturn": 0.002235,
-          "profitFactor": 1.833,
-          "stopRate": 0.5,
-          "targetRate": 0.5,
-          "avgHoldDays": 3.62
-        },
-        "qualified": true,
-        "rejectionReasons": []
       },
       "BULL_PENNANT:BUY_ZONE:CONFIRMED_CANDLE": {
         "all": {
@@ -780,6 +657,71 @@
           "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
           "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
           "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
+        ]
+      },
+      "BULL_FLAG:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 241,
+          "winRate": 0.4606,
+          "avgNetReturn": 0.005177,
+          "avgGrossReturn": 0.007177,
+          "medianNetReturn": -0.011417,
+          "profitFactor": 1.137,
+          "stopRate": 0.3444,
+          "targetRate": 0.195,
+          "avgHoldDays": 14.09
+        },
+        "train": {
+          "sampleCount": 144,
+          "winRate": 0.4653,
+          "avgNetReturn": -1.5e-05,
+          "avgGrossReturn": 0.001985,
+          "medianNetReturn": -0.010252,
+          "profitFactor": 1.0,
+          "stopRate": 0.3333,
+          "targetRate": 0.1597,
+          "avgHoldDays": 14.54
+        },
+        "trainEarly": {
+          "sampleCount": 46,
+          "winRate": 0.3478,
+          "avgNetReturn": -0.008017,
+          "avgGrossReturn": -0.006017,
+          "medianNetReturn": -0.03736,
+          "profitFactor": 0.796,
+          "stopRate": 0.3913,
+          "targetRate": 0.1087,
+          "avgHoldDays": 14.61
+        },
+        "trainLate": {
+          "sampleCount": 98,
+          "winRate": 0.5204,
+          "avgNetReturn": 0.003741,
+          "avgGrossReturn": 0.005741,
+          "medianNetReturn": 0.00376,
+          "profitFactor": 1.1,
+          "stopRate": 0.3061,
+          "targetRate": 0.1837,
+          "avgHoldDays": 14.51
+        },
+        "outOfSample": {
+          "sampleCount": 97,
+          "winRate": 0.4536,
+          "avgNetReturn": 0.012886,
+          "avgGrossReturn": 0.014886,
+          "medianNetReturn": -0.02845,
+          "profitFactor": 1.342,
+          "stopRate": 0.3608,
+          "targetRate": 0.2474,
+          "avgHoldDays": 13.42
+        },
+        "qualified": false,
+        "rejectionReasons": [
+          "TRAIN_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50",
+          "TRAIN_EARLY_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
       },
       "RISING_CHANNEL:BUY_ZONE:CONFIRMED_CANDLE": {
@@ -851,69 +793,127 @@
           "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
       },
-      "BULL_FLAG:BUY_ZONE:CONFIRMED_CANDLE": {
+      "RESISTANCE_FLIP_SUPPORT:BUY_ZONE:CONFIRMED_CANDLE": {
         "all": {
-          "sampleCount": 241,
-          "winRate": 0.4606,
-          "avgNetReturn": 0.005177,
-          "avgGrossReturn": 0.007177,
-          "medianNetReturn": -0.011417,
-          "profitFactor": 1.137,
-          "stopRate": 0.3444,
-          "targetRate": 0.195,
-          "avgHoldDays": 14.09
+          "sampleCount": 53,
+          "winRate": 0.4717,
+          "avgNetReturn": 0.010447,
+          "avgGrossReturn": 0.012447,
+          "medianNetReturn": -0.006915,
+          "profitFactor": 1.666,
+          "stopRate": 0.5283,
+          "targetRate": 0.4528,
+          "avgHoldDays": 3.3
         },
         "train": {
-          "sampleCount": 144,
-          "winRate": 0.4653,
-          "avgNetReturn": -1.5e-05,
-          "avgGrossReturn": 0.001985,
-          "medianNetReturn": -0.010252,
-          "profitFactor": 1.0,
-          "stopRate": 0.3333,
-          "targetRate": 0.1597,
-          "avgHoldDays": 14.54
+          "sampleCount": 27,
+          "winRate": 0.4444,
+          "avgNetReturn": 0.005965,
+          "avgGrossReturn": 0.007965,
+          "medianNetReturn": -0.009185,
+          "profitFactor": 1.448,
+          "stopRate": 0.5556,
+          "targetRate": 0.4074,
+          "avgHoldDays": 3.0
         },
         "trainEarly": {
-          "sampleCount": 46,
-          "winRate": 0.3478,
-          "avgNetReturn": -0.008017,
-          "avgGrossReturn": -0.006017,
-          "medianNetReturn": -0.03736,
-          "profitFactor": 0.796,
-          "stopRate": 0.3913,
-          "targetRate": 0.1087,
-          "avgHoldDays": 14.61
+          "sampleCount": 5,
+          "winRate": 0.2,
+          "avgNetReturn": -0.009912,
+          "avgGrossReturn": -0.007912,
+          "medianNetReturn": -0.022169,
+          "profitFactor": 0.456,
+          "stopRate": 0.8,
+          "targetRate": 0.2,
+          "avgHoldDays": 2.6
         },
         "trainLate": {
-          "sampleCount": 98,
-          "winRate": 0.5204,
-          "avgNetReturn": 0.003741,
-          "avgGrossReturn": 0.005741,
-          "medianNetReturn": 0.00376,
-          "profitFactor": 1.1,
-          "stopRate": 0.3061,
-          "targetRate": 0.1837,
-          "avgHoldDays": 14.51
+          "sampleCount": 22,
+          "winRate": 0.5,
+          "avgNetReturn": 0.009574,
+          "avgGrossReturn": 0.011574,
+          "medianNetReturn": 0.00528,
+          "profitFactor": 1.785,
+          "stopRate": 0.5,
+          "targetRate": 0.4545,
+          "avgHoldDays": 3.09
         },
         "outOfSample": {
-          "sampleCount": 97,
-          "winRate": 0.4536,
-          "avgNetReturn": 0.012886,
-          "avgGrossReturn": 0.014886,
-          "medianNetReturn": -0.02845,
-          "profitFactor": 1.342,
-          "stopRate": 0.3608,
-          "targetRate": 0.2474,
-          "avgHoldDays": 13.42
+          "sampleCount": 26,
+          "winRate": 0.5,
+          "avgNetReturn": 0.015101,
+          "avgGrossReturn": 0.017101,
+          "medianNetReturn": 0.002235,
+          "profitFactor": 1.833,
+          "stopRate": 0.5,
+          "targetRate": 0.5,
+          "avgHoldDays": 3.62
+        },
+        "qualified": true,
+        "rejectionReasons": []
+      },
+      "FALLING_WEDGE_BREAKOUT:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 180,
+          "winRate": 0.5056,
+          "avgNetReturn": 0.018525,
+          "avgGrossReturn": 0.020525,
+          "medianNetReturn": 0.001503,
+          "profitFactor": 1.429,
+          "stopRate": 0.3167,
+          "targetRate": 0.2167,
+          "avgHoldDays": 14.29
+        },
+        "train": {
+          "sampleCount": 93,
+          "winRate": 0.4624,
+          "avgNetReturn": -0.013245,
+          "avgGrossReturn": -0.011245,
+          "medianNetReturn": -0.034143,
+          "profitFactor": 0.751,
+          "stopRate": 0.3871,
+          "targetRate": 0.1505,
+          "avgHoldDays": 14.95
+        },
+        "trainEarly": {
+          "sampleCount": 24,
+          "winRate": 0.5,
+          "avgNetReturn": 0.004236,
+          "avgGrossReturn": 0.006236,
+          "medianNetReturn": -0.006339,
+          "profitFactor": 1.108,
+          "stopRate": 0.375,
+          "targetRate": 0.0833,
+          "avgHoldDays": 15.71
+        },
+        "trainLate": {
+          "sampleCount": 69,
+          "winRate": 0.4493,
+          "avgNetReturn": -0.019326,
+          "avgGrossReturn": -0.017326,
+          "medianNetReturn": -0.036117,
+          "profitFactor": 0.668,
+          "stopRate": 0.3913,
+          "targetRate": 0.1739,
+          "avgHoldDays": 14.68
+        },
+        "outOfSample": {
+          "sampleCount": 87,
+          "winRate": 0.5517,
+          "avgNetReturn": 0.052486,
+          "avgGrossReturn": 0.054486,
+          "medianNetReturn": 0.01754,
+          "profitFactor": 2.624,
+          "stopRate": 0.2414,
+          "targetRate": 0.2874,
+          "avgHoldDays": 13.59
         },
         "qualified": false,
         "rejectionReasons": [
           "TRAIN_NON_POSITIVE_EXPECTANCY",
           "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50",
-          "TRAIN_EARLY_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1"
+          "TRAIN_LATE_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
       }
     },
@@ -1244,69 +1244,6 @@
           "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
         ]
       },
-      "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 66,
-          "winRate": 0.4394,
-          "avgNetReturn": 0.001918,
-          "avgGrossReturn": 0.003918,
-          "medianNetReturn": -0.031455,
-          "profitFactor": 1.041,
-          "stopRate": 0.4091,
-          "targetRate": 0.1515,
-          "avgHoldDays": 13.33
-        },
-        "train": {
-          "sampleCount": 40,
-          "winRate": 0.5,
-          "avgNetReturn": 0.014702,
-          "avgGrossReturn": 0.016702,
-          "medianNetReturn": -0.004653,
-          "profitFactor": 1.362,
-          "stopRate": 0.4,
-          "targetRate": 0.175,
-          "avgHoldDays": 13.53
-        },
-        "trainEarly": {
-          "sampleCount": 13,
-          "winRate": 0.5385,
-          "avgNetReturn": 0.013969,
-          "avgGrossReturn": 0.015969,
-          "medianNetReturn": 0.045744,
-          "profitFactor": 1.294,
-          "stopRate": 0.3077,
-          "targetRate": 0.1538,
-          "avgHoldDays": 15.54
-        },
-        "trainLate": {
-          "sampleCount": 27,
-          "winRate": 0.4815,
-          "avgNetReturn": 0.015055,
-          "avgGrossReturn": 0.017055,
-          "medianNetReturn": -0.028212,
-          "profitFactor": 1.403,
-          "stopRate": 0.4444,
-          "targetRate": 0.1852,
-          "avgHoldDays": 12.56
-        },
-        "outOfSample": {
-          "sampleCount": 26,
-          "winRate": 0.3462,
-          "avgNetReturn": -0.017749,
-          "avgGrossReturn": -0.015749,
-          "medianNetReturn": -0.036044,
-          "profitFactor": 0.687,
-          "stopRate": 0.4231,
-          "targetRate": 0.1154,
-          "avgHoldDays": 13.04
-        },
-        "qualified": false,
-        "rejectionReasons": [
-          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
-          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
-        ]
-      },
       "DOUBLE_BOTTOM:BUY_ZONE:CONFIRMED_CANDLE": {
         "all": {
           "sampleCount": 388,
@@ -1372,6 +1309,71 @@
           "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
       },
+      "V_REVERSAL:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 20,
+          "winRate": 0.4,
+          "avgNetReturn": -0.014793,
+          "avgGrossReturn": -0.012793,
+          "medianNetReturn": -0.025192,
+          "profitFactor": 0.76,
+          "stopRate": 0.4,
+          "targetRate": 0.05,
+          "avgHoldDays": 16.35
+        },
+        "train": {
+          "sampleCount": 20,
+          "winRate": 0.4,
+          "avgNetReturn": -0.014793,
+          "avgGrossReturn": -0.012793,
+          "medianNetReturn": -0.025192,
+          "profitFactor": 0.76,
+          "stopRate": 0.4,
+          "targetRate": 0.05,
+          "avgHoldDays": 16.35
+        },
+        "trainEarly": {
+          "sampleCount": 6,
+          "winRate": 0.1667,
+          "avgNetReturn": -0.056597,
+          "avgGrossReturn": -0.054597,
+          "medianNetReturn": -0.059323,
+          "profitFactor": 0.216,
+          "stopRate": 0.5,
+          "targetRate": 0.0,
+          "avgHoldDays": 16.17
+        },
+        "trainLate": {
+          "sampleCount": 14,
+          "winRate": 0.5,
+          "avgNetReturn": 0.003123,
+          "avgGrossReturn": 0.005123,
+          "medianNetReturn": 0.024255,
+          "profitFactor": 1.055,
+          "stopRate": 0.3571,
+          "targetRate": 0.0714,
+          "avgHoldDays": 16.43
+        },
+        "outOfSample": {
+          "sampleCount": 0,
+          "winRate": 0.0,
+          "avgNetReturn": 0.0,
+          "medianNetReturn": 0.0,
+          "profitFactor": 0.0,
+          "stopRate": 0.0,
+          "targetRate": 0.0,
+          "avgHoldDays": 0.0
+        },
+        "qualified": false,
+        "rejectionReasons": [
+          "TRAIN_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_LOW_SAMPLE",
+          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
+          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
+        ]
+      },
       "RESISTANCE_FLIP_SUPPORT:BUY_ZONE:CONFIRMED_CANDLE": {
         "all": {
           "sampleCount": 34,
@@ -1433,6 +1435,69 @@
           "TRAIN_LOW_SAMPLE",
           "TRAIN_NON_POSITIVE_EXPECTANCY",
           "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
+        ]
+      },
+      "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 66,
+          "winRate": 0.4394,
+          "avgNetReturn": 0.001918,
+          "avgGrossReturn": 0.003918,
+          "medianNetReturn": -0.031455,
+          "profitFactor": 1.041,
+          "stopRate": 0.4091,
+          "targetRate": 0.1515,
+          "avgHoldDays": 13.33
+        },
+        "train": {
+          "sampleCount": 40,
+          "winRate": 0.5,
+          "avgNetReturn": 0.014702,
+          "avgGrossReturn": 0.016702,
+          "medianNetReturn": -0.004653,
+          "profitFactor": 1.362,
+          "stopRate": 0.4,
+          "targetRate": 0.175,
+          "avgHoldDays": 13.53
+        },
+        "trainEarly": {
+          "sampleCount": 13,
+          "winRate": 0.5385,
+          "avgNetReturn": 0.013969,
+          "avgGrossReturn": 0.015969,
+          "medianNetReturn": 0.045744,
+          "profitFactor": 1.294,
+          "stopRate": 0.3077,
+          "targetRate": 0.1538,
+          "avgHoldDays": 15.54
+        },
+        "trainLate": {
+          "sampleCount": 27,
+          "winRate": 0.4815,
+          "avgNetReturn": 0.015055,
+          "avgGrossReturn": 0.017055,
+          "medianNetReturn": -0.028212,
+          "profitFactor": 1.403,
+          "stopRate": 0.4444,
+          "targetRate": 0.1852,
+          "avgHoldDays": 12.56
+        },
+        "outOfSample": {
+          "sampleCount": 26,
+          "winRate": 0.3462,
+          "avgNetReturn": -0.017749,
+          "avgGrossReturn": -0.015749,
+          "medianNetReturn": -0.036044,
+          "profitFactor": 0.687,
+          "stopRate": 0.4231,
+          "targetRate": 0.1154,
+          "avgHoldDays": 13.04
+        },
+        "qualified": false,
+        "rejectionReasons": [
+          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
+          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
           "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
         ]
       },
@@ -1501,71 +1566,6 @@
           "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1",
           "TRAIN_LATE_NON_POSITIVE_EXPECTANCY",
           "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
-        ]
-      },
-      "V_REVERSAL:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 20,
-          "winRate": 0.4,
-          "avgNetReturn": -0.014793,
-          "avgGrossReturn": -0.012793,
-          "medianNetReturn": -0.025192,
-          "profitFactor": 0.76,
-          "stopRate": 0.4,
-          "targetRate": 0.05,
-          "avgHoldDays": 16.35
-        },
-        "train": {
-          "sampleCount": 20,
-          "winRate": 0.4,
-          "avgNetReturn": -0.014793,
-          "avgGrossReturn": -0.012793,
-          "medianNetReturn": -0.025192,
-          "profitFactor": 0.76,
-          "stopRate": 0.4,
-          "targetRate": 0.05,
-          "avgHoldDays": 16.35
-        },
-        "trainEarly": {
-          "sampleCount": 6,
-          "winRate": 0.1667,
-          "avgNetReturn": -0.056597,
-          "avgGrossReturn": -0.054597,
-          "medianNetReturn": -0.059323,
-          "profitFactor": 0.216,
-          "stopRate": 0.5,
-          "targetRate": 0.0,
-          "avgHoldDays": 16.17
-        },
-        "trainLate": {
-          "sampleCount": 14,
-          "winRate": 0.5,
-          "avgNetReturn": 0.003123,
-          "avgGrossReturn": 0.005123,
-          "medianNetReturn": 0.024255,
-          "profitFactor": 1.055,
-          "stopRate": 0.3571,
-          "targetRate": 0.0714,
-          "avgHoldDays": 16.43
-        },
-        "outOfSample": {
-          "sampleCount": 0,
-          "winRate": 0.0,
-          "avgNetReturn": 0.0,
-          "medianNetReturn": 0.0,
-          "profitFactor": 0.0,
-          "stopRate": 0.0,
-          "targetRate": 0.0,
-          "avgHoldDays": 0.0
-        },
-        "qualified": false,
-        "rejectionReasons": [
-          "TRAIN_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_LOW_SAMPLE",
-          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
-          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
         ]
       }
     },
@@ -1902,6 +1902,72 @@
           "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
         ]
       },
+      "V_REVERSAL:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 14,
+          "winRate": 0.5,
+          "avgNetReturn": -0.019317,
+          "avgGrossReturn": -0.017317,
+          "medianNetReturn": -0.022481,
+          "profitFactor": 0.663,
+          "stopRate": 0.2857,
+          "targetRate": 0.0714,
+          "avgHoldDays": 17.36
+        },
+        "train": {
+          "sampleCount": 14,
+          "winRate": 0.5,
+          "avgNetReturn": -0.019317,
+          "avgGrossReturn": -0.017317,
+          "medianNetReturn": -0.022481,
+          "profitFactor": 0.663,
+          "stopRate": 0.2857,
+          "targetRate": 0.0714,
+          "avgHoldDays": 17.36
+        },
+        "trainEarly": {
+          "sampleCount": 7,
+          "winRate": 0.5714,
+          "avgNetReturn": -0.026337,
+          "avgGrossReturn": -0.024337,
+          "medianNetReturn": 0.038005,
+          "profitFactor": 0.641,
+          "stopRate": 0.2857,
+          "targetRate": 0.0,
+          "avgHoldDays": 18.57
+        },
+        "trainLate": {
+          "sampleCount": 7,
+          "winRate": 0.4286,
+          "avgNetReturn": -0.012296,
+          "avgGrossReturn": -0.010296,
+          "medianNetReturn": -0.0563,
+          "profitFactor": 0.702,
+          "stopRate": 0.2857,
+          "targetRate": 0.1429,
+          "avgHoldDays": 16.14
+        },
+        "outOfSample": {
+          "sampleCount": 0,
+          "winRate": 0.0,
+          "avgNetReturn": 0.0,
+          "medianNetReturn": 0.0,
+          "profitFactor": 0.0,
+          "stopRate": 0.0,
+          "targetRate": 0.0,
+          "avgHoldDays": 0.0
+        },
+        "qualified": false,
+        "rejectionReasons": [
+          "TRAIN_LOW_SAMPLE",
+          "TRAIN_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_LOW_SAMPLE",
+          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
+          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
+        ]
+      },
       "DOUBLE_BOTTOM:BUY_ZONE:CONFIRMED_CANDLE": {
         "all": {
           "sampleCount": 309,
@@ -1963,6 +2029,75 @@
           "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
           "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
           "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
+        ]
+      },
+      "FAILED_BREAKDOWN:BUY_ZONE:CONFIRMED_CANDLE": {
+        "all": {
+          "sampleCount": 85,
+          "winRate": 0.3059,
+          "avgNetReturn": -0.006766,
+          "avgGrossReturn": -0.004766,
+          "medianNetReturn": -0.022301,
+          "profitFactor": 0.721,
+          "stopRate": 0.6941,
+          "targetRate": 0.2588,
+          "avgHoldDays": 4.56
+        },
+        "train": {
+          "sampleCount": 51,
+          "winRate": 0.2941,
+          "avgNetReturn": -0.008137,
+          "avgGrossReturn": -0.006137,
+          "medianNetReturn": -0.02223,
+          "profitFactor": 0.623,
+          "stopRate": 0.7059,
+          "targetRate": 0.2549,
+          "avgHoldDays": 3.98
+        },
+        "trainEarly": {
+          "sampleCount": 24,
+          "winRate": 0.3333,
+          "avgNetReturn": -0.001643,
+          "avgGrossReturn": 0.000357,
+          "medianNetReturn": -0.01505,
+          "profitFactor": 0.91,
+          "stopRate": 0.6667,
+          "targetRate": 0.3333,
+          "avgHoldDays": 3.62
+        },
+        "trainLate": {
+          "sampleCount": 27,
+          "winRate": 0.2593,
+          "avgNetReturn": -0.01391,
+          "avgGrossReturn": -0.01191,
+          "medianNetReturn": -0.02319,
+          "profitFactor": 0.433,
+          "stopRate": 0.7407,
+          "targetRate": 0.1852,
+          "avgHoldDays": 4.3
+        },
+        "outOfSample": {
+          "sampleCount": 34,
+          "winRate": 0.3235,
+          "avgNetReturn": -0.00471,
+          "avgGrossReturn": -0.00271,
+          "medianNetReturn": -0.024526,
+          "profitFactor": 0.833,
+          "stopRate": 0.6765,
+          "targetRate": 0.2647,
+          "avgHoldDays": 5.44
+        },
+        "qualified": false,
+        "rejectionReasons": [
+          "TRAIN_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
+          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
+          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50",
+          "TRAIN_EARLY_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1",
+          "TRAIN_LATE_NON_POSITIVE_EXPECTANCY",
+          "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
       },
       "RESISTANCE_FLIP_SUPPORT:BUY_ZONE:CONFIRMED_CANDLE": {
@@ -2098,147 +2233,12 @@
           "TRAIN_EARLY_NON_POSITIVE_EXPECTANCY",
           "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1"
         ]
-      },
-      "V_REVERSAL:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 14,
-          "winRate": 0.5,
-          "avgNetReturn": -0.019317,
-          "avgGrossReturn": -0.017317,
-          "medianNetReturn": -0.022481,
-          "profitFactor": 0.663,
-          "stopRate": 0.2857,
-          "targetRate": 0.0714,
-          "avgHoldDays": 17.36
-        },
-        "train": {
-          "sampleCount": 14,
-          "winRate": 0.5,
-          "avgNetReturn": -0.019317,
-          "avgGrossReturn": -0.017317,
-          "medianNetReturn": -0.022481,
-          "profitFactor": 0.663,
-          "stopRate": 0.2857,
-          "targetRate": 0.0714,
-          "avgHoldDays": 17.36
-        },
-        "trainEarly": {
-          "sampleCount": 7,
-          "winRate": 0.5714,
-          "avgNetReturn": -0.026337,
-          "avgGrossReturn": -0.024337,
-          "medianNetReturn": 0.038005,
-          "profitFactor": 0.641,
-          "stopRate": 0.2857,
-          "targetRate": 0.0,
-          "avgHoldDays": 18.57
-        },
-        "trainLate": {
-          "sampleCount": 7,
-          "winRate": 0.4286,
-          "avgNetReturn": -0.012296,
-          "avgGrossReturn": -0.010296,
-          "medianNetReturn": -0.0563,
-          "profitFactor": 0.702,
-          "stopRate": 0.2857,
-          "targetRate": 0.1429,
-          "avgHoldDays": 16.14
-        },
-        "outOfSample": {
-          "sampleCount": 0,
-          "winRate": 0.0,
-          "avgNetReturn": 0.0,
-          "medianNetReturn": 0.0,
-          "profitFactor": 0.0,
-          "stopRate": 0.0,
-          "targetRate": 0.0,
-          "avgHoldDays": 0.0
-        },
-        "qualified": false,
-        "rejectionReasons": [
-          "TRAIN_LOW_SAMPLE",
-          "TRAIN_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_LOW_SAMPLE",
-          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
-          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50"
-        ]
-      },
-      "FAILED_BREAKDOWN:BUY_ZONE:CONFIRMED_CANDLE": {
-        "all": {
-          "sampleCount": 85,
-          "winRate": 0.3059,
-          "avgNetReturn": -0.006766,
-          "avgGrossReturn": -0.004766,
-          "medianNetReturn": -0.022301,
-          "profitFactor": 0.721,
-          "stopRate": 0.6941,
-          "targetRate": 0.2588,
-          "avgHoldDays": 4.56
-        },
-        "train": {
-          "sampleCount": 51,
-          "winRate": 0.2941,
-          "avgNetReturn": -0.008137,
-          "avgGrossReturn": -0.006137,
-          "medianNetReturn": -0.02223,
-          "profitFactor": 0.623,
-          "stopRate": 0.7059,
-          "targetRate": 0.2549,
-          "avgHoldDays": 3.98
-        },
-        "trainEarly": {
-          "sampleCount": 24,
-          "winRate": 0.3333,
-          "avgNetReturn": -0.001643,
-          "avgGrossReturn": 0.000357,
-          "medianNetReturn": -0.01505,
-          "profitFactor": 0.91,
-          "stopRate": 0.6667,
-          "targetRate": 0.3333,
-          "avgHoldDays": 3.62
-        },
-        "trainLate": {
-          "sampleCount": 27,
-          "winRate": 0.2593,
-          "avgNetReturn": -0.01391,
-          "avgGrossReturn": -0.01191,
-          "medianNetReturn": -0.02319,
-          "profitFactor": 0.433,
-          "stopRate": 0.7407,
-          "targetRate": 0.1852,
-          "avgHoldDays": 4.3
-        },
-        "outOfSample": {
-          "sampleCount": 34,
-          "winRate": 0.3235,
-          "avgNetReturn": -0.00471,
-          "avgGrossReturn": -0.00271,
-          "medianNetReturn": -0.024526,
-          "profitFactor": 0.833,
-          "stopRate": 0.6765,
-          "targetRate": 0.2647,
-          "avgHoldDays": 5.44
-        },
-        "qualified": false,
-        "rejectionReasons": [
-          "TRAIN_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_NON_POSITIVE_EXPECTANCY",
-          "OUT_OF_SAMPLE_PROFIT_FACTOR_NOT_ABOVE_1",
-          "OUT_OF_SAMPLE_WIN_RATE_BELOW_50",
-          "TRAIN_EARLY_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_EARLY_PROFIT_FACTOR_NOT_ABOVE_1",
-          "TRAIN_LATE_NON_POSITIVE_EXPECTANCY",
-          "TRAIN_LATE_PROFIT_FACTOR_NOT_ABOVE_1"
-        ]
       }
     }
   },
   "skippedSignals": {
-    "INVALID_OR_GAPPED_THROUGH_STOP": 449,
-    "CHASE_GAP": 783
+    "CHASE_GAP": 783,
+    "INVALID_OR_GAPPED_THROUGH_STOP": 449
   },
   "leakageCheck": {
     "status": "PASS"

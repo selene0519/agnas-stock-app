@@ -2,9 +2,9 @@
   "status": "OK",
   "market": "kr",
   "fromDate": "2014-01-01",
-  "toDate": "2026-12-13",
+  "toDate": "2026-12-20",
   "horizonDays": 20,
-  "evalDates": 676,
+  "evalDates": 677,
   "summary": {
     "trend_up_pullback": {
       "sampleCount": 5809,
@@ -23,7 +23,7 @@
       "targetHitRate": 0.362
     },
     "structure_breakdown_risk": {
-      "sampleCount": 25699,
+      "sampleCount": 25701,
       "winRate": 0.524,
       "avgReturn": 0.0221,
       "medianReturn": 0.0069,
@@ -193,7 +193,7 @@
       "targetHitRate": 0.481
     },
     "FALLING_CHANNEL:RISK_WATCH": {
-      "sampleCount": 2937,
+      "sampleCount": 2938,
       "expectedDirection": "BEARISH",
       "winRate": 0.429,
       "directionalWinRate": 0.429,
@@ -413,19 +413,6 @@
       "stopRate": 0.487,
       "targetHitRate": 0.294
     },
-    "FALLING_WEDGE_BREAKOUT:WATCH": {
-      "sampleCount": 2062,
-      "expectedDirection": "BULLISH",
-      "winRate": 0.57,
-      "directionalWinRate": 0.57,
-      "longWinRate": 0.57,
-      "avgReturn": 0.0462,
-      "avgForwardReturn": 0.0462,
-      "medianReturn": 0.0213,
-      "medianForwardReturn": 0.0213,
-      "stopRate": 0.356,
-      "targetHitRate": 0.439
-    },
     "DESCENDING_TRIANGLE:AVOID": {
       "sampleCount": 614,
       "expectedDirection": "BEARISH",
@@ -452,18 +439,18 @@
       "stopRate": 0.385,
       "targetHitRate": 0.37
     },
-    "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
-      "sampleCount": 3817,
+    "FALLING_WEDGE_BREAKOUT:WATCH": {
+      "sampleCount": 2062,
       "expectedDirection": "BULLISH",
-      "winRate": 0.553,
-      "directionalWinRate": 0.553,
-      "longWinRate": 0.553,
-      "avgReturn": 0.0401,
-      "avgForwardReturn": 0.0401,
-      "medianReturn": 0.0135,
-      "medianForwardReturn": 0.0135,
-      "stopRate": 0.373,
-      "targetHitRate": 0.411
+      "winRate": 0.57,
+      "directionalWinRate": 0.57,
+      "longWinRate": 0.57,
+      "avgReturn": 0.0462,
+      "avgForwardReturn": 0.0462,
+      "medianReturn": 0.0213,
+      "medianForwardReturn": 0.0213,
+      "stopRate": 0.356,
+      "targetHitRate": 0.439
     },
     "DISTRIBUTION_WATCH:AVOID": {
       "sampleCount": 129,
@@ -504,44 +491,18 @@
       "stopRate": 0.52,
       "targetHitRate": 0.274
     },
-    "SYMMETRICAL_TRIANGLE:AVOID": {
-      "sampleCount": 628,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.516,
-      "directionalWinRate": 0.516,
-      "longWinRate": 0.478,
-      "avgReturn": -0.0144,
-      "avgForwardReturn": 0.0144,
-      "medianReturn": 0.0066,
-      "medianForwardReturn": -0.0066,
-      "stopRate": 0.408,
-      "targetHitRate": 0.369
-    },
-    "DESCENDING_TRIANGLE:BLOCKED": {
-      "sampleCount": 286,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.441,
-      "directionalWinRate": 0.441,
-      "longWinRate": 0.552,
-      "avgReturn": -0.0167,
-      "avgForwardReturn": 0.0167,
-      "medianReturn": -0.0136,
-      "medianForwardReturn": 0.0136,
-      "stopRate": 0.472,
-      "targetHitRate": 0.273
-    },
-    "DOUBLE_BOTTOM:BUY_ZONE": {
-      "sampleCount": 781,
+    "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
+      "sampleCount": 3817,
       "expectedDirection": "BULLISH",
-      "winRate": 0.483,
-      "directionalWinRate": 0.483,
-      "longWinRate": 0.483,
-      "avgReturn": 0.0183,
-      "avgForwardReturn": 0.0183,
-      "medianReturn": -0.0037,
-      "medianForwardReturn": -0.0037,
-      "stopRate": 0.435,
-      "targetHitRate": 0.356
+      "winRate": 0.553,
+      "directionalWinRate": 0.553,
+      "longWinRate": 0.553,
+      "avgReturn": 0.0401,
+      "avgForwardReturn": 0.0401,
+      "medianReturn": 0.0135,
+      "medianForwardReturn": 0.0135,
+      "stopRate": 0.373,
+      "targetHitRate": 0.411
     },
     "FAILED_BREAKDOWN:BUY_ZONE": {
       "sampleCount": 309,
@@ -556,18 +517,18 @@
       "stopRate": 0.346,
       "targetHitRate": 0.443
     },
-    "FAILED_BREAKOUT:BLOCKED": {
-      "sampleCount": 441,
+    "DESCENDING_TRIANGLE:BLOCKED": {
+      "sampleCount": 286,
       "expectedDirection": "BEARISH",
-      "winRate": 0.515,
-      "directionalWinRate": 0.515,
-      "longWinRate": 0.481,
-      "avgReturn": -0.024,
-      "avgForwardReturn": 0.024,
-      "medianReturn": 0.0051,
-      "medianForwardReturn": -0.0051,
-      "stopRate": 0.415,
-      "targetHitRate": 0.351
+      "winRate": 0.441,
+      "directionalWinRate": 0.441,
+      "longWinRate": 0.552,
+      "avgReturn": -0.0167,
+      "avgForwardReturn": 0.0167,
+      "medianReturn": -0.0136,
+      "medianForwardReturn": 0.0136,
+      "stopRate": 0.472,
+      "targetHitRate": 0.273
     },
     "RISING_CHANNEL:WATCH": {
       "sampleCount": 1585,
@@ -582,6 +543,45 @@
       "stopRate": 0.455,
       "targetHitRate": 0.364
     },
+    "DOUBLE_BOTTOM:BUY_ZONE": {
+      "sampleCount": 781,
+      "expectedDirection": "BULLISH",
+      "winRate": 0.483,
+      "directionalWinRate": 0.483,
+      "longWinRate": 0.483,
+      "avgReturn": 0.0183,
+      "avgForwardReturn": 0.0183,
+      "medianReturn": -0.0037,
+      "medianForwardReturn": -0.0037,
+      "stopRate": 0.435,
+      "targetHitRate": 0.356
+    },
+    "FAILED_BREAKOUT:BLOCKED": {
+      "sampleCount": 441,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.515,
+      "directionalWinRate": 0.515,
+      "longWinRate": 0.481,
+      "avgReturn": -0.024,
+      "avgForwardReturn": 0.024,
+      "medianReturn": 0.0051,
+      "medianForwardReturn": -0.0051,
+      "stopRate": 0.415,
+      "targetHitRate": 0.351
+    },
+    "SYMMETRICAL_TRIANGLE:AVOID": {
+      "sampleCount": 628,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.516,
+      "directionalWinRate": 0.516,
+      "longWinRate": 0.478,
+      "avgReturn": -0.0144,
+      "avgForwardReturn": 0.0144,
+      "medianReturn": 0.0066,
+      "medianForwardReturn": -0.0066,
+      "stopRate": 0.408,
+      "targetHitRate": 0.369
+    },
     "BEAR_FLAG:RISK_WATCH": {
       "sampleCount": 717,
       "expectedDirection": "BEARISH",
@@ -594,32 +594,6 @@
       "medianForwardReturn": -0.0027,
       "stopRate": 0.416,
       "targetHitRate": 0.326
-    },
-    "RISING_CHANNEL:BLOCKED": {
-      "sampleCount": 1186,
-      "expectedDirection": "BULLISH",
-      "winRate": 0.485,
-      "directionalWinRate": 0.485,
-      "longWinRate": 0.485,
-      "avgReturn": 0.0147,
-      "avgForwardReturn": 0.0147,
-      "medianReturn": -0.0025,
-      "medianForwardReturn": -0.0025,
-      "stopRate": 0.435,
-      "targetHitRate": 0.356
-    },
-    "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
-      "sampleCount": 1434,
-      "expectedDirection": "BULLISH",
-      "winRate": 0.493,
-      "directionalWinRate": 0.493,
-      "longWinRate": 0.493,
-      "avgReturn": 0.0228,
-      "avgForwardReturn": 0.0228,
-      "medianReturn": -0.0013,
-      "medianForwardReturn": -0.0013,
-      "stopRate": 0.424,
-      "targetHitRate": 0.356
     },
     "RECTANGLE_RANGE:AVOID": {
       "sampleCount": 285,
@@ -634,31 +608,31 @@
       "stopRate": 0.351,
       "targetHitRate": 0.302
     },
-    "SYMMETRICAL_TRIANGLE:BLOCKED": {
-      "sampleCount": 858,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.473,
-      "directionalWinRate": 0.473,
-      "longWinRate": 0.499,
-      "avgReturn": -0.0049,
-      "avgForwardReturn": 0.0176,
-      "medianReturn": -0.0064,
-      "medianForwardReturn": 0.0,
-      "stopRate": 0.456,
-      "targetHitRate": 0.344
+    "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
+      "sampleCount": 1434,
+      "expectedDirection": "BULLISH",
+      "winRate": 0.493,
+      "directionalWinRate": 0.493,
+      "longWinRate": 0.493,
+      "avgReturn": 0.0228,
+      "avgForwardReturn": 0.0228,
+      "medianReturn": -0.0013,
+      "medianForwardReturn": -0.0013,
+      "stopRate": 0.424,
+      "targetHitRate": 0.356
     },
-    "FALLING_CHANNEL:AVOID": {
-      "sampleCount": 342,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.307,
-      "directionalWinRate": 0.307,
-      "longWinRate": 0.69,
-      "avgReturn": -0.0817,
-      "avgForwardReturn": 0.0817,
-      "medianReturn": -0.058,
-      "medianForwardReturn": 0.058,
-      "stopRate": 0.617,
-      "targetHitRate": 0.202
+    "RISING_CHANNEL:BLOCKED": {
+      "sampleCount": 1186,
+      "expectedDirection": "BULLISH",
+      "winRate": 0.485,
+      "directionalWinRate": 0.485,
+      "longWinRate": 0.485,
+      "avgReturn": 0.0147,
+      "avgForwardReturn": 0.0147,
+      "medianReturn": -0.0025,
+      "medianForwardReturn": -0.0025,
+      "stopRate": 0.435,
+      "targetHitRate": 0.356
     },
     "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
       "sampleCount": 336,
@@ -673,18 +647,31 @@
       "stopRate": 0.393,
       "targetHitRate": 0.408
     },
-    "SYMMETRICAL_TRIANGLE:WATCH": {
-      "sampleCount": 505,
-      "expectedDirection": "NEUTRAL",
-      "winRate": 0.121,
-      "directionalWinRate": 0.121,
-      "longWinRate": 0.497,
-      "avgReturn": -0.1146,
-      "avgForwardReturn": 0.0137,
-      "medianReturn": -0.0895,
-      "medianForwardReturn": 0.0,
-      "stopRate": 0.754,
-      "targetHitRate": 0.121
+    "FALLING_CHANNEL:AVOID": {
+      "sampleCount": 342,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.307,
+      "directionalWinRate": 0.307,
+      "longWinRate": 0.69,
+      "avgReturn": -0.0817,
+      "avgForwardReturn": 0.0817,
+      "medianReturn": -0.058,
+      "medianForwardReturn": 0.058,
+      "stopRate": 0.617,
+      "targetHitRate": 0.202
+    },
+    "DESCENDING_TRIANGLE:RISK_WATCH": {
+      "sampleCount": 551,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.505,
+      "directionalWinRate": 0.505,
+      "longWinRate": 0.49,
+      "avgReturn": -0.0138,
+      "avgForwardReturn": 0.0138,
+      "medianReturn": 0.003,
+      "medianForwardReturn": -0.003,
+      "stopRate": 0.399,
+      "targetHitRate": 0.341
     },
     "V_REVERSAL:BREAKOUT_CANDIDATE": {
       "sampleCount": 47,
@@ -699,18 +686,31 @@
       "stopRate": 0.404,
       "targetHitRate": 0.298
     },
-    "DESCENDING_TRIANGLE:RISK_WATCH": {
-      "sampleCount": 551,
+    "SYMMETRICAL_TRIANGLE:WATCH": {
+      "sampleCount": 505,
+      "expectedDirection": "NEUTRAL",
+      "winRate": 0.121,
+      "directionalWinRate": 0.121,
+      "longWinRate": 0.497,
+      "avgReturn": -0.1146,
+      "avgForwardReturn": 0.0137,
+      "medianReturn": -0.0895,
+      "medianForwardReturn": 0.0,
+      "stopRate": 0.754,
+      "targetHitRate": 0.121
+    },
+    "SYMMETRICAL_TRIANGLE:BLOCKED": {
+      "sampleCount": 858,
       "expectedDirection": "BEARISH",
-      "winRate": 0.505,
-      "directionalWinRate": 0.505,
-      "longWinRate": 0.49,
-      "avgReturn": -0.0138,
-      "avgForwardReturn": 0.0138,
-      "medianReturn": 0.003,
-      "medianForwardReturn": -0.003,
-      "stopRate": 0.399,
-      "targetHitRate": 0.341
+      "winRate": 0.473,
+      "directionalWinRate": 0.473,
+      "longWinRate": 0.499,
+      "avgReturn": -0.0049,
+      "avgForwardReturn": 0.0176,
+      "medianReturn": -0.0064,
+      "medianForwardReturn": 0.0,
+      "stopRate": 0.456,
+      "targetHitRate": 0.344
     },
     "HEAD_AND_SHOULDERS:AVOID": {
       "sampleCount": 640,
@@ -751,6 +751,19 @@
       "stopRate": 0.456,
       "targetHitRate": 0.306
     },
+    "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE": {
+      "sampleCount": 176,
+      "expectedDirection": "BULLISH",
+      "winRate": 0.46,
+      "directionalWinRate": 0.46,
+      "longWinRate": 0.46,
+      "avgReturn": 0.0223,
+      "avgForwardReturn": 0.0223,
+      "medianReturn": -0.0047,
+      "medianForwardReturn": -0.0047,
+      "stopRate": 0.455,
+      "targetHitRate": 0.358
+    },
     "OVEREXTENDED_BREAKOUT:RISK_WATCH": {
       "sampleCount": 91,
       "expectedDirection": "BULLISH",
@@ -764,18 +777,18 @@
       "stopRate": 0.418,
       "targetHitRate": 0.374
     },
-    "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE": {
-      "sampleCount": 176,
-      "expectedDirection": "BULLISH",
-      "winRate": 0.46,
-      "directionalWinRate": 0.46,
-      "longWinRate": 0.46,
-      "avgReturn": 0.0223,
-      "avgForwardReturn": 0.0223,
-      "medianReturn": -0.0047,
-      "medianForwardReturn": -0.0047,
-      "stopRate": 0.455,
-      "targetHitRate": 0.358
+    "HEAD_AND_SHOULDERS:RISK_WATCH": {
+      "sampleCount": 623,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.493,
+      "directionalWinRate": 0.493,
+      "longWinRate": 0.499,
+      "avgReturn": -0.0103,
+      "avgForwardReturn": 0.0103,
+      "medianReturn": -0.0,
+      "medianForwardReturn": 0.0,
+      "stopRate": 0.411,
+      "targetHitRate": 0.342
     },
     "BULL_FLAG:BUY_ZONE": {
       "sampleCount": 130,
@@ -790,18 +803,18 @@
       "stopRate": 0.415,
       "targetHitRate": 0.362
     },
-    "HEAD_AND_SHOULDERS:RISK_WATCH": {
-      "sampleCount": 622,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.494,
-      "directionalWinRate": 0.494,
-      "longWinRate": 0.498,
-      "avgReturn": -0.0103,
-      "avgForwardReturn": 0.0103,
-      "medianReturn": -0.0,
-      "medianForwardReturn": 0.0,
-      "stopRate": 0.412,
-      "targetHitRate": 0.342
+    "V_REVERSAL:BUY_ZONE": {
+      "sampleCount": 20,
+      "expectedDirection": "BULLISH",
+      "winRate": 0.25,
+      "directionalWinRate": 0.25,
+      "longWinRate": 0.25,
+      "avgReturn": -0.0685,
+      "avgForwardReturn": -0.0685,
+      "medianReturn": -0.0477,
+      "medianForwardReturn": -0.0477,
+      "stopRate": 0.55,
+      "targetHitRate": 0.15
     },
     "HEAD_AND_SHOULDERS:BLOCKED": {
       "sampleCount": 398,
@@ -816,18 +829,18 @@
       "stopRate": 0.513,
       "targetHitRate": 0.286
     },
-    "V_REVERSAL:BUY_ZONE": {
-      "sampleCount": 20,
-      "expectedDirection": "BULLISH",
-      "winRate": 0.25,
-      "directionalWinRate": 0.25,
-      "longWinRate": 0.25,
-      "avgReturn": -0.0685,
-      "avgForwardReturn": -0.0685,
-      "medianReturn": -0.0477,
-      "medianForwardReturn": -0.0477,
-      "stopRate": 0.55,
-      "targetHitRate": 0.15
+    "RECTANGLE_RANGE:BLOCKED": {
+      "sampleCount": 104,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.481,
+      "directionalWinRate": 0.481,
+      "longWinRate": 0.519,
+      "avgReturn": -0.0241,
+      "avgForwardReturn": 0.0241,
+      "medianReturn": -0.0051,
+      "medianForwardReturn": 0.0051,
+      "stopRate": 0.375,
+      "targetHitRate": 0.24
     },
     "BULL_PENNANT:BREAKOUT_CANDIDATE": {
       "sampleCount": 84,
@@ -841,19 +854,6 @@
       "medianForwardReturn": 0.0136,
       "stopRate": 0.357,
       "targetHitRate": 0.381
-    },
-    "RECTANGLE_RANGE:BLOCKED": {
-      "sampleCount": 104,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.481,
-      "directionalWinRate": 0.481,
-      "longWinRate": 0.519,
-      "avgReturn": -0.0241,
-      "avgForwardReturn": 0.0241,
-      "medianReturn": -0.0051,
-      "medianForwardReturn": 0.0051,
-      "stopRate": 0.375,
-      "targetHitRate": 0.24
     },
     "ASCENDING_TRIANGLE:WATCH": {
       "sampleCount": 376,
@@ -959,19 +959,6 @@
       "stopRate": 0.333,
       "targetHitRate": 0.378
     },
-    "BEAR_PENNANT:RISK_WATCH": {
-      "sampleCount": 16,
-      "expectedDirection": "BEARISH",
-      "winRate": 0.312,
-      "directionalWinRate": 0.312,
-      "longWinRate": 0.625,
-      "avgReturn": 0.001,
-      "avgForwardReturn": -0.001,
-      "medianReturn": -0.0129,
-      "medianForwardReturn": 0.0129,
-      "stopRate": 0.312,
-      "targetHitRate": 0.188
-    },
     "SYMMETRICAL_TRIANGLE:BUY_ZONE": {
       "sampleCount": 113,
       "expectedDirection": "BULLISH",
@@ -984,6 +971,19 @@
       "medianForwardReturn": 0.008,
       "stopRate": 0.425,
       "targetHitRate": 0.363
+    },
+    "BEAR_PENNANT:RISK_WATCH": {
+      "sampleCount": 16,
+      "expectedDirection": "BEARISH",
+      "winRate": 0.312,
+      "directionalWinRate": 0.312,
+      "longWinRate": 0.625,
+      "avgReturn": 0.001,
+      "avgForwardReturn": -0.001,
+      "medianReturn": -0.0129,
+      "medianForwardReturn": 0.0129,
+      "stopRate": 0.312,
+      "targetHitRate": 0.188
     },
     "BULL_PENNANT:BUY_ZONE": {
       "sampleCount": 10,
@@ -1066,7 +1066,7 @@
   },
   "regimeCounts": {
     "SIDE": 157,
-    "BEAR": 219,
+    "BEAR": 220,
     "BULL": 288,
     "OVERHEATED": 12
   },
@@ -1163,7 +1163,7 @@
         "targetHitRate": 0.37
       },
       "structure_breakdown_risk": {
-        "sampleCount": 12701,
+        "sampleCount": 12703,
         "winRate": 0.588,
         "avgReturn": 0.0414,
         "medianReturn": 0.023,
@@ -1202,14 +1202,6 @@
         "stopRate": 0.403,
         "targetHitRate": 0.407
       },
-      "overheated_chase_risk": {
-        "sampleCount": 164,
-        "winRate": 0.561,
-        "avgReturn": 0.0546,
-        "medianReturn": 0.0411,
-        "stopRate": 0.354,
-        "targetHitRate": 0.5
-      },
       "resistance_breakout": {
         "sampleCount": 155,
         "winRate": 0.439,
@@ -1217,6 +1209,14 @@
         "medianReturn": -0.0079,
         "stopRate": 0.458,
         "targetHitRate": 0.297
+      },
+      "overheated_chase_risk": {
+        "sampleCount": 164,
+        "winRate": 0.561,
+        "avgReturn": 0.0546,
+        "medianReturn": 0.0411,
+        "stopRate": 0.354,
+        "targetHitRate": 0.5
       },
       "zombie_breakout": {
         "sampleCount": 30,
@@ -1268,14 +1268,6 @@
         "stopRate": 0.427,
         "targetHitRate": 0.337
       },
-      "resistance_breakout": {
-        "sampleCount": 533,
-        "winRate": 0.462,
-        "avgReturn": 0.0186,
-        "medianReturn": -0.0073,
-        "stopRate": 0.458,
-        "targetHitRate": 0.326
-      },
       "horizontal_support_rebound": {
         "sampleCount": 3904,
         "winRate": 0.503,
@@ -1291,6 +1283,14 @@
         "medianReturn": 0.0077,
         "stopRate": 0.401,
         "targetHitRate": 0.402
+      },
+      "resistance_breakout": {
+        "sampleCount": 533,
+        "winRate": 0.462,
+        "avgReturn": 0.0186,
+        "medianReturn": -0.0073,
+        "stopRate": 0.458,
+        "targetHitRate": 0.326
       },
       "overheated_chase_risk": {
         "sampleCount": 724,
@@ -1326,37 +1326,13 @@
         "stopRate": 0.596,
         "targetHitRate": 0.26
       },
-      "structure_breakdown_risk": {
-        "sampleCount": 353,
-        "winRate": 0.224,
-        "avgReturn": -0.084,
-        "medianReturn": -0.0942,
-        "stopRate": 0.711,
-        "targetHitRate": 0.156
-      },
-      "overheated_chase_risk": {
-        "sampleCount": 94,
-        "winRate": 0.394,
-        "avgReturn": 0.0088,
-        "medianReturn": -0.0691,
-        "stopRate": 0.564,
-        "targetHitRate": 0.362
-      },
-      "downtrend_bounce_trap": {
-        "sampleCount": 12,
-        "winRate": 0.083,
-        "avgReturn": -0.1296,
-        "medianReturn": -0.136,
-        "stopRate": 0.833,
-        "targetHitRate": 0.0
-      },
-      "resistance_breakout": {
-        "sampleCount": 16,
-        "winRate": 0.375,
-        "avgReturn": -0.0859,
-        "medianReturn": -0.0926,
-        "stopRate": 0.562,
-        "targetHitRate": 0.25
+      "trend_up_pullback": {
+        "sampleCount": 52,
+        "winRate": 0.25,
+        "avgReturn": -0.0621,
+        "medianReturn": -0.0868,
+        "stopRate": 0.673,
+        "targetHitRate": 0.173
       },
       "horizontal_support_rebound": {
         "sampleCount": 96,
@@ -1374,21 +1350,37 @@
         "stopRate": 0.667,
         "targetHitRate": 0.25
       },
-      "trend_up_pullback": {
-        "sampleCount": 52,
-        "winRate": 0.25,
-        "avgReturn": -0.0621,
-        "medianReturn": -0.0868,
-        "stopRate": 0.673,
-        "targetHitRate": 0.173
+      "overheated_chase_risk": {
+        "sampleCount": 94,
+        "winRate": 0.394,
+        "avgReturn": 0.0088,
+        "medianReturn": -0.0691,
+        "stopRate": 0.564,
+        "targetHitRate": 0.362
       },
-      "zombie_breakout": {
-        "sampleCount": 25,
-        "winRate": 0.48,
-        "avgReturn": 0.0291,
-        "medianReturn": -0.0143,
-        "stopRate": 0.44,
-        "targetHitRate": 0.32
+      "structure_breakdown_risk": {
+        "sampleCount": 353,
+        "winRate": 0.224,
+        "avgReturn": -0.084,
+        "medianReturn": -0.0942,
+        "stopRate": 0.711,
+        "targetHitRate": 0.156
+      },
+      "resistance_breakout": {
+        "sampleCount": 16,
+        "winRate": 0.375,
+        "avgReturn": -0.0859,
+        "medianReturn": -0.0926,
+        "stopRate": 0.562,
+        "targetHitRate": 0.25
+      },
+      "downtrend_bounce_trap": {
+        "sampleCount": 12,
+        "winRate": 0.083,
+        "avgReturn": -0.1296,
+        "medianReturn": -0.136,
+        "stopRate": 0.833,
+        "targetHitRate": 0.0
       },
       "range_bottom_rebound": {
         "sampleCount": 97,
@@ -1397,6 +1389,14 @@
         "medianReturn": -0.1675,
         "stopRate": 0.825,
         "targetHitRate": 0.072
+      },
+      "zombie_breakout": {
+        "sampleCount": 25,
+        "winRate": 0.48,
+        "avgReturn": 0.0291,
+        "medianReturn": -0.0143,
+        "stopRate": 0.44,
+        "targetHitRate": 0.32
       }
     }
   },
@@ -1532,18 +1532,18 @@
         "stopRate": 0.47,
         "targetHitRate": 0.272
       },
-      "SYMMETRICAL_TRIANGLE:AVOID": {
-        "sampleCount": 175,
+      "DOUBLE_TOP:BLOCKED": {
+        "sampleCount": 396,
         "expectedDirection": "BEARISH",
-        "winRate": 0.537,
-        "directionalWinRate": 0.537,
-        "longWinRate": 0.451,
-        "avgReturn": -0.0074,
-        "avgForwardReturn": 0.0074,
-        "medianReturn": 0.0122,
-        "medianForwardReturn": -0.0122,
-        "stopRate": 0.4,
-        "targetHitRate": 0.417
+        "winRate": 0.492,
+        "directionalWinRate": 0.492,
+        "longWinRate": 0.497,
+        "avgReturn": 0.0012,
+        "avgForwardReturn": -0.0012,
+        "medianReturn": -0.0,
+        "medianForwardReturn": 0.0,
+        "stopRate": 0.399,
+        "targetHitRate": 0.331
       },
       "DOUBLE_TOP:AVOID": {
         "sampleCount": 927,
@@ -1558,57 +1558,31 @@
         "stopRate": 0.376,
         "targetHitRate": 0.361
       },
-      "FALLING_WEDGE_BREAKOUT:BLOCKED": {
-        "sampleCount": 89,
+      "FAILED_BREAKDOWN:BUY_ZONE": {
+        "sampleCount": 52,
         "expectedDirection": "BULLISH",
-        "winRate": 0.551,
-        "directionalWinRate": 0.551,
-        "longWinRate": 0.551,
-        "avgReturn": 0.0106,
-        "avgForwardReturn": 0.0106,
-        "medianReturn": 0.0112,
-        "medianForwardReturn": 0.0112,
-        "stopRate": 0.36,
-        "targetHitRate": 0.36
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.5,
+        "avgReturn": -0.0189,
+        "avgForwardReturn": -0.0189,
+        "medianReturn": -0.008,
+        "medianForwardReturn": -0.008,
+        "stopRate": 0.481,
+        "targetHitRate": 0.327
       },
-      "DOUBLE_TOP:BLOCKED": {
-        "sampleCount": 396,
+      "SUPPORT_FLIP_RESISTANCE:AVOID": {
+        "sampleCount": 310,
         "expectedDirection": "BEARISH",
-        "winRate": 0.492,
-        "directionalWinRate": 0.492,
-        "longWinRate": 0.497,
-        "avgReturn": 0.0012,
-        "avgForwardReturn": -0.0012,
-        "medianReturn": -0.0,
-        "medianForwardReturn": 0.0,
-        "stopRate": 0.399,
-        "targetHitRate": 0.331
-      },
-      "FALLING_WEDGE_BREAKOUT:WATCH": {
-        "sampleCount": 452,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.48,
-        "directionalWinRate": 0.48,
-        "longWinRate": 0.48,
-        "avgReturn": 0.0155,
-        "avgForwardReturn": 0.0155,
-        "medianReturn": -0.0024,
-        "medianForwardReturn": -0.0024,
-        "stopRate": 0.46,
-        "targetHitRate": 0.332
-      },
-      "DOUBLE_BOTTOM:BREAKOUT_CANDIDATE": {
-        "sampleCount": 1048,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.475,
-        "directionalWinRate": 0.475,
-        "longWinRate": 0.475,
-        "avgReturn": 0.0109,
-        "avgForwardReturn": 0.0109,
-        "medianReturn": -0.0051,
-        "medianForwardReturn": -0.0051,
-        "stopRate": 0.439,
-        "targetHitRate": 0.328
+        "winRate": 0.555,
+        "directionalWinRate": 0.555,
+        "longWinRate": 0.439,
+        "avgReturn": -0.0026,
+        "avgForwardReturn": 0.0026,
+        "medianReturn": 0.0163,
+        "medianForwardReturn": -0.0163,
+        "stopRate": 0.358,
+        "targetHitRate": 0.406
       },
       "DOUBLE_BOTTOM:BLOCKED": {
         "sampleCount": 93,
@@ -1623,6 +1597,19 @@
         "stopRate": 0.495,
         "targetHitRate": 0.28
       },
+      "DOUBLE_BOTTOM:BREAKOUT_CANDIDATE": {
+        "sampleCount": 1048,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.475,
+        "directionalWinRate": 0.475,
+        "longWinRate": 0.475,
+        "avgReturn": 0.0109,
+        "avgForwardReturn": 0.0109,
+        "medianReturn": -0.0051,
+        "medianForwardReturn": -0.0051,
+        "stopRate": 0.439,
+        "targetHitRate": 0.328
+      },
       "DESCENDING_TRIANGLE:BLOCKED": {
         "sampleCount": 46,
         "expectedDirection": "BEARISH",
@@ -1636,83 +1623,31 @@
         "stopRate": 0.391,
         "targetHitRate": 0.391
       },
-      "BULL_FLAG:WATCH": {
-        "sampleCount": 171,
+      "RISING_CHANNEL:WATCH": {
+        "sampleCount": 336,
         "expectedDirection": "BULLISH",
-        "winRate": 0.468,
-        "directionalWinRate": 0.468,
-        "longWinRate": 0.468,
-        "avgReturn": 0.0014,
-        "avgForwardReturn": 0.0014,
-        "medianReturn": -0.006,
-        "medianForwardReturn": -0.006,
-        "stopRate": 0.45,
-        "targetHitRate": 0.345
-      },
-      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 899,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.507,
-        "directionalWinRate": 0.507,
-        "longWinRate": 0.507,
-        "avgReturn": 0.0269,
-        "avgForwardReturn": 0.0269,
-        "medianReturn": 0.002,
-        "medianForwardReturn": 0.002,
-        "stopRate": 0.412,
-        "targetHitRate": 0.38
-      },
-      "DOUBLE_BOTTOM:BUY_ZONE": {
-        "sampleCount": 167,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.479,
-        "directionalWinRate": 0.479,
-        "longWinRate": 0.479,
-        "avgReturn": 0.0159,
-        "avgForwardReturn": 0.0159,
-        "medianReturn": -0.01,
-        "medianForwardReturn": -0.01,
-        "stopRate": 0.455,
-        "targetHitRate": 0.335
-      },
-      "FAILED_BREAKDOWN:BUY_ZONE": {
-        "sampleCount": 52,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.5,
-        "avgReturn": -0.0189,
-        "avgForwardReturn": -0.0189,
-        "medianReturn": -0.008,
-        "medianForwardReturn": -0.008,
-        "stopRate": 0.481,
+        "winRate": 0.435,
+        "directionalWinRate": 0.435,
+        "longWinRate": 0.435,
+        "avgReturn": -0.0019,
+        "avgForwardReturn": -0.0019,
+        "medianReturn": -0.0158,
+        "medianForwardReturn": -0.0158,
+        "stopRate": 0.491,
         "targetHitRate": 0.327
       },
-      "DISTRIBUTION_WATCH:RISK_WATCH": {
-        "sampleCount": 83,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.47,
-        "directionalWinRate": 0.47,
-        "longWinRate": 0.494,
-        "avgReturn": -0.0042,
-        "avgForwardReturn": 0.0042,
-        "medianReturn": -0.0,
-        "medianForwardReturn": 0.0,
-        "stopRate": 0.398,
-        "targetHitRate": 0.337
-      },
-      "DOUBLE_TOP:RISK_WATCH": {
-        "sampleCount": 722,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.539,
-        "directionalWinRate": 0.539,
-        "longWinRate": 0.456,
-        "avgReturn": -0.0045,
-        "avgForwardReturn": 0.0045,
-        "medianReturn": 0.008,
-        "medianForwardReturn": -0.008,
-        "stopRate": 0.395,
-        "targetHitRate": 0.374
+      "FALLING_WEDGE_BREAKOUT:BLOCKED": {
+        "sampleCount": 89,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.551,
+        "directionalWinRate": 0.551,
+        "longWinRate": 0.551,
+        "avgReturn": 0.0106,
+        "avgForwardReturn": 0.0106,
+        "medianReturn": 0.0112,
+        "medianForwardReturn": 0.0112,
+        "stopRate": 0.36,
+        "targetHitRate": 0.36
       },
       "INVERSE_HEAD_AND_SHOULDERS:WATCH": {
         "sampleCount": 174,
@@ -1727,18 +1662,70 @@
         "stopRate": 0.534,
         "targetHitRate": 0.259
       },
-      "SUPPORT_FLIP_RESISTANCE:AVOID": {
-        "sampleCount": 310,
+      "FALLING_CHANNEL:RISK_WATCH": {
+        "sampleCount": 904,
         "expectedDirection": "BEARISH",
-        "winRate": 0.555,
-        "directionalWinRate": 0.555,
-        "longWinRate": 0.439,
-        "avgReturn": -0.0026,
-        "avgForwardReturn": 0.0026,
-        "medianReturn": 0.0163,
-        "medianForwardReturn": -0.0163,
-        "stopRate": 0.358,
-        "targetHitRate": 0.406
+        "winRate": 0.469,
+        "directionalWinRate": 0.469,
+        "longWinRate": 0.529,
+        "avgReturn": -0.0286,
+        "avgForwardReturn": 0.0286,
+        "medianReturn": -0.0071,
+        "medianForwardReturn": 0.0071,
+        "stopRate": 0.459,
+        "targetHitRate": 0.332
+      },
+      "DOUBLE_BOTTOM:BUY_ZONE": {
+        "sampleCount": 167,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.479,
+        "directionalWinRate": 0.479,
+        "longWinRate": 0.479,
+        "avgReturn": 0.0159,
+        "avgForwardReturn": 0.0159,
+        "medianReturn": -0.01,
+        "medianForwardReturn": -0.01,
+        "stopRate": 0.455,
+        "targetHitRate": 0.335
+      },
+      "FALLING_WEDGE_BREAKOUT:WATCH": {
+        "sampleCount": 452,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.48,
+        "directionalWinRate": 0.48,
+        "longWinRate": 0.48,
+        "avgReturn": 0.0155,
+        "avgForwardReturn": 0.0155,
+        "medianReturn": -0.0024,
+        "medianForwardReturn": -0.0024,
+        "stopRate": 0.46,
+        "targetHitRate": 0.332
+      },
+      "DOUBLE_TOP:RISK_WATCH": {
+        "sampleCount": 722,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.539,
+        "directionalWinRate": 0.539,
+        "longWinRate": 0.456,
+        "avgReturn": -0.0045,
+        "avgForwardReturn": 0.0045,
+        "medianReturn": 0.008,
+        "medianForwardReturn": -0.008,
+        "stopRate": 0.395,
+        "targetHitRate": 0.374
+      },
+      "DISTRIBUTION_WATCH:RISK_WATCH": {
+        "sampleCount": 83,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.47,
+        "directionalWinRate": 0.47,
+        "longWinRate": 0.494,
+        "avgReturn": -0.0042,
+        "avgForwardReturn": 0.0042,
+        "medianReturn": -0.0,
+        "medianForwardReturn": 0.0,
+        "stopRate": 0.398,
+        "targetHitRate": 0.337
       },
       "FAILED_BREAKOUT:BLOCKED": {
         "sampleCount": 114,
@@ -1766,31 +1753,31 @@
         "stopRate": 0.385,
         "targetHitRate": 0.315
       },
-      "RISING_CHANNEL:WATCH": {
-        "sampleCount": 336,
+      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 899,
         "expectedDirection": "BULLISH",
-        "winRate": 0.435,
-        "directionalWinRate": 0.435,
-        "longWinRate": 0.435,
-        "avgReturn": -0.0019,
-        "avgForwardReturn": -0.0019,
-        "medianReturn": -0.0158,
-        "medianForwardReturn": -0.0158,
-        "stopRate": 0.491,
-        "targetHitRate": 0.327
+        "winRate": 0.507,
+        "directionalWinRate": 0.507,
+        "longWinRate": 0.507,
+        "avgReturn": 0.0269,
+        "avgForwardReturn": 0.0269,
+        "medianReturn": 0.002,
+        "medianForwardReturn": 0.002,
+        "stopRate": 0.412,
+        "targetHitRate": 0.38
       },
-      "FALLING_CHANNEL:RISK_WATCH": {
-        "sampleCount": 904,
+      "SYMMETRICAL_TRIANGLE:AVOID": {
+        "sampleCount": 175,
         "expectedDirection": "BEARISH",
-        "winRate": 0.469,
-        "directionalWinRate": 0.469,
-        "longWinRate": 0.529,
-        "avgReturn": -0.0286,
-        "avgForwardReturn": 0.0286,
-        "medianReturn": -0.0071,
-        "medianForwardReturn": 0.0071,
-        "stopRate": 0.459,
-        "targetHitRate": 0.332
+        "winRate": 0.537,
+        "directionalWinRate": 0.537,
+        "longWinRate": 0.451,
+        "avgReturn": -0.0074,
+        "avgForwardReturn": 0.0074,
+        "medianReturn": 0.0122,
+        "medianForwardReturn": -0.0122,
+        "stopRate": 0.4,
+        "targetHitRate": 0.417
       },
       "BEAR_FLAG:RISK_WATCH": {
         "sampleCount": 180,
@@ -1805,57 +1792,18 @@
         "stopRate": 0.372,
         "targetHitRate": 0.383
       },
-      "RISING_WEDGE_BREAKDOWN:RISK_WATCH": {
-        "sampleCount": 148,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.568,
-        "directionalWinRate": 0.568,
-        "longWinRate": 0.426,
-        "avgReturn": 0.0023,
-        "avgForwardReturn": -0.0023,
-        "medianReturn": 0.0165,
-        "medianForwardReturn": -0.0165,
-        "stopRate": 0.351,
-        "targetHitRate": 0.419
-      },
-      "ASCENDING_TRIANGLE:BREAKOUT_CANDIDATE": {
-        "sampleCount": 141,
+      "BULL_FLAG:WATCH": {
+        "sampleCount": 171,
         "expectedDirection": "BULLISH",
-        "winRate": 0.404,
-        "directionalWinRate": 0.404,
-        "longWinRate": 0.404,
-        "avgReturn": -0.0077,
-        "avgForwardReturn": -0.0077,
-        "medianReturn": -0.0278,
-        "medianForwardReturn": -0.0278,
-        "stopRate": 0.532,
-        "targetHitRate": 0.248
-      },
-      "HEAD_AND_SHOULDERS:RISK_WATCH": {
-        "sampleCount": 175,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.531,
-        "directionalWinRate": 0.531,
-        "longWinRate": 0.463,
-        "avgReturn": -0.0038,
-        "avgForwardReturn": 0.0038,
-        "medianReturn": 0.0095,
-        "medianForwardReturn": -0.0095,
-        "stopRate": 0.383,
-        "targetHitRate": 0.371
-      },
-      "RESISTANCE_FLIP_SUPPORT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 236,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.508,
-        "directionalWinRate": 0.508,
-        "longWinRate": 0.508,
-        "avgReturn": 0.0238,
-        "avgForwardReturn": 0.0238,
-        "medianReturn": 0.0031,
-        "medianForwardReturn": 0.0031,
-        "stopRate": 0.441,
-        "targetHitRate": 0.398
+        "winRate": 0.468,
+        "directionalWinRate": 0.468,
+        "longWinRate": 0.468,
+        "avgReturn": 0.0014,
+        "avgForwardReturn": 0.0014,
+        "medianReturn": -0.006,
+        "medianForwardReturn": -0.006,
+        "stopRate": 0.45,
+        "targetHitRate": 0.345
       },
       "RECTANGLE_RANGE:AVOID": {
         "sampleCount": 58,
@@ -1870,18 +1818,44 @@
         "stopRate": 0.241,
         "targetHitRate": 0.379
       },
-      "RISING_CHANNEL:BLOCKED": {
-        "sampleCount": 318,
+      "ASCENDING_TRIANGLE:BREAKOUT_CANDIDATE": {
+        "sampleCount": 141,
         "expectedDirection": "BULLISH",
-        "winRate": 0.478,
-        "directionalWinRate": 0.478,
-        "longWinRate": 0.478,
-        "avgReturn": -0.0011,
-        "avgForwardReturn": -0.0011,
-        "medianReturn": -0.0045,
-        "medianForwardReturn": -0.0045,
-        "stopRate": 0.447,
-        "targetHitRate": 0.343
+        "winRate": 0.404,
+        "directionalWinRate": 0.404,
+        "longWinRate": 0.404,
+        "avgReturn": -0.0077,
+        "avgForwardReturn": -0.0077,
+        "medianReturn": -0.0278,
+        "medianForwardReturn": -0.0278,
+        "stopRate": 0.532,
+        "targetHitRate": 0.248
+      },
+      "RESISTANCE_FLIP_SUPPORT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 236,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.508,
+        "directionalWinRate": 0.508,
+        "longWinRate": 0.508,
+        "avgReturn": 0.0238,
+        "avgForwardReturn": 0.0238,
+        "medianReturn": 0.0031,
+        "medianForwardReturn": 0.0031,
+        "stopRate": 0.441,
+        "targetHitRate": 0.398
+      },
+      "HEAD_AND_SHOULDERS:RISK_WATCH": {
+        "sampleCount": 175,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.531,
+        "directionalWinRate": 0.531,
+        "longWinRate": 0.463,
+        "avgReturn": -0.0038,
+        "avgForwardReturn": 0.0038,
+        "medianReturn": 0.0095,
+        "medianForwardReturn": -0.0095,
+        "stopRate": 0.383,
+        "targetHitRate": 0.371
       },
       "RESISTANCE_FLIP_SUPPORT:BUY_ZONE": {
         "sampleCount": 253,
@@ -1896,6 +1870,19 @@
         "stopRate": 0.399,
         "targetHitRate": 0.383
       },
+      "RISING_CHANNEL:BLOCKED": {
+        "sampleCount": 318,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.478,
+        "directionalWinRate": 0.478,
+        "longWinRate": 0.478,
+        "avgReturn": -0.0011,
+        "avgForwardReturn": -0.0011,
+        "medianReturn": -0.0045,
+        "medianForwardReturn": -0.0045,
+        "stopRate": 0.447,
+        "targetHitRate": 0.343
+      },
       "ASCENDING_TRIANGLE:WATCH": {
         "sampleCount": 93,
         "expectedDirection": "BULLISH",
@@ -1909,83 +1896,18 @@
         "stopRate": 0.505,
         "targetHitRate": 0.258
       },
-      "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
-        "sampleCount": 72,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.542,
-        "directionalWinRate": 0.542,
-        "longWinRate": 0.542,
-        "avgReturn": 0.0289,
-        "avgForwardReturn": 0.0289,
-        "medianReturn": 0.0183,
-        "medianForwardReturn": 0.0183,
-        "stopRate": 0.333,
-        "targetHitRate": 0.347
-      },
-      "HEAD_AND_SHOULDERS:BLOCKED": {
-        "sampleCount": 57,
+      "RISING_WEDGE_BREAKDOWN:RISK_WATCH": {
+        "sampleCount": 148,
         "expectedDirection": "BEARISH",
-        "winRate": 0.439,
-        "directionalWinRate": 0.439,
-        "longWinRate": 0.561,
-        "avgReturn": -0.0081,
-        "avgForwardReturn": 0.0081,
-        "medianReturn": -0.0105,
-        "medianForwardReturn": 0.0105,
-        "stopRate": 0.491,
-        "targetHitRate": 0.281
-      },
-      "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE": {
-        "sampleCount": 48,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.396,
-        "directionalWinRate": 0.396,
-        "longWinRate": 0.396,
-        "avgReturn": -0.0114,
-        "avgForwardReturn": -0.0114,
-        "medianReturn": -0.0234,
-        "medianForwardReturn": -0.0234,
-        "stopRate": 0.5,
-        "targetHitRate": 0.271
-      },
-      "SUPPORT_FLIP_RESISTANCE:RISK_WATCH": {
-        "sampleCount": 68,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.5,
-        "avgReturn": -0.0101,
-        "avgForwardReturn": 0.0101,
-        "medianReturn": -0.0006,
-        "medianForwardReturn": 0.0006,
-        "stopRate": 0.397,
-        "targetHitRate": 0.368
-      },
-      "RECTANGLE_RANGE:BUY_ZONE": {
-        "sampleCount": 40,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.45,
-        "directionalWinRate": 0.45,
-        "longWinRate": 0.45,
-        "avgReturn": -0.0166,
-        "avgForwardReturn": -0.0166,
-        "medianReturn": -0.0028,
-        "medianForwardReturn": -0.0028,
-        "stopRate": 0.4,
-        "targetHitRate": 0.3
-      },
-      "FALLING_CHANNEL:AVOID": {
-        "sampleCount": 35,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.571,
-        "directionalWinRate": 0.571,
-        "longWinRate": 0.429,
-        "avgReturn": -0.0051,
-        "avgForwardReturn": 0.0051,
-        "medianReturn": 0.0152,
-        "medianForwardReturn": -0.0152,
-        "stopRate": 0.4,
-        "targetHitRate": 0.371
+        "winRate": 0.568,
+        "directionalWinRate": 0.568,
+        "longWinRate": 0.426,
+        "avgReturn": 0.0023,
+        "avgForwardReturn": -0.0023,
+        "medianReturn": 0.0165,
+        "medianForwardReturn": -0.0165,
+        "stopRate": 0.351,
+        "targetHitRate": 0.419
       },
       "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
         "sampleCount": 343,
@@ -2000,6 +1922,32 @@
         "stopRate": 0.449,
         "targetHitRate": 0.312
       },
+      "FALLING_CHANNEL:AVOID": {
+        "sampleCount": 35,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.571,
+        "directionalWinRate": 0.571,
+        "longWinRate": 0.429,
+        "avgReturn": -0.0051,
+        "avgForwardReturn": 0.0051,
+        "medianReturn": 0.0152,
+        "medianForwardReturn": -0.0152,
+        "stopRate": 0.4,
+        "targetHitRate": 0.371
+      },
+      "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
+        "sampleCount": 72,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.542,
+        "directionalWinRate": 0.542,
+        "longWinRate": 0.542,
+        "avgReturn": 0.0289,
+        "avgForwardReturn": 0.0289,
+        "medianReturn": 0.0183,
+        "medianForwardReturn": 0.0183,
+        "stopRate": 0.333,
+        "targetHitRate": 0.347
+      },
       "SYMMETRICAL_TRIANGLE:BLOCKED": {
         "sampleCount": 188,
         "expectedDirection": "BEARISH",
@@ -2012,6 +1960,58 @@
         "medianForwardReturn": -0.0103,
         "stopRate": 0.452,
         "targetHitRate": 0.356
+      },
+      "HEAD_AND_SHOULDERS:BLOCKED": {
+        "sampleCount": 57,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.439,
+        "directionalWinRate": 0.439,
+        "longWinRate": 0.561,
+        "avgReturn": -0.0081,
+        "avgForwardReturn": 0.0081,
+        "medianReturn": -0.0105,
+        "medianForwardReturn": 0.0105,
+        "stopRate": 0.491,
+        "targetHitRate": 0.281
+      },
+      "SUPPORT_FLIP_RESISTANCE:RISK_WATCH": {
+        "sampleCount": 68,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.5,
+        "avgReturn": -0.0101,
+        "avgForwardReturn": 0.0101,
+        "medianReturn": -0.0006,
+        "medianForwardReturn": 0.0006,
+        "stopRate": 0.397,
+        "targetHitRate": 0.368
+      },
+      "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE": {
+        "sampleCount": 48,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.396,
+        "directionalWinRate": 0.396,
+        "longWinRate": 0.396,
+        "avgReturn": -0.0114,
+        "avgForwardReturn": -0.0114,
+        "medianReturn": -0.0234,
+        "medianForwardReturn": -0.0234,
+        "stopRate": 0.5,
+        "targetHitRate": 0.271
+      },
+      "RECTANGLE_RANGE:BUY_ZONE": {
+        "sampleCount": 40,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.45,
+        "directionalWinRate": 0.45,
+        "longWinRate": 0.45,
+        "avgReturn": -0.0166,
+        "avgForwardReturn": -0.0166,
+        "medianReturn": -0.0028,
+        "medianForwardReturn": -0.0028,
+        "stopRate": 0.4,
+        "targetHitRate": 0.3
       },
       "SYMMETRICAL_TRIANGLE:WATCH": {
         "sampleCount": 129,
@@ -2039,6 +2039,19 @@
         "stopRate": 0.543,
         "targetHitRate": 0.314
       },
+      "ASCENDING_TRIANGLE:BLOCKED": {
+        "sampleCount": 107,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.449,
+        "directionalWinRate": 0.449,
+        "longWinRate": 0.449,
+        "avgReturn": 0.0122,
+        "avgForwardReturn": 0.0122,
+        "medianReturn": -0.0069,
+        "medianForwardReturn": -0.0069,
+        "stopRate": 0.477,
+        "targetHitRate": 0.336
+      },
       "HEAD_AND_SHOULDERS:AVOID": {
         "sampleCount": 154,
         "expectedDirection": "BEARISH",
@@ -2051,6 +2064,19 @@
         "medianForwardReturn": -0.0009,
         "stopRate": 0.416,
         "targetHitRate": 0.344
+      },
+      "BEAR_FLAG:AVOID": {
+        "sampleCount": 81,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.432,
+        "directionalWinRate": 0.432,
+        "longWinRate": 0.568,
+        "avgReturn": -0.0486,
+        "avgForwardReturn": 0.0486,
+        "medianReturn": -0.0096,
+        "medianForwardReturn": 0.0096,
+        "stopRate": 0.469,
+        "targetHitRate": 0.284
       },
       "V_REVERSAL:BREAKOUT_CANDIDATE": {
         "sampleCount": 12,
@@ -2091,31 +2117,31 @@
         "stopRate": 0.429,
         "targetHitRate": 0.333
       },
-      "ASCENDING_TRIANGLE:BLOCKED": {
-        "sampleCount": 107,
+      "INVERSE_HEAD_AND_SHOULDERS:BLOCKED": {
+        "sampleCount": 62,
         "expectedDirection": "BULLISH",
-        "winRate": 0.449,
-        "directionalWinRate": 0.449,
-        "longWinRate": 0.449,
-        "avgReturn": 0.0122,
-        "avgForwardReturn": 0.0122,
-        "medianReturn": -0.0069,
-        "medianForwardReturn": -0.0069,
-        "stopRate": 0.477,
-        "targetHitRate": 0.336
+        "winRate": 0.565,
+        "directionalWinRate": 0.565,
+        "longWinRate": 0.565,
+        "avgReturn": 0.0322,
+        "avgForwardReturn": 0.0322,
+        "medianReturn": 0.0127,
+        "medianForwardReturn": 0.0127,
+        "stopRate": 0.323,
+        "targetHitRate": 0.403
       },
-      "BEAR_FLAG:AVOID": {
-        "sampleCount": 81,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.432,
-        "directionalWinRate": 0.432,
-        "longWinRate": 0.568,
-        "avgReturn": -0.0486,
-        "avgForwardReturn": 0.0486,
-        "medianReturn": -0.0096,
-        "medianForwardReturn": 0.0096,
-        "stopRate": 0.469,
-        "targetHitRate": 0.284
+      "BULL_PENNANT:BUY_ZONE": {
+        "sampleCount": 2,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.5,
+        "avgReturn": 0.0596,
+        "avgForwardReturn": 0.0596,
+        "medianReturn": 0.0596,
+        "medianForwardReturn": 0.0596,
+        "stopRate": 0.5,
+        "targetHitRate": 0.5
       },
       "BEAR_PENNANT:RISK_WATCH": {
         "sampleCount": 4,
@@ -2156,19 +2182,6 @@
         "stopRate": 0.353,
         "targetHitRate": 0.294
       },
-      "BULL_PENNANT:BUY_ZONE": {
-        "sampleCount": 2,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.5,
-        "avgReturn": 0.0596,
-        "avgForwardReturn": 0.0596,
-        "medianReturn": 0.0596,
-        "medianForwardReturn": 0.0596,
-        "stopRate": 0.5,
-        "targetHitRate": 0.5
-      },
       "BULL_FLAG:BUY_ZONE": {
         "sampleCount": 27,
         "expectedDirection": "BULLISH",
@@ -2181,19 +2194,6 @@
         "medianForwardReturn": 0.0,
         "stopRate": 0.481,
         "targetHitRate": 0.407
-      },
-      "INVERSE_HEAD_AND_SHOULDERS:BLOCKED": {
-        "sampleCount": 62,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.565,
-        "directionalWinRate": 0.565,
-        "longWinRate": 0.565,
-        "avgReturn": 0.0322,
-        "avgForwardReturn": 0.0322,
-        "medianReturn": 0.0127,
-        "medianForwardReturn": 0.0127,
-        "stopRate": 0.323,
-        "targetHitRate": 0.403
       },
       "BULL_PENNANT:BREAKOUT_CANDIDATE": {
         "sampleCount": 15,
@@ -2484,13 +2484,13 @@
         "targetHitRate": 0.521
       },
       "FALLING_CHANNEL:RISK_WATCH": {
-        "sampleCount": 1245,
+        "sampleCount": 1246,
         "expectedDirection": "BEARISH",
         "winRate": 0.362,
         "directionalWinRate": 0.362,
         "longWinRate": 0.633,
-        "avgReturn": -0.0535,
-        "avgForwardReturn": 0.0535,
+        "avgReturn": -0.0536,
+        "avgForwardReturn": 0.0536,
         "medianReturn": -0.0388,
         "medianForwardReturn": 0.0388,
         "stopRate": 0.563,
@@ -2522,96 +2522,18 @@
         "stopRate": 0.303,
         "targetHitRate": 0.437
       },
-      "SUPPORT_FLIP_RESISTANCE:AVOID": {
-        "sampleCount": 606,
+      "RECTANGLE_RANGE:AVOID": {
+        "sampleCount": 132,
         "expectedDirection": "BEARISH",
-        "winRate": 0.361,
-        "directionalWinRate": 0.361,
-        "longWinRate": 0.639,
-        "avgReturn": -0.0678,
-        "avgForwardReturn": 0.0678,
-        "medianReturn": -0.0437,
-        "medianForwardReturn": 0.0437,
-        "stopRate": 0.578,
-        "targetHitRate": 0.231
-      },
-      "RESISTANCE_FLIP_SUPPORT:BUY_ZONE": {
-        "sampleCount": 238,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.55,
-        "directionalWinRate": 0.55,
-        "longWinRate": 0.55,
-        "avgReturn": 0.0287,
-        "avgForwardReturn": 0.0287,
-        "medianReturn": 0.0152,
-        "medianForwardReturn": 0.0152,
-        "stopRate": 0.374,
-        "targetHitRate": 0.387
-      },
-      "DOUBLE_TOP:RISK_WATCH": {
-        "sampleCount": 930,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.499,
-        "directionalWinRate": 0.499,
-        "longWinRate": 0.494,
-        "avgReturn": -0.0118,
-        "avgForwardReturn": 0.0118,
-        "medianReturn": -0.0,
-        "medianForwardReturn": 0.0,
-        "stopRate": 0.42,
-        "targetHitRate": 0.322
-      },
-      "BEAR_FLAG:RISK_WATCH": {
-        "sampleCount": 233,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.451,
-        "directionalWinRate": 0.451,
-        "longWinRate": 0.541,
-        "avgReturn": -0.0264,
-        "avgForwardReturn": 0.0264,
-        "medianReturn": -0.0108,
-        "medianForwardReturn": 0.0108,
-        "stopRate": 0.464,
-        "targetHitRate": 0.262
-      },
-      "DOUBLE_BOTTOM:BUY_ZONE": {
-        "sampleCount": 200,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.495,
-        "directionalWinRate": 0.495,
-        "longWinRate": 0.495,
-        "avgReturn": 0.0157,
-        "avgForwardReturn": 0.0157,
-        "medianReturn": -0.0016,
-        "medianForwardReturn": -0.0016,
-        "stopRate": 0.41,
-        "targetHitRate": 0.345
-      },
-      "FAILED_BREAKOUT:AVOID": {
-        "sampleCount": 480,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.552,
-        "directionalWinRate": 0.552,
-        "longWinRate": 0.446,
-        "avgReturn": 0.008,
-        "avgForwardReturn": -0.008,
-        "medianReturn": 0.015,
-        "medianForwardReturn": -0.015,
-        "stopRate": 0.36,
-        "targetHitRate": 0.408
-      },
-      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 1464,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.616,
-        "directionalWinRate": 0.616,
-        "longWinRate": 0.616,
-        "avgReturn": 0.0607,
-        "avgForwardReturn": 0.0607,
-        "medianReturn": 0.0319,
-        "medianForwardReturn": 0.0319,
-        "stopRate": 0.315,
-        "targetHitRate": 0.474
+        "winRate": 0.515,
+        "directionalWinRate": 0.515,
+        "longWinRate": 0.477,
+        "avgReturn": -0.0066,
+        "avgForwardReturn": 0.0066,
+        "medianReturn": 0.0062,
+        "medianForwardReturn": -0.0062,
+        "stopRate": 0.379,
+        "targetHitRate": 0.288
       },
       "RISING_WEDGE_BREAKDOWN:AVOID": {
         "sampleCount": 414,
@@ -2626,31 +2548,44 @@
         "stopRate": 0.452,
         "targetHitRate": 0.314
       },
-      "FALLING_WEDGE_BREAKOUT:WATCH": {
-        "sampleCount": 1017,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.651,
-        "directionalWinRate": 0.651,
-        "longWinRate": 0.651,
-        "avgReturn": 0.071,
-        "avgForwardReturn": 0.071,
-        "medianReturn": 0.0433,
-        "medianForwardReturn": 0.0433,
-        "stopRate": 0.278,
-        "targetHitRate": 0.508
+      "BEAR_FLAG:RISK_WATCH": {
+        "sampleCount": 233,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.451,
+        "directionalWinRate": 0.451,
+        "longWinRate": 0.541,
+        "avgReturn": -0.0264,
+        "avgForwardReturn": 0.0264,
+        "medianReturn": -0.0108,
+        "medianForwardReturn": 0.0108,
+        "stopRate": 0.464,
+        "targetHitRate": 0.262
       },
-      "RANGE_DRIFT:WATCH": {
-        "sampleCount": 704,
-        "expectedDirection": "NEUTRAL",
-        "winRate": 0.139,
-        "directionalWinRate": 0.139,
-        "longWinRate": 0.513,
-        "avgReturn": -0.118,
-        "avgForwardReturn": 0.0183,
-        "medianReturn": -0.0798,
-        "medianForwardReturn": 0.0048,
-        "stopRate": 0.733,
-        "targetHitRate": 0.139
+      "DOUBLE_TOP:RISK_WATCH": {
+        "sampleCount": 930,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.499,
+        "directionalWinRate": 0.499,
+        "longWinRate": 0.494,
+        "avgReturn": -0.0118,
+        "avgForwardReturn": 0.0118,
+        "medianReturn": -0.0,
+        "medianForwardReturn": 0.0,
+        "stopRate": 0.42,
+        "targetHitRate": 0.322
+      },
+      "DOUBLE_BOTTOM:BUY_ZONE": {
+        "sampleCount": 200,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.495,
+        "directionalWinRate": 0.495,
+        "longWinRate": 0.495,
+        "avgReturn": 0.0157,
+        "avgForwardReturn": 0.0157,
+        "medianReturn": -0.0016,
+        "medianForwardReturn": -0.0016,
+        "stopRate": 0.41,
+        "targetHitRate": 0.345
       },
       "DESCENDING_TRIANGLE:AVOID": {
         "sampleCount": 304,
@@ -2665,44 +2600,31 @@
         "stopRate": 0.484,
         "targetHitRate": 0.25
       },
-      "RECTANGLE_RANGE:BREAKOUT_CANDIDATE": {
-        "sampleCount": 146,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.541,
-        "directionalWinRate": 0.541,
-        "longWinRate": 0.541,
-        "avgReturn": 0.0241,
-        "avgForwardReturn": 0.0241,
-        "medianReturn": 0.0088,
-        "medianForwardReturn": 0.0088,
-        "stopRate": 0.356,
-        "targetHitRate": 0.336
-      },
-      "RISING_CHANNEL:BLOCKED": {
-        "sampleCount": 443,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.501,
-        "directionalWinRate": 0.501,
-        "longWinRate": 0.501,
-        "avgReturn": 0.02,
-        "avgForwardReturn": 0.02,
-        "medianReturn": 0.0018,
-        "medianForwardReturn": 0.0018,
-        "stopRate": 0.431,
-        "targetHitRate": 0.343
-      },
-      "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
-        "sampleCount": 240,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.533,
-        "directionalWinRate": 0.533,
-        "longWinRate": 0.533,
-        "avgReturn": 0.0259,
-        "avgForwardReturn": 0.0259,
-        "medianReturn": 0.009,
-        "medianForwardReturn": 0.009,
-        "stopRate": 0.375,
+      "FAILED_BREAKOUT:AVOID": {
+        "sampleCount": 480,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.552,
+        "directionalWinRate": 0.552,
+        "longWinRate": 0.446,
+        "avgReturn": 0.008,
+        "avgForwardReturn": -0.008,
+        "medianReturn": 0.015,
+        "medianForwardReturn": -0.015,
+        "stopRate": 0.36,
         "targetHitRate": 0.408
+      },
+      "RANGE_DRIFT:WATCH": {
+        "sampleCount": 704,
+        "expectedDirection": "NEUTRAL",
+        "winRate": 0.139,
+        "directionalWinRate": 0.139,
+        "longWinRate": 0.513,
+        "avgReturn": -0.118,
+        "avgForwardReturn": 0.0183,
+        "medianReturn": -0.0798,
+        "medianForwardReturn": 0.0048,
+        "stopRate": 0.733,
+        "targetHitRate": 0.139
       },
       "BULL_FLAG:WATCH": {
         "sampleCount": 135,
@@ -2717,18 +2639,83 @@
         "stopRate": 0.393,
         "targetHitRate": 0.311
       },
-      "SYMMETRICAL_TRIANGLE:BREAKOUT_CANDIDATE": {
-        "sampleCount": 221,
+      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 1464,
         "expectedDirection": "BULLISH",
-        "winRate": 0.443,
-        "directionalWinRate": 0.443,
-        "longWinRate": 0.443,
-        "avgReturn": 0.009,
-        "avgForwardReturn": 0.009,
-        "medianReturn": -0.0114,
-        "medianForwardReturn": -0.0114,
-        "stopRate": 0.471,
-        "targetHitRate": 0.335
+        "winRate": 0.616,
+        "directionalWinRate": 0.616,
+        "longWinRate": 0.616,
+        "avgReturn": 0.0607,
+        "avgForwardReturn": 0.0607,
+        "medianReturn": 0.0319,
+        "medianForwardReturn": 0.0319,
+        "stopRate": 0.315,
+        "targetHitRate": 0.474
+      },
+      "RECTANGLE_RANGE:BREAKOUT_CANDIDATE": {
+        "sampleCount": 146,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.541,
+        "directionalWinRate": 0.541,
+        "longWinRate": 0.541,
+        "avgReturn": 0.0241,
+        "avgForwardReturn": 0.0241,
+        "medianReturn": 0.0088,
+        "medianForwardReturn": 0.0088,
+        "stopRate": 0.356,
+        "targetHitRate": 0.336
+      },
+      "FALLING_WEDGE_BREAKOUT:WATCH": {
+        "sampleCount": 1017,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.651,
+        "directionalWinRate": 0.651,
+        "longWinRate": 0.651,
+        "avgReturn": 0.071,
+        "avgForwardReturn": 0.071,
+        "medianReturn": 0.0433,
+        "medianForwardReturn": 0.0433,
+        "stopRate": 0.278,
+        "targetHitRate": 0.508
+      },
+      "RESISTANCE_FLIP_SUPPORT:BUY_ZONE": {
+        "sampleCount": 238,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.55,
+        "directionalWinRate": 0.55,
+        "longWinRate": 0.55,
+        "avgReturn": 0.0287,
+        "avgForwardReturn": 0.0287,
+        "medianReturn": 0.0152,
+        "medianForwardReturn": 0.0152,
+        "stopRate": 0.374,
+        "targetHitRate": 0.387
+      },
+      "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
+        "sampleCount": 240,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.533,
+        "directionalWinRate": 0.533,
+        "longWinRate": 0.533,
+        "avgReturn": 0.0259,
+        "avgForwardReturn": 0.0259,
+        "medianReturn": 0.009,
+        "medianForwardReturn": 0.009,
+        "stopRate": 0.375,
+        "targetHitRate": 0.408
+      },
+      "RISING_CHANNEL:BLOCKED": {
+        "sampleCount": 443,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.501,
+        "directionalWinRate": 0.501,
+        "longWinRate": 0.501,
+        "avgReturn": 0.02,
+        "avgForwardReturn": 0.02,
+        "medianReturn": 0.0018,
+        "medianForwardReturn": 0.0018,
+        "stopRate": 0.431,
+        "targetHitRate": 0.343
       },
       "DOUBLE_BOTTOM:BLOCKED": {
         "sampleCount": 271,
@@ -2743,57 +2730,44 @@
         "stopRate": 0.332,
         "targetHitRate": 0.406
       },
-      "RECTANGLE_RANGE:AVOID": {
-        "sampleCount": 132,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.515,
-        "directionalWinRate": 0.515,
-        "longWinRate": 0.477,
-        "avgReturn": -0.0066,
-        "avgForwardReturn": 0.0066,
-        "medianReturn": 0.0062,
-        "medianForwardReturn": -0.0062,
-        "stopRate": 0.379,
-        "targetHitRate": 0.288
+      "SYMMETRICAL_TRIANGLE:BREAKOUT_CANDIDATE": {
+        "sampleCount": 221,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.443,
+        "directionalWinRate": 0.443,
+        "longWinRate": 0.443,
+        "avgReturn": 0.009,
+        "avgForwardReturn": 0.009,
+        "medianReturn": -0.0114,
+        "medianForwardReturn": -0.0114,
+        "stopRate": 0.471,
+        "targetHitRate": 0.335
       },
-      "SYMMETRICAL_TRIANGLE:BLOCKED": {
-        "sampleCount": 383,
+      "SUPPORT_FLIP_RESISTANCE:AVOID": {
+        "sampleCount": 606,
         "expectedDirection": "BEARISH",
-        "winRate": 0.457,
-        "directionalWinRate": 0.457,
-        "longWinRate": 0.554,
-        "avgReturn": -0.0202,
-        "avgForwardReturn": 0.0366,
-        "medianReturn": -0.0126,
-        "medianForwardReturn": 0.0164,
-        "stopRate": 0.478,
-        "targetHitRate": 0.311
+        "winRate": 0.361,
+        "directionalWinRate": 0.361,
+        "longWinRate": 0.639,
+        "avgReturn": -0.0678,
+        "avgForwardReturn": 0.0678,
+        "medianReturn": -0.0437,
+        "medianForwardReturn": 0.0437,
+        "stopRate": 0.578,
+        "targetHitRate": 0.231
       },
-      "DISTRIBUTION_WATCH:RISK_WATCH": {
-        "sampleCount": 45,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.333,
-        "directionalWinRate": 0.333,
-        "longWinRate": 0.578,
-        "avgReturn": -0.0626,
-        "avgForwardReturn": 0.0626,
-        "medianReturn": -0.0172,
-        "medianForwardReturn": 0.0172,
-        "stopRate": 0.467,
-        "targetHitRate": 0.267
-      },
-      "FALLING_CHANNEL:AVOID": {
-        "sampleCount": 268,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.25,
-        "directionalWinRate": 0.25,
-        "longWinRate": 0.746,
-        "avgReturn": -0.1025,
-        "avgForwardReturn": 0.1025,
-        "medianReturn": -0.0739,
-        "medianForwardReturn": 0.0739,
-        "stopRate": 0.672,
-        "targetHitRate": 0.168
+      "FAILED_BREAKDOWN:BUY_ZONE": {
+        "sampleCount": 188,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.644,
+        "directionalWinRate": 0.644,
+        "longWinRate": 0.644,
+        "avgReturn": 0.0504,
+        "avgForwardReturn": 0.0504,
+        "medianReturn": 0.0431,
+        "medianForwardReturn": 0.0431,
+        "stopRate": 0.293,
+        "targetHitRate": 0.511
       },
       "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
         "sampleCount": 132,
@@ -2808,44 +2782,18 @@
         "stopRate": 0.424,
         "targetHitRate": 0.439
       },
-      "SYMMETRICAL_TRIANGLE:WATCH": {
-        "sampleCount": 161,
-        "expectedDirection": "NEUTRAL",
-        "winRate": 0.087,
-        "directionalWinRate": 0.087,
-        "longWinRate": 0.509,
-        "avgReturn": -0.128,
-        "avgForwardReturn": 0.0111,
-        "medianReturn": -0.0964,
-        "medianForwardReturn": 0.0055,
-        "stopRate": 0.789,
-        "targetHitRate": 0.087
-      },
-      "V_REVERSAL:BREAKOUT_CANDIDATE": {
-        "sampleCount": 15,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.467,
-        "directionalWinRate": 0.467,
-        "longWinRate": 0.467,
-        "avgReturn": -0.0089,
-        "avgForwardReturn": -0.0089,
-        "medianReturn": -0.0114,
-        "medianForwardReturn": -0.0114,
-        "stopRate": 0.4,
-        "targetHitRate": 0.267
-      },
-      "RESISTANCE_FLIP_SUPPORT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 244,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.537,
-        "directionalWinRate": 0.537,
-        "longWinRate": 0.537,
-        "avgReturn": 0.0219,
-        "avgForwardReturn": 0.0219,
-        "medianReturn": 0.0083,
-        "medianForwardReturn": 0.0083,
-        "stopRate": 0.414,
-        "targetHitRate": 0.406
+      "FALLING_CHANNEL:AVOID": {
+        "sampleCount": 268,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.25,
+        "directionalWinRate": 0.25,
+        "longWinRate": 0.746,
+        "avgReturn": -0.1025,
+        "avgForwardReturn": 0.1025,
+        "medianReturn": -0.0739,
+        "medianForwardReturn": 0.0739,
+        "stopRate": 0.672,
+        "targetHitRate": 0.168
       },
       "SUPPORT_FLIP_RESISTANCE:RISK_WATCH": {
         "sampleCount": 194,
@@ -2873,18 +2821,70 @@
         "stopRate": 0.444,
         "targetHitRate": 0.233
       },
-      "FAILED_BREAKDOWN:BUY_ZONE": {
-        "sampleCount": 188,
+      "RESISTANCE_FLIP_SUPPORT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 244,
         "expectedDirection": "BULLISH",
-        "winRate": 0.644,
-        "directionalWinRate": 0.644,
-        "longWinRate": 0.644,
-        "avgReturn": 0.0504,
-        "avgForwardReturn": 0.0504,
-        "medianReturn": 0.0431,
-        "medianForwardReturn": 0.0431,
-        "stopRate": 0.293,
-        "targetHitRate": 0.511
+        "winRate": 0.537,
+        "directionalWinRate": 0.537,
+        "longWinRate": 0.537,
+        "avgReturn": 0.0219,
+        "avgForwardReturn": 0.0219,
+        "medianReturn": 0.0083,
+        "medianForwardReturn": 0.0083,
+        "stopRate": 0.414,
+        "targetHitRate": 0.406
+      },
+      "DISTRIBUTION_WATCH:RISK_WATCH": {
+        "sampleCount": 45,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.333,
+        "directionalWinRate": 0.333,
+        "longWinRate": 0.578,
+        "avgReturn": -0.0626,
+        "avgForwardReturn": 0.0626,
+        "medianReturn": -0.0172,
+        "medianForwardReturn": 0.0172,
+        "stopRate": 0.467,
+        "targetHitRate": 0.267
+      },
+      "V_REVERSAL:BREAKOUT_CANDIDATE": {
+        "sampleCount": 15,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.467,
+        "directionalWinRate": 0.467,
+        "longWinRate": 0.467,
+        "avgReturn": -0.0089,
+        "avgForwardReturn": -0.0089,
+        "medianReturn": -0.0114,
+        "medianForwardReturn": -0.0114,
+        "stopRate": 0.4,
+        "targetHitRate": 0.267
+      },
+      "SYMMETRICAL_TRIANGLE:WATCH": {
+        "sampleCount": 161,
+        "expectedDirection": "NEUTRAL",
+        "winRate": 0.087,
+        "directionalWinRate": 0.087,
+        "longWinRate": 0.509,
+        "avgReturn": -0.128,
+        "avgForwardReturn": 0.0111,
+        "medianReturn": -0.0964,
+        "medianForwardReturn": 0.0055,
+        "stopRate": 0.789,
+        "targetHitRate": 0.087
+      },
+      "SYMMETRICAL_TRIANGLE:BLOCKED": {
+        "sampleCount": 383,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.457,
+        "directionalWinRate": 0.457,
+        "longWinRate": 0.554,
+        "avgReturn": -0.0202,
+        "avgForwardReturn": 0.0366,
+        "medianReturn": -0.0126,
+        "medianForwardReturn": 0.0164,
+        "stopRate": 0.478,
+        "targetHitRate": 0.311
       },
       "HEAD_AND_SHOULDERS:AVOID": {
         "sampleCount": 330,
@@ -2925,6 +2925,58 @@
         "stopRate": 0.385,
         "targetHitRate": 0.308
       },
+      "DESCENDING_TRIANGLE:BLOCKED": {
+        "sampleCount": 193,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.399,
+        "directionalWinRate": 0.399,
+        "longWinRate": 0.596,
+        "avgReturn": -0.0243,
+        "avgForwardReturn": 0.0243,
+        "medianReturn": -0.021,
+        "medianForwardReturn": 0.021,
+        "stopRate": 0.508,
+        "targetHitRate": 0.233
+      },
+      "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE": {
+        "sampleCount": 40,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.5,
+        "avgReturn": 0.0372,
+        "avgForwardReturn": 0.0372,
+        "medianReturn": -0.0007,
+        "medianForwardReturn": -0.0007,
+        "stopRate": 0.4,
+        "targetHitRate": 0.425
+      },
+      "RISING_WEDGE_BREAKDOWN:RISK_WATCH": {
+        "sampleCount": 121,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.455,
+        "directionalWinRate": 0.455,
+        "longWinRate": 0.545,
+        "avgReturn": -0.0149,
+        "avgForwardReturn": 0.0149,
+        "medianReturn": -0.0125,
+        "medianForwardReturn": 0.0125,
+        "stopRate": 0.471,
+        "targetHitRate": 0.331
+      },
+      "RISING_WEDGE_BREAKDOWN:BLOCKED": {
+        "sampleCount": 278,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.464,
+        "directionalWinRate": 0.464,
+        "longWinRate": 0.532,
+        "avgReturn": -0.0416,
+        "avgForwardReturn": 0.0416,
+        "medianReturn": -0.0039,
+        "medianForwardReturn": 0.0039,
+        "stopRate": 0.442,
+        "targetHitRate": 0.273
+      },
       "OVEREXTENDED_BREAKOUT:RISK_WATCH": {
         "sampleCount": 10,
         "expectedDirection": "BULLISH",
@@ -2951,57 +3003,18 @@
         "stopRate": 0.4,
         "targetHitRate": 0.36
       },
-      "RISING_WEDGE_BREAKDOWN:RISK_WATCH": {
-        "sampleCount": 121,
+      "BEAR_FLAG:AVOID": {
+        "sampleCount": 106,
         "expectedDirection": "BEARISH",
-        "winRate": 0.455,
-        "directionalWinRate": 0.455,
-        "longWinRate": 0.545,
-        "avgReturn": -0.0149,
-        "avgForwardReturn": 0.0149,
-        "medianReturn": -0.0125,
-        "medianForwardReturn": 0.0125,
-        "stopRate": 0.471,
-        "targetHitRate": 0.331
-      },
-      "INVERSE_HEAD_AND_SHOULDERS:BUY_ZONE": {
-        "sampleCount": 40,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.5,
-        "avgReturn": 0.0372,
-        "avgForwardReturn": 0.0372,
-        "medianReturn": -0.0007,
-        "medianForwardReturn": -0.0007,
-        "stopRate": 0.4,
-        "targetHitRate": 0.425
-      },
-      "RISING_WEDGE_BREAKDOWN:BLOCKED": {
-        "sampleCount": 278,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.464,
-        "directionalWinRate": 0.464,
-        "longWinRate": 0.532,
-        "avgReturn": -0.0416,
-        "avgForwardReturn": 0.0416,
-        "medianReturn": -0.0039,
-        "medianForwardReturn": 0.0039,
-        "stopRate": 0.442,
-        "targetHitRate": 0.273
-      },
-      "DESCENDING_TRIANGLE:BLOCKED": {
-        "sampleCount": 193,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.399,
-        "directionalWinRate": 0.399,
-        "longWinRate": 0.596,
-        "avgReturn": -0.0243,
-        "avgForwardReturn": 0.0243,
-        "medianReturn": -0.021,
-        "medianForwardReturn": 0.021,
-        "stopRate": 0.508,
-        "targetHitRate": 0.233
+        "winRate": 0.415,
+        "directionalWinRate": 0.415,
+        "longWinRate": 0.575,
+        "avgReturn": -0.0274,
+        "avgForwardReturn": 0.0274,
+        "medianReturn": -0.0223,
+        "medianForwardReturn": 0.0223,
+        "stopRate": 0.509,
+        "targetHitRate": 0.245
       },
       "DISTRIBUTION_WATCH:AVOID": {
         "sampleCount": 32,
@@ -3016,31 +3029,18 @@
         "stopRate": 0.312,
         "targetHitRate": 0.312
       },
-      "BEAR_FLAG:AVOID": {
-        "sampleCount": 106,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.415,
-        "directionalWinRate": 0.415,
-        "longWinRate": 0.575,
-        "avgReturn": -0.0274,
-        "avgForwardReturn": 0.0274,
-        "medianReturn": -0.0223,
-        "medianForwardReturn": 0.0223,
-        "stopRate": 0.509,
-        "targetHitRate": 0.245
-      },
       "HEAD_AND_SHOULDERS:RISK_WATCH": {
-        "sampleCount": 234,
+        "sampleCount": 235,
         "expectedDirection": "BEARISH",
-        "winRate": 0.427,
-        "directionalWinRate": 0.427,
-        "longWinRate": 0.564,
-        "avgReturn": -0.017,
-        "avgForwardReturn": 0.017,
-        "medianReturn": -0.0093,
-        "medianForwardReturn": 0.0093,
-        "stopRate": 0.436,
-        "targetHitRate": 0.299
+        "winRate": 0.426,
+        "directionalWinRate": 0.426,
+        "longWinRate": 0.566,
+        "avgReturn": -0.0169,
+        "avgForwardReturn": 0.0169,
+        "medianReturn": -0.0092,
+        "medianForwardReturn": 0.0092,
+        "stopRate": 0.434,
+        "targetHitRate": 0.298
       },
       "BEAR_PENNANT:AVOID": {
         "sampleCount": 14,
@@ -3094,18 +3094,18 @@
         "stopRate": 0.451,
         "targetHitRate": 0.29
       },
-      "FAILED_BREAKOUT:BLOCKED": {
-        "sampleCount": 173,
+      "HEAD_AND_SHOULDERS:BLOCKED": {
+        "sampleCount": 258,
         "expectedDirection": "BEARISH",
-        "winRate": 0.491,
-        "directionalWinRate": 0.491,
-        "longWinRate": 0.509,
-        "avgReturn": -0.0578,
-        "avgForwardReturn": 0.0578,
-        "medianReturn": -0.0086,
-        "medianForwardReturn": 0.0086,
-        "stopRate": 0.468,
-        "targetHitRate": 0.318
+        "winRate": 0.395,
+        "directionalWinRate": 0.395,
+        "longWinRate": 0.605,
+        "avgReturn": -0.0548,
+        "avgForwardReturn": 0.0548,
+        "medianReturn": -0.041,
+        "medianForwardReturn": 0.041,
+        "stopRate": 0.554,
+        "targetHitRate": 0.279
       },
       "RECTANGLE_RANGE:BLOCKED": {
         "sampleCount": 76,
@@ -3120,31 +3120,18 @@
         "stopRate": 0.474,
         "targetHitRate": 0.211
       },
-      "HEAD_AND_SHOULDERS:BLOCKED": {
-        "sampleCount": 258,
+      "FAILED_BREAKOUT:BLOCKED": {
+        "sampleCount": 173,
         "expectedDirection": "BEARISH",
-        "winRate": 0.395,
-        "directionalWinRate": 0.395,
-        "longWinRate": 0.605,
-        "avgReturn": -0.0548,
-        "avgForwardReturn": 0.0548,
-        "medianReturn": -0.041,
-        "medianForwardReturn": 0.041,
-        "stopRate": 0.554,
-        "targetHitRate": 0.279
-      },
-      "BULL_PENNANT:WATCH": {
-        "sampleCount": 5,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.6,
-        "directionalWinRate": 0.6,
-        "longWinRate": 0.6,
-        "avgReturn": 0.025,
-        "avgForwardReturn": 0.025,
-        "medianReturn": 0.0303,
-        "medianForwardReturn": 0.0303,
-        "stopRate": 0.4,
-        "targetHitRate": 0.4
+        "winRate": 0.491,
+        "directionalWinRate": 0.491,
+        "longWinRate": 0.509,
+        "avgReturn": -0.0578,
+        "avgForwardReturn": 0.0578,
+        "medianReturn": -0.0086,
+        "medianForwardReturn": 0.0086,
+        "stopRate": 0.468,
+        "targetHitRate": 0.318
       },
       "ASCENDING_TRIANGLE:WATCH": {
         "sampleCount": 77,
@@ -3158,6 +3145,19 @@
         "medianForwardReturn": -0.0244,
         "stopRate": 0.506,
         "targetHitRate": 0.39
+      },
+      "BULL_PENNANT:WATCH": {
+        "sampleCount": 5,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.6,
+        "directionalWinRate": 0.6,
+        "longWinRate": 0.6,
+        "avgReturn": 0.025,
+        "avgForwardReturn": 0.025,
+        "medianReturn": 0.0303,
+        "medianForwardReturn": 0.0303,
+        "stopRate": 0.4,
+        "targetHitRate": 0.4
       },
       "BULL_PENNANT:BREAKOUT_CANDIDATE": {
         "sampleCount": 25,
@@ -3473,57 +3473,18 @@
         "stopRate": 0.715,
         "targetHitRate": 0.141
       },
-      "DOUBLE_BOTTOM:BLOCKED": {
-        "sampleCount": 82,
+      "RISING_CHANNEL:BUY_ZONE": {
+        "sampleCount": 1496,
         "expectedDirection": "BULLISH",
-        "winRate": 0.488,
-        "directionalWinRate": 0.488,
-        "longWinRate": 0.488,
-        "avgReturn": 0.0008,
-        "avgForwardReturn": 0.0008,
-        "medianReturn": -0.0141,
-        "medianForwardReturn": -0.0141,
-        "stopRate": 0.488,
-        "targetHitRate": 0.329
-      },
-      "DOUBLE_BOTTOM:WATCH": {
-        "sampleCount": 1176,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.493,
-        "directionalWinRate": 0.493,
-        "longWinRate": 0.493,
-        "avgReturn": 0.0204,
-        "avgForwardReturn": 0.0204,
-        "medianReturn": 0.0,
-        "medianForwardReturn": 0.0,
-        "stopRate": 0.415,
-        "targetHitRate": 0.345
-      },
-      "SUPPORT_FLIP_RESISTANCE:AVOID": {
-        "sampleCount": 263,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.475,
-        "directionalWinRate": 0.475,
-        "longWinRate": 0.521,
-        "avgReturn": -0.0299,
-        "avgForwardReturn": 0.0299,
-        "medianReturn": -0.0024,
-        "medianForwardReturn": 0.0024,
-        "stopRate": 0.437,
-        "targetHitRate": 0.308
-      },
-      "FALLING_WEDGE_BREAKOUT:BLOCKED": {
-        "sampleCount": 90,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.578,
-        "directionalWinRate": 0.578,
-        "longWinRate": 0.578,
-        "avgReturn": 0.0157,
-        "avgForwardReturn": 0.0157,
-        "medianReturn": 0.0157,
-        "medianForwardReturn": 0.0157,
-        "stopRate": 0.378,
-        "targetHitRate": 0.411
+        "winRate": 0.49,
+        "directionalWinRate": 0.49,
+        "longWinRate": 0.49,
+        "avgReturn": 0.0205,
+        "avgForwardReturn": 0.0205,
+        "medianReturn": -0.0035,
+        "medianForwardReturn": -0.0035,
+        "stopRate": 0.439,
+        "targetHitRate": 0.357
       },
       "DOUBLE_TOP:BLOCKED": {
         "sampleCount": 488,
@@ -3538,31 +3499,44 @@
         "stopRate": 0.373,
         "targetHitRate": 0.346
       },
-      "FALLING_WEDGE_BREAKOUT:WATCH": {
-        "sampleCount": 574,
+      "DOUBLE_BOTTOM:WATCH": {
+        "sampleCount": 1176,
         "expectedDirection": "BULLISH",
-        "winRate": 0.509,
-        "directionalWinRate": 0.509,
-        "longWinRate": 0.509,
-        "avgReturn": 0.0316,
-        "avgForwardReturn": 0.0316,
-        "medianReturn": 0.0037,
-        "medianForwardReturn": 0.0037,
-        "stopRate": 0.402,
-        "targetHitRate": 0.408
+        "winRate": 0.493,
+        "directionalWinRate": 0.493,
+        "longWinRate": 0.493,
+        "avgReturn": 0.0204,
+        "avgForwardReturn": 0.0204,
+        "medianReturn": 0.0,
+        "medianForwardReturn": 0.0,
+        "stopRate": 0.415,
+        "targetHitRate": 0.345
       },
-      "RISING_CHANNEL:BUY_ZONE": {
-        "sampleCount": 1496,
+      "DOUBLE_BOTTOM:BLOCKED": {
+        "sampleCount": 82,
         "expectedDirection": "BULLISH",
-        "winRate": 0.49,
-        "directionalWinRate": 0.49,
-        "longWinRate": 0.49,
-        "avgReturn": 0.0205,
-        "avgForwardReturn": 0.0205,
-        "medianReturn": -0.0035,
-        "medianForwardReturn": -0.0035,
-        "stopRate": 0.439,
-        "targetHitRate": 0.357
+        "winRate": 0.488,
+        "directionalWinRate": 0.488,
+        "longWinRate": 0.488,
+        "avgReturn": 0.0008,
+        "avgForwardReturn": 0.0008,
+        "medianReturn": -0.0141,
+        "medianForwardReturn": -0.0141,
+        "stopRate": 0.488,
+        "targetHitRate": 0.329
+      },
+      "SUPPORT_FLIP_RESISTANCE:AVOID": {
+        "sampleCount": 263,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.475,
+        "directionalWinRate": 0.475,
+        "longWinRate": 0.521,
+        "avgReturn": -0.0299,
+        "avgForwardReturn": 0.0299,
+        "medianReturn": -0.0024,
+        "medianForwardReturn": 0.0024,
+        "stopRate": 0.437,
+        "targetHitRate": 0.308
       },
       "DESCENDING_TRIANGLE:AVOID": {
         "sampleCount": 161,
@@ -3590,18 +3564,57 @@
         "stopRate": 0.351,
         "targetHitRate": 0.404
       },
-      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 1434,
+      "FALLING_WEDGE_BREAKOUT:BLOCKED": {
+        "sampleCount": 90,
         "expectedDirection": "BULLISH",
-        "winRate": 0.522,
-        "directionalWinRate": 0.522,
-        "longWinRate": 0.522,
-        "avgReturn": 0.0293,
-        "avgForwardReturn": 0.0293,
-        "medianReturn": 0.0073,
-        "medianForwardReturn": 0.0073,
+        "winRate": 0.578,
+        "directionalWinRate": 0.578,
+        "longWinRate": 0.578,
+        "avgReturn": 0.0157,
+        "avgForwardReturn": 0.0157,
+        "medianReturn": 0.0157,
+        "medianForwardReturn": 0.0157,
+        "stopRate": 0.378,
+        "targetHitRate": 0.411
+      },
+      "FAILED_BREAKDOWN:BREAKOUT_CANDIDATE": {
+        "sampleCount": 646,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.528,
+        "directionalWinRate": 0.528,
+        "longWinRate": 0.528,
+        "avgReturn": 0.0138,
+        "avgForwardReturn": 0.0138,
+        "medianReturn": 0.0061,
+        "medianForwardReturn": 0.0061,
+        "stopRate": 0.379,
+        "targetHitRate": 0.367
+      },
+      "RISING_WEDGE_BREAKDOWN:BLOCKED": {
+        "sampleCount": 262,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.511,
+        "directionalWinRate": 0.511,
+        "longWinRate": 0.481,
+        "avgReturn": -0.0145,
+        "avgForwardReturn": 0.0145,
+        "medianReturn": 0.0046,
+        "medianForwardReturn": -0.0046,
+        "stopRate": 0.408,
+        "targetHitRate": 0.363
+      },
+      "FALLING_WEDGE_BREAKOUT:WATCH": {
+        "sampleCount": 574,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.509,
+        "directionalWinRate": 0.509,
+        "longWinRate": 0.509,
+        "avgReturn": 0.0316,
+        "avgForwardReturn": 0.0316,
+        "medianReturn": 0.0037,
+        "medianForwardReturn": 0.0037,
         "stopRate": 0.402,
-        "targetHitRate": 0.37
+        "targetHitRate": 0.408
       },
       "DISTRIBUTION_WATCH:AVOID": {
         "sampleCount": 66,
@@ -3629,18 +3642,18 @@
         "stopRate": 0.407,
         "targetHitRate": 0.358
       },
-      "RISING_WEDGE_BREAKDOWN:BLOCKED": {
-        "sampleCount": 262,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.511,
-        "directionalWinRate": 0.511,
-        "longWinRate": 0.481,
-        "avgReturn": -0.0145,
-        "avgForwardReturn": 0.0145,
-        "medianReturn": 0.0046,
-        "medianForwardReturn": -0.0046,
-        "stopRate": 0.408,
-        "targetHitRate": 0.363
+      "INVERSE_HEAD_AND_SHOULDERS:WATCH": {
+        "sampleCount": 298,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.443,
+        "directionalWinRate": 0.443,
+        "longWinRate": 0.443,
+        "avgReturn": 0.0201,
+        "avgForwardReturn": 0.0201,
+        "medianReturn": -0.0091,
+        "medianForwardReturn": -0.0091,
+        "stopRate": 0.453,
+        "targetHitRate": 0.336
       },
       "SUPPORT_FLIP_RESISTANCE:RISK_WATCH": {
         "sampleCount": 84,
@@ -3655,44 +3668,31 @@
         "stopRate": 0.369,
         "targetHitRate": 0.369
       },
-      "FAILED_BREAKDOWN:BREAKOUT_CANDIDATE": {
-        "sampleCount": 646,
+      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 1434,
         "expectedDirection": "BULLISH",
-        "winRate": 0.528,
-        "directionalWinRate": 0.528,
-        "longWinRate": 0.528,
-        "avgReturn": 0.0138,
-        "avgForwardReturn": 0.0138,
-        "medianReturn": 0.0061,
-        "medianForwardReturn": 0.0061,
-        "stopRate": 0.379,
-        "targetHitRate": 0.367
+        "winRate": 0.522,
+        "directionalWinRate": 0.522,
+        "longWinRate": 0.522,
+        "avgReturn": 0.0293,
+        "avgForwardReturn": 0.0293,
+        "medianReturn": 0.0073,
+        "medianForwardReturn": 0.0073,
+        "stopRate": 0.402,
+        "targetHitRate": 0.37
       },
-      "INVERSE_HEAD_AND_SHOULDERS:WATCH": {
-        "sampleCount": 298,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.443,
-        "directionalWinRate": 0.443,
-        "longWinRate": 0.443,
-        "avgReturn": 0.0201,
-        "avgForwardReturn": 0.0201,
-        "medianReturn": -0.0091,
-        "medianForwardReturn": -0.0091,
-        "stopRate": 0.453,
-        "targetHitRate": 0.336
-      },
-      "RECTANGLE_RANGE:BUY_ZONE": {
-        "sampleCount": 123,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.463,
-        "directionalWinRate": 0.463,
-        "longWinRate": 0.463,
-        "avgReturn": 0.0107,
-        "avgForwardReturn": 0.0107,
-        "medianReturn": -0.0072,
-        "medianForwardReturn": -0.0072,
-        "stopRate": 0.455,
-        "targetHitRate": 0.309
+      "FALLING_CHANNEL:RISK_WATCH": {
+        "sampleCount": 772,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.479,
+        "directionalWinRate": 0.479,
+        "longWinRate": 0.514,
+        "avgReturn": -0.0277,
+        "avgForwardReturn": 0.0277,
+        "medianReturn": -0.0047,
+        "medianForwardReturn": 0.0047,
+        "stopRate": 0.438,
+        "targetHitRate": 0.32
       },
       "ASCENDING_TRIANGLE:BLOCKED": {
         "sampleCount": 210,
@@ -3720,18 +3720,31 @@
         "stopRate": 0.407,
         "targetHitRate": 0.364
       },
-      "FALLING_CHANNEL:RISK_WATCH": {
-        "sampleCount": 772,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.479,
-        "directionalWinRate": 0.479,
-        "longWinRate": 0.514,
-        "avgReturn": -0.0277,
-        "avgForwardReturn": 0.0277,
-        "medianReturn": -0.0047,
-        "medianForwardReturn": 0.0047,
-        "stopRate": 0.438,
-        "targetHitRate": 0.32
+      "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
+        "sampleCount": 824,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.488,
+        "directionalWinRate": 0.488,
+        "longWinRate": 0.488,
+        "avgReturn": 0.0265,
+        "avgForwardReturn": 0.0265,
+        "medianReturn": -0.0027,
+        "medianForwardReturn": -0.0027,
+        "stopRate": 0.428,
+        "targetHitRate": 0.352
+      },
+      "RECTANGLE_RANGE:BUY_ZONE": {
+        "sampleCount": 123,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.463,
+        "directionalWinRate": 0.463,
+        "longWinRate": 0.463,
+        "avgReturn": 0.0107,
+        "avgForwardReturn": 0.0107,
+        "medianReturn": -0.0072,
+        "medianForwardReturn": -0.0072,
+        "stopRate": 0.455,
+        "targetHitRate": 0.309
       },
       "RISING_CHANNEL:BLOCKED": {
         "sampleCount": 397,
@@ -3759,45 +3772,6 @@
         "stopRate": 0.432,
         "targetHitRate": 0.38
       },
-      "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
-        "sampleCount": 824,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.488,
-        "directionalWinRate": 0.488,
-        "longWinRate": 0.488,
-        "avgReturn": 0.0265,
-        "avgForwardReturn": 0.0265,
-        "medianReturn": -0.0027,
-        "medianForwardReturn": -0.0027,
-        "stopRate": 0.428,
-        "targetHitRate": 0.352
-      },
-      "FAILED_BREAKDOWN:BUY_ZONE": {
-        "sampleCount": 61,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.607,
-        "directionalWinRate": 0.607,
-        "longWinRate": 0.607,
-        "avgReturn": 0.0097,
-        "avgForwardReturn": 0.0097,
-        "medianReturn": 0.0259,
-        "medianForwardReturn": 0.0259,
-        "stopRate": 0.361,
-        "targetHitRate": 0.377
-      },
-      "SYMMETRICAL_TRIANGLE:BREAKOUT_CANDIDATE": {
-        "sampleCount": 685,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.527,
-        "directionalWinRate": 0.527,
-        "longWinRate": 0.527,
-        "avgReturn": 0.0405,
-        "avgForwardReturn": 0.0405,
-        "medianReturn": 0.0082,
-        "medianForwardReturn": 0.0082,
-        "stopRate": 0.394,
-        "targetHitRate": 0.412
-      },
       "DESCENDING_TRIANGLE:RISK_WATCH": {
         "sampleCount": 188,
         "expectedDirection": "BEARISH",
@@ -3810,32 +3784,6 @@
         "medianForwardReturn": -0.0184,
         "stopRate": 0.399,
         "targetHitRate": 0.415
-      },
-      "DOUBLE_BOTTOM:BUY_ZONE": {
-        "sampleCount": 403,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.481,
-        "directionalWinRate": 0.481,
-        "longWinRate": 0.481,
-        "avgReturn": 0.0224,
-        "avgForwardReturn": 0.0224,
-        "medianReturn": -0.0037,
-        "medianForwardReturn": -0.0037,
-        "stopRate": 0.434,
-        "targetHitRate": 0.372
-      },
-      "BULL_FLAG:BUY_ZONE": {
-        "sampleCount": 80,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.388,
-        "directionalWinRate": 0.388,
-        "longWinRate": 0.388,
-        "avgReturn": 0.028,
-        "avgForwardReturn": 0.028,
-        "medianReturn": -0.0129,
-        "medianForwardReturn": -0.0129,
-        "stopRate": 0.438,
-        "targetHitRate": 0.338
       },
       "DESCENDING_TRIANGLE:BLOCKED": {
         "sampleCount": 45,
@@ -3863,83 +3811,57 @@
         "stopRate": 0.431,
         "targetHitRate": 0.335
       },
-      "FAILED_BREAKOUT:BLOCKED": {
-        "sampleCount": 136,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.493,
-        "avgReturn": -0.0079,
-        "avgForwardReturn": 0.0079,
-        "medianReturn": 0.0024,
-        "medianForwardReturn": -0.0024,
-        "stopRate": 0.426,
-        "targetHitRate": 0.368
-      },
-      "HEAD_AND_SHOULDERS:AVOID": {
-        "sampleCount": 144,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.486,
-        "directionalWinRate": 0.486,
-        "longWinRate": 0.514,
-        "avgReturn": -0.0049,
-        "avgForwardReturn": 0.0049,
-        "medianReturn": -0.0047,
-        "medianForwardReturn": 0.0047,
-        "stopRate": 0.396,
-        "targetHitRate": 0.354
-      },
-      "HEAD_AND_SHOULDERS:BLOCKED": {
-        "sampleCount": 79,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.443,
-        "directionalWinRate": 0.443,
-        "longWinRate": 0.544,
-        "avgReturn": 0.0072,
-        "avgForwardReturn": -0.0072,
-        "medianReturn": -0.0086,
-        "medianForwardReturn": 0.0086,
-        "stopRate": 0.418,
-        "targetHitRate": 0.329
-      },
-      "V_REVERSAL:BUY_ZONE": {
-        "sampleCount": 9,
+      "BULL_FLAG:BUY_ZONE": {
+        "sampleCount": 80,
         "expectedDirection": "BULLISH",
-        "winRate": 0.222,
-        "directionalWinRate": 0.222,
-        "longWinRate": 0.222,
-        "avgReturn": -0.0672,
-        "avgForwardReturn": -0.0672,
-        "medianReturn": -0.017,
-        "medianForwardReturn": -0.017,
-        "stopRate": 0.444,
-        "targetHitRate": 0.0
+        "winRate": 0.388,
+        "directionalWinRate": 0.388,
+        "longWinRate": 0.388,
+        "avgReturn": 0.028,
+        "avgForwardReturn": 0.028,
+        "medianReturn": -0.0129,
+        "medianForwardReturn": -0.0129,
+        "stopRate": 0.438,
+        "targetHitRate": 0.338
       },
-      "BEAR_FLAG:RISK_WATCH": {
-        "sampleCount": 301,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.515,
-        "directionalWinRate": 0.515,
-        "longWinRate": 0.485,
-        "avgReturn": -0.0238,
-        "avgForwardReturn": 0.0238,
-        "medianReturn": 0.0061,
-        "medianForwardReturn": -0.0061,
-        "stopRate": 0.405,
-        "targetHitRate": 0.342
+      "SYMMETRICAL_TRIANGLE:BREAKOUT_CANDIDATE": {
+        "sampleCount": 685,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.527,
+        "directionalWinRate": 0.527,
+        "longWinRate": 0.527,
+        "avgReturn": 0.0405,
+        "avgForwardReturn": 0.0405,
+        "medianReturn": 0.0082,
+        "medianForwardReturn": 0.0082,
+        "stopRate": 0.394,
+        "targetHitRate": 0.412
       },
-      "SYMMETRICAL_TRIANGLE:WATCH": {
-        "sampleCount": 210,
-        "expectedDirection": "NEUTRAL",
-        "winRate": 0.152,
-        "directionalWinRate": 0.152,
-        "longWinRate": 0.505,
-        "avgReturn": -0.112,
-        "avgForwardReturn": 0.0189,
-        "medianReturn": -0.0873,
-        "medianForwardReturn": 0.0024,
-        "stopRate": 0.714,
-        "targetHitRate": 0.152
+      "DOUBLE_BOTTOM:BUY_ZONE": {
+        "sampleCount": 403,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.481,
+        "directionalWinRate": 0.481,
+        "longWinRate": 0.481,
+        "avgReturn": 0.0224,
+        "avgForwardReturn": 0.0224,
+        "medianReturn": -0.0037,
+        "medianForwardReturn": -0.0037,
+        "stopRate": 0.434,
+        "targetHitRate": 0.372
+      },
+      "FAILED_BREAKDOWN:BUY_ZONE": {
+        "sampleCount": 61,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.607,
+        "directionalWinRate": 0.607,
+        "longWinRate": 0.607,
+        "avgReturn": 0.0097,
+        "avgForwardReturn": 0.0097,
+        "medianReturn": 0.0259,
+        "medianForwardReturn": 0.0259,
+        "stopRate": 0.361,
+        "targetHitRate": 0.377
       },
       "FALLING_CHANNEL:AVOID": {
         "sampleCount": 39,
@@ -3954,18 +3876,83 @@
         "stopRate": 0.436,
         "targetHitRate": 0.282
       },
-      "SYMMETRICAL_TRIANGLE:BLOCKED": {
-        "sampleCount": 277,
+      "V_REVERSAL:BUY_ZONE": {
+        "sampleCount": 9,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.222,
+        "directionalWinRate": 0.222,
+        "longWinRate": 0.222,
+        "avgReturn": -0.0672,
+        "avgForwardReturn": -0.0672,
+        "medianReturn": -0.017,
+        "medianForwardReturn": -0.017,
+        "stopRate": 0.444,
+        "targetHitRate": 0.0
+      },
+      "SYMMETRICAL_TRIANGLE:WATCH": {
+        "sampleCount": 210,
+        "expectedDirection": "NEUTRAL",
+        "winRate": 0.152,
+        "directionalWinRate": 0.152,
+        "longWinRate": 0.505,
+        "avgReturn": -0.112,
+        "avgForwardReturn": 0.0189,
+        "medianReturn": -0.0873,
+        "medianForwardReturn": 0.0024,
+        "stopRate": 0.714,
+        "targetHitRate": 0.152
+      },
+      "FAILED_BREAKOUT:BLOCKED": {
+        "sampleCount": 136,
         "expectedDirection": "BEARISH",
-        "winRate": 0.505,
-        "directionalWinRate": 0.505,
-        "longWinRate": 0.455,
-        "avgReturn": 0.0168,
-        "avgForwardReturn": -0.0023,
-        "medianReturn": 0.0026,
-        "medianForwardReturn": -0.0088,
-        "stopRate": 0.422,
-        "targetHitRate": 0.383
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.493,
+        "avgReturn": -0.0079,
+        "avgForwardReturn": 0.0079,
+        "medianReturn": 0.0024,
+        "medianForwardReturn": -0.0024,
+        "stopRate": 0.426,
+        "targetHitRate": 0.368
+      },
+      "BEAR_FLAG:RISK_WATCH": {
+        "sampleCount": 301,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.515,
+        "directionalWinRate": 0.515,
+        "longWinRate": 0.485,
+        "avgReturn": -0.0238,
+        "avgForwardReturn": 0.0238,
+        "medianReturn": 0.0061,
+        "medianForwardReturn": -0.0061,
+        "stopRate": 0.405,
+        "targetHitRate": 0.342
+      },
+      "HEAD_AND_SHOULDERS:BLOCKED": {
+        "sampleCount": 79,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.443,
+        "directionalWinRate": 0.443,
+        "longWinRate": 0.544,
+        "avgReturn": 0.0072,
+        "avgForwardReturn": -0.0072,
+        "medianReturn": -0.0086,
+        "medianForwardReturn": 0.0086,
+        "stopRate": 0.418,
+        "targetHitRate": 0.329
+      },
+      "HEAD_AND_SHOULDERS:AVOID": {
+        "sampleCount": 144,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.486,
+        "directionalWinRate": 0.486,
+        "longWinRate": 0.514,
+        "avgReturn": -0.0049,
+        "avgForwardReturn": 0.0049,
+        "medianReturn": -0.0047,
+        "medianForwardReturn": 0.0047,
+        "stopRate": 0.396,
+        "targetHitRate": 0.354
       },
       "RECTANGLE_RANGE:AVOID": {
         "sampleCount": 90,
@@ -3980,31 +3967,18 @@
         "stopRate": 0.389,
         "targetHitRate": 0.278
       },
-      "BULL_PENNANT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 43,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.628,
-        "directionalWinRate": 0.628,
-        "longWinRate": 0.628,
-        "avgReturn": 0.0678,
-        "avgForwardReturn": 0.0678,
-        "medianReturn": 0.0311,
-        "medianForwardReturn": 0.0311,
-        "stopRate": 0.302,
-        "targetHitRate": 0.465
-      },
-      "V_REVERSAL:BREAKOUT_CANDIDATE": {
-        "sampleCount": 20,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.45,
-        "directionalWinRate": 0.45,
-        "longWinRate": 0.45,
-        "avgReturn": -0.0102,
-        "avgForwardReturn": -0.0102,
-        "medianReturn": 0.0,
-        "medianForwardReturn": 0.0,
-        "stopRate": 0.45,
-        "targetHitRate": 0.4
+      "SYMMETRICAL_TRIANGLE:BLOCKED": {
+        "sampleCount": 277,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.505,
+        "directionalWinRate": 0.505,
+        "longWinRate": 0.455,
+        "avgReturn": 0.0168,
+        "avgForwardReturn": -0.0023,
+        "medianReturn": 0.0026,
+        "medianForwardReturn": -0.0088,
+        "stopRate": 0.422,
+        "targetHitRate": 0.383
       },
       "RECTANGLE_RANGE:BLOCKED": {
         "sampleCount": 13,
@@ -4019,6 +3993,32 @@
         "stopRate": 0.0,
         "targetHitRate": 0.462
       },
+      "V_REVERSAL:BREAKOUT_CANDIDATE": {
+        "sampleCount": 20,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.45,
+        "directionalWinRate": 0.45,
+        "longWinRate": 0.45,
+        "avgReturn": -0.0102,
+        "avgForwardReturn": -0.0102,
+        "medianReturn": 0.0,
+        "medianForwardReturn": 0.0,
+        "stopRate": 0.45,
+        "targetHitRate": 0.4
+      },
+      "BULL_PENNANT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 43,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.628,
+        "directionalWinRate": 0.628,
+        "longWinRate": 0.628,
+        "avgReturn": 0.0678,
+        "avgForwardReturn": 0.0678,
+        "medianReturn": 0.0311,
+        "medianForwardReturn": 0.0311,
+        "stopRate": 0.302,
+        "targetHitRate": 0.465
+      },
       "ASCENDING_TRIANGLE:WATCH": {
         "sampleCount": 202,
         "expectedDirection": "BULLISH",
@@ -4031,19 +4031,6 @@
         "medianForwardReturn": 0.0037,
         "stopRate": 0.426,
         "targetHitRate": 0.401
-      },
-      "SYMMETRICAL_TRIANGLE:AVOID": {
-        "sampleCount": 251,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.542,
-        "directionalWinRate": 0.542,
-        "longWinRate": 0.45,
-        "avgReturn": -0.0092,
-        "avgForwardReturn": 0.0092,
-        "medianReturn": 0.012,
-        "medianForwardReturn": -0.012,
-        "stopRate": 0.39,
-        "targetHitRate": 0.378
       },
       "BULL_FLAG:BREAKOUT_CANDIDATE": {
         "sampleCount": 73,
@@ -4058,6 +4045,19 @@
         "stopRate": 0.37,
         "targetHitRate": 0.329
       },
+      "SYMMETRICAL_TRIANGLE:AVOID": {
+        "sampleCount": 251,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.542,
+        "directionalWinRate": 0.542,
+        "longWinRate": 0.45,
+        "avgReturn": -0.0092,
+        "avgForwardReturn": 0.0092,
+        "medianReturn": 0.012,
+        "medianForwardReturn": -0.012,
+        "stopRate": 0.39,
+        "targetHitRate": 0.378
+      },
       "BULL_PENNANT:BLOCKED": {
         "sampleCount": 34,
         "expectedDirection": "BULLISH",
@@ -4071,44 +4071,18 @@
         "stopRate": 0.353,
         "targetHitRate": 0.324
       },
-      "BEAR_FLAG:AVOID": {
-        "sampleCount": 86,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.488,
-        "directionalWinRate": 0.488,
-        "longWinRate": 0.5,
-        "avgReturn": -0.0132,
-        "avgForwardReturn": 0.0132,
-        "medianReturn": -0.0014,
-        "medianForwardReturn": 0.0014,
-        "stopRate": 0.453,
-        "targetHitRate": 0.326
-      },
-      "BEAR_PENNANT:RISK_WATCH": {
-        "sampleCount": 6,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.5,
-        "avgReturn": 0.0072,
-        "avgForwardReturn": -0.0072,
-        "medianReturn": 0.0036,
-        "medianForwardReturn": -0.0036,
-        "stopRate": 0.333,
-        "targetHitRate": 0.333
-      },
-      "INVERSE_HEAD_AND_SHOULDERS:BLOCKED": {
-        "sampleCount": 45,
+      "SYMMETRICAL_TRIANGLE:BUY_ZONE": {
+        "sampleCount": 61,
         "expectedDirection": "BULLISH",
-        "winRate": 0.444,
-        "directionalWinRate": 0.444,
-        "longWinRate": 0.444,
-        "avgReturn": 0.0086,
-        "avgForwardReturn": 0.0086,
-        "medianReturn": -0.0203,
-        "medianForwardReturn": -0.0203,
-        "stopRate": 0.511,
-        "targetHitRate": 0.267
+        "winRate": 0.59,
+        "directionalWinRate": 0.59,
+        "longWinRate": 0.59,
+        "avgReturn": 0.0306,
+        "avgForwardReturn": 0.0306,
+        "medianReturn": 0.0148,
+        "medianForwardReturn": 0.0148,
+        "stopRate": 0.41,
+        "targetHitRate": 0.344
       },
       "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
         "sampleCount": 129,
@@ -4123,18 +4097,44 @@
         "stopRate": 0.38,
         "targetHitRate": 0.419
       },
-      "SYMMETRICAL_TRIANGLE:BUY_ZONE": {
-        "sampleCount": 61,
+      "INVERSE_HEAD_AND_SHOULDERS:BLOCKED": {
+        "sampleCount": 45,
         "expectedDirection": "BULLISH",
-        "winRate": 0.59,
-        "directionalWinRate": 0.59,
-        "longWinRate": 0.59,
-        "avgReturn": 0.0306,
-        "avgForwardReturn": 0.0306,
-        "medianReturn": 0.0148,
-        "medianForwardReturn": 0.0148,
-        "stopRate": 0.41,
-        "targetHitRate": 0.344
+        "winRate": 0.444,
+        "directionalWinRate": 0.444,
+        "longWinRate": 0.444,
+        "avgReturn": 0.0086,
+        "avgForwardReturn": 0.0086,
+        "medianReturn": -0.0203,
+        "medianForwardReturn": -0.0203,
+        "stopRate": 0.511,
+        "targetHitRate": 0.267
+      },
+      "BEAR_PENNANT:RISK_WATCH": {
+        "sampleCount": 6,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.5,
+        "avgReturn": 0.0072,
+        "avgForwardReturn": -0.0072,
+        "medianReturn": 0.0036,
+        "medianForwardReturn": -0.0036,
+        "stopRate": 0.333,
+        "targetHitRate": 0.333
+      },
+      "BEAR_FLAG:AVOID": {
+        "sampleCount": 86,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.488,
+        "directionalWinRate": 0.488,
+        "longWinRate": 0.5,
+        "avgReturn": -0.0132,
+        "avgForwardReturn": 0.0132,
+        "medianReturn": -0.0014,
+        "medianForwardReturn": 0.0014,
+        "stopRate": 0.453,
+        "targetHitRate": 0.326
       },
       "BULL_FLAG:BLOCKED": {
         "sampleCount": 46,
@@ -4307,6 +4307,32 @@
         "stopRate": 0.385,
         "targetHitRate": 0.538
       },
+      "RISING_WEDGE_BREAKDOWN:AVOID": {
+        "sampleCount": 25,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.72,
+        "directionalWinRate": 0.72,
+        "longWinRate": 0.28,
+        "avgReturn": 0.0889,
+        "avgForwardReturn": -0.0889,
+        "medianReturn": 0.101,
+        "medianForwardReturn": -0.101,
+        "stopRate": 0.28,
+        "targetHitRate": 0.64
+      },
+      "FAILED_BREAKDOWN:BREAKOUT_CANDIDATE": {
+        "sampleCount": 67,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.164,
+        "directionalWinRate": 0.164,
+        "longWinRate": 0.164,
+        "avgReturn": -0.1323,
+        "avgForwardReturn": -0.1323,
+        "medianReturn": -0.135,
+        "medianForwardReturn": -0.135,
+        "stopRate": 0.806,
+        "targetHitRate": 0.104
+      },
       "RISING_CHANNEL:BUY_ZONE": {
         "sampleCount": 60,
         "expectedDirection": "BULLISH",
@@ -4319,58 +4345,6 @@
         "medianForwardReturn": -0.048,
         "stopRate": 0.583,
         "targetHitRate": 0.217
-      },
-      "ASCENDING_TRIANGLE:BLOCKED": {
-        "sampleCount": 5,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.4,
-        "directionalWinRate": 0.4,
-        "longWinRate": 0.4,
-        "avgReturn": 0.0109,
-        "avgForwardReturn": 0.0109,
-        "medianReturn": -0.0196,
-        "medianForwardReturn": -0.0196,
-        "stopRate": 0.4,
-        "targetHitRate": 0.4
-      },
-      "OVEREXTENDED_BREAKOUT:RISK_WATCH": {
-        "sampleCount": 12,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.25,
-        "directionalWinRate": 0.25,
-        "longWinRate": 0.25,
-        "avgReturn": -0.067,
-        "avgForwardReturn": -0.067,
-        "medianReturn": -0.107,
-        "medianForwardReturn": -0.107,
-        "stopRate": 0.583,
-        "targetHitRate": 0.25
-      },
-      "SYMMETRICAL_TRIANGLE:BREAKOUT_CANDIDATE": {
-        "sampleCount": 17,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.176,
-        "directionalWinRate": 0.176,
-        "longWinRate": 0.176,
-        "avgReturn": -0.0402,
-        "avgForwardReturn": -0.0402,
-        "medianReturn": -0.1139,
-        "medianForwardReturn": -0.1139,
-        "stopRate": 0.824,
-        "targetHitRate": 0.176
-      },
-      "RISING_CHANNEL:BLOCKED": {
-        "sampleCount": 28,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.179,
-        "directionalWinRate": 0.179,
-        "longWinRate": 0.179,
-        "avgReturn": -0.0495,
-        "avgForwardReturn": -0.0495,
-        "medianReturn": -0.0715,
-        "medianForwardReturn": -0.0715,
-        "stopRate": 0.75,
-        "targetHitRate": 0.143
       },
       "RESISTANCE_FLIP_SUPPORT:BREAKOUT_CANDIDATE": {
         "sampleCount": 26,
@@ -4385,83 +4359,18 @@
         "stopRate": 0.538,
         "targetHitRate": 0.308
       },
-      "DOUBLE_BOTTOM:BREAKOUT_CANDIDATE": {
-        "sampleCount": 92,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.315,
-        "directionalWinRate": 0.315,
-        "longWinRate": 0.315,
-        "avgReturn": -0.0046,
-        "avgForwardReturn": -0.0046,
-        "medianReturn": -0.0635,
-        "medianForwardReturn": -0.0635,
-        "stopRate": 0.62,
-        "targetHitRate": 0.272
-      },
-      "CUP_AND_HANDLE:BREAKOUT_CANDIDATE": {
-        "sampleCount": 1,
-        "expectedDirection": "BULLISH",
-        "winRate": 1.0,
-        "directionalWinRate": 1.0,
-        "longWinRate": 1.0,
-        "avgReturn": 0.058,
-        "avgForwardReturn": 0.058,
-        "medianReturn": 0.058,
-        "medianForwardReturn": 0.058,
-        "stopRate": 0.0,
-        "targetHitRate": 1.0
-      },
-      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 20,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.25,
-        "directionalWinRate": 0.25,
-        "longWinRate": 0.25,
-        "avgReturn": -0.0922,
-        "avgForwardReturn": -0.0922,
-        "medianReturn": -0.1348,
-        "medianForwardReturn": -0.1348,
-        "stopRate": 0.7,
-        "targetHitRate": 0.1
-      },
-      "SYMMETRICAL_TRIANGLE:AVOID": {
-        "sampleCount": 9,
+      "FAILED_BREAKOUT:AVOID": {
+        "sampleCount": 54,
         "expectedDirection": "BEARISH",
-        "winRate": 0.889,
-        "directionalWinRate": 0.889,
-        "longWinRate": 0.111,
-        "avgReturn": 0.0802,
-        "avgForwardReturn": -0.0802,
-        "medianReturn": 0.0873,
-        "medianForwardReturn": -0.0873,
-        "stopRate": 0.111,
-        "targetHitRate": 0.889
-      },
-      "BULL_PENNANT:BLOCKED": {
-        "sampleCount": 1,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.0,
-        "directionalWinRate": 0.0,
-        "longWinRate": 0.0,
-        "avgReturn": 0.0,
-        "avgForwardReturn": 0.0,
-        "medianReturn": 0.0,
-        "medianForwardReturn": 0.0,
-        "stopRate": 0.0,
-        "targetHitRate": 0.0
-      },
-      "RISING_CHANNEL:WATCH": {
-        "sampleCount": 91,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.418,
-        "directionalWinRate": 0.418,
-        "longWinRate": 0.418,
-        "avgReturn": 0.0314,
-        "avgForwardReturn": 0.0314,
-        "medianReturn": -0.0281,
-        "medianForwardReturn": -0.0281,
-        "stopRate": 0.527,
-        "targetHitRate": 0.363
+        "winRate": 0.778,
+        "directionalWinRate": 0.778,
+        "longWinRate": 0.222,
+        "avgReturn": 0.1009,
+        "avgForwardReturn": -0.1009,
+        "medianReturn": 0.0721,
+        "medianForwardReturn": -0.0721,
+        "stopRate": 0.167,
+        "targetHitRate": 0.685
       },
       "DOUBLE_TOP:AVOID": {
         "sampleCount": 60,
@@ -4476,96 +4385,18 @@
         "stopRate": 0.2,
         "targetHitRate": 0.633
       },
-      "RISING_WEDGE_BREAKDOWN:AVOID": {
-        "sampleCount": 25,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.72,
-        "directionalWinRate": 0.72,
-        "longWinRate": 0.28,
-        "avgReturn": 0.0889,
-        "avgForwardReturn": -0.0889,
-        "medianReturn": 0.101,
-        "medianForwardReturn": -0.101,
-        "stopRate": 0.28,
-        "targetHitRate": 0.64
-      },
-      "DOUBLE_TOP:RISK_WATCH": {
-        "sampleCount": 36,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.694,
-        "directionalWinRate": 0.694,
-        "longWinRate": 0.306,
-        "avgReturn": 0.0558,
-        "avgForwardReturn": -0.0558,
-        "medianReturn": 0.0467,
-        "medianForwardReturn": -0.0467,
-        "stopRate": 0.222,
-        "targetHitRate": 0.556
-      },
-      "DOUBLE_BOTTOM:BUY_ZONE": {
-        "sampleCount": 11,
+      "DOUBLE_BOTTOM:BREAKOUT_CANDIDATE": {
+        "sampleCount": 92,
         "expectedDirection": "BULLISH",
-        "winRate": 0.364,
-        "directionalWinRate": 0.364,
-        "longWinRate": 0.364,
-        "avgReturn": -0.0517,
-        "avgForwardReturn": -0.0517,
-        "medianReturn": -0.0777,
-        "medianForwardReturn": -0.0777,
-        "stopRate": 0.636,
-        "targetHitRate": 0.273
-      },
-      "HEAD_AND_SHOULDERS:BLOCKED": {
-        "sampleCount": 4,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.75,
-        "directionalWinRate": 0.75,
-        "longWinRate": 0.25,
-        "avgReturn": 0.0089,
-        "avgForwardReturn": -0.0089,
-        "medianReturn": 0.0111,
-        "medianForwardReturn": -0.0111,
-        "stopRate": 0.0,
-        "targetHitRate": 0.0
-      },
-      "FAILED_BREAKOUT:AVOID": {
-        "sampleCount": 54,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.778,
-        "directionalWinRate": 0.778,
-        "longWinRate": 0.222,
-        "avgReturn": 0.1009,
-        "avgForwardReturn": -0.1009,
-        "medianReturn": 0.0721,
-        "medianForwardReturn": -0.0721,
-        "stopRate": 0.167,
-        "targetHitRate": 0.685
-      },
-      "DESCENDING_TRIANGLE:RISK_WATCH": {
-        "sampleCount": 15,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.733,
-        "directionalWinRate": 0.733,
-        "longWinRate": 0.267,
-        "avgReturn": 0.0311,
-        "avgForwardReturn": -0.0311,
-        "medianReturn": 0.0595,
-        "medianForwardReturn": -0.0595,
-        "stopRate": 0.267,
-        "targetHitRate": 0.6
-      },
-      "RISING_WEDGE_BREAKDOWN:RISK_WATCH": {
-        "sampleCount": 9,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.889,
-        "directionalWinRate": 0.889,
-        "longWinRate": 0.111,
-        "avgReturn": 0.1384,
-        "avgForwardReturn": -0.1384,
-        "medianReturn": 0.1316,
-        "medianForwardReturn": -0.1316,
-        "stopRate": 0.111,
-        "targetHitRate": 0.889
+        "winRate": 0.315,
+        "directionalWinRate": 0.315,
+        "longWinRate": 0.315,
+        "avgReturn": -0.0046,
+        "avgForwardReturn": -0.0046,
+        "medianReturn": -0.0635,
+        "medianForwardReturn": -0.0635,
+        "stopRate": 0.62,
+        "targetHitRate": 0.272
       },
       "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE": {
         "sampleCount": 27,
@@ -4593,18 +4424,31 @@
         "stopRate": 0.627,
         "targetHitRate": 0.235
       },
-      "FAILED_BREAKDOWN:BREAKOUT_CANDIDATE": {
-        "sampleCount": 67,
+      "RISING_CHANNEL:WATCH": {
+        "sampleCount": 91,
         "expectedDirection": "BULLISH",
-        "winRate": 0.164,
-        "directionalWinRate": 0.164,
-        "longWinRate": 0.164,
-        "avgReturn": -0.1323,
-        "avgForwardReturn": -0.1323,
-        "medianReturn": -0.135,
-        "medianForwardReturn": -0.135,
-        "stopRate": 0.806,
-        "targetHitRate": 0.104
+        "winRate": 0.418,
+        "directionalWinRate": 0.418,
+        "longWinRate": 0.418,
+        "avgReturn": 0.0314,
+        "avgForwardReturn": 0.0314,
+        "medianReturn": -0.0281,
+        "medianForwardReturn": -0.0281,
+        "stopRate": 0.527,
+        "targetHitRate": 0.363
+      },
+      "SYMMETRICAL_TRIANGLE:AVOID": {
+        "sampleCount": 9,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.889,
+        "directionalWinRate": 0.889,
+        "longWinRate": 0.111,
+        "avgReturn": 0.0802,
+        "avgForwardReturn": -0.0802,
+        "medianReturn": 0.0873,
+        "medianForwardReturn": -0.0873,
+        "stopRate": 0.111,
+        "targetHitRate": 0.889
       },
       "ASCENDING_TRIANGLE:BREAKOUT_CANDIDATE": {
         "sampleCount": 22,
@@ -4619,6 +4463,45 @@
         "stopRate": 0.545,
         "targetHitRate": 0.273
       },
+      "DOUBLE_TOP:RISK_WATCH": {
+        "sampleCount": 36,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.694,
+        "directionalWinRate": 0.694,
+        "longWinRate": 0.306,
+        "avgReturn": 0.0558,
+        "avgForwardReturn": -0.0558,
+        "medianReturn": 0.0467,
+        "medianForwardReturn": -0.0467,
+        "stopRate": 0.222,
+        "targetHitRate": 0.556
+      },
+      "DESCENDING_TRIANGLE:RISK_WATCH": {
+        "sampleCount": 15,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.733,
+        "directionalWinRate": 0.733,
+        "longWinRate": 0.267,
+        "avgReturn": 0.0311,
+        "avgForwardReturn": -0.0311,
+        "medianReturn": 0.0595,
+        "medianForwardReturn": -0.0595,
+        "stopRate": 0.267,
+        "targetHitRate": 0.6
+      },
+      "RISING_CHANNEL:BLOCKED": {
+        "sampleCount": 28,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.179,
+        "directionalWinRate": 0.179,
+        "longWinRate": 0.179,
+        "avgReturn": -0.0495,
+        "avgForwardReturn": -0.0495,
+        "medianReturn": -0.0715,
+        "medianForwardReturn": -0.0715,
+        "stopRate": 0.75,
+        "targetHitRate": 0.143
+      },
       "SYMMETRICAL_TRIANGLE:BLOCKED": {
         "sampleCount": 10,
         "expectedDirection": "BEARISH",
@@ -4632,43 +4515,147 @@
         "stopRate": 0.6,
         "targetHitRate": 0.3
       },
-      "BULL_FLAG:WATCH": {
+      "RISING_WEDGE_BREAKDOWN:RISK_WATCH": {
         "sampleCount": 9,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.667,
-        "directionalWinRate": 0.667,
-        "longWinRate": 0.667,
-        "avgReturn": 0.0181,
-        "avgForwardReturn": 0.0181,
-        "medianReturn": 0.0258,
-        "medianForwardReturn": 0.0258,
-        "stopRate": 0.333,
-        "targetHitRate": 0.444
-      },
-      "RISING_WEDGE_BREAKDOWN:BLOCKED": {
-        "sampleCount": 6,
         "expectedDirection": "BEARISH",
-        "winRate": 0.5,
-        "directionalWinRate": 0.5,
-        "longWinRate": 0.5,
-        "avgReturn": -0.0849,
-        "avgForwardReturn": 0.0849,
-        "medianReturn": -0.0279,
-        "medianForwardReturn": 0.0279,
-        "stopRate": 0.5,
-        "targetHitRate": 0.5
+        "winRate": 0.889,
+        "directionalWinRate": 0.889,
+        "longWinRate": 0.111,
+        "avgReturn": 0.1384,
+        "avgForwardReturn": -0.1384,
+        "medianReturn": 0.1316,
+        "medianForwardReturn": -0.1316,
+        "stopRate": 0.111,
+        "targetHitRate": 0.889
       },
-      "FALLING_WEDGE_BREAKOUT:BLOCKED": {
-        "sampleCount": 4,
+      "CUP_AND_HANDLE:BREAKOUT_CANDIDATE": {
+        "sampleCount": 1,
+        "expectedDirection": "BULLISH",
+        "winRate": 1.0,
+        "directionalWinRate": 1.0,
+        "longWinRate": 1.0,
+        "avgReturn": 0.058,
+        "avgForwardReturn": 0.058,
+        "medianReturn": 0.058,
+        "medianForwardReturn": 0.058,
+        "stopRate": 0.0,
+        "targetHitRate": 1.0
+      },
+      "OVEREXTENDED_BREAKOUT:RISK_WATCH": {
+        "sampleCount": 12,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.25,
+        "directionalWinRate": 0.25,
+        "longWinRate": 0.25,
+        "avgReturn": -0.067,
+        "avgForwardReturn": -0.067,
+        "medianReturn": -0.107,
+        "medianForwardReturn": -0.107,
+        "stopRate": 0.583,
+        "targetHitRate": 0.25
+      },
+      "SYMMETRICAL_TRIANGLE:BREAKOUT_CANDIDATE": {
+        "sampleCount": 17,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.176,
+        "directionalWinRate": 0.176,
+        "longWinRate": 0.176,
+        "avgReturn": -0.0402,
+        "avgForwardReturn": -0.0402,
+        "medianReturn": -0.1139,
+        "medianForwardReturn": -0.1139,
+        "stopRate": 0.824,
+        "targetHitRate": 0.176
+      },
+      "BULL_PENNANT:BLOCKED": {
+        "sampleCount": 1,
         "expectedDirection": "BULLISH",
         "winRate": 0.0,
         "directionalWinRate": 0.0,
         "longWinRate": 0.0,
-        "avgReturn": -0.135,
-        "avgForwardReturn": -0.135,
-        "medianReturn": -0.1354,
-        "medianForwardReturn": -0.1354,
-        "stopRate": 0.75,
+        "avgReturn": 0.0,
+        "avgForwardReturn": 0.0,
+        "medianReturn": 0.0,
+        "medianForwardReturn": 0.0,
+        "stopRate": 0.0,
+        "targetHitRate": 0.0
+      },
+      "DOUBLE_BOTTOM:BUY_ZONE": {
+        "sampleCount": 11,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.364,
+        "directionalWinRate": 0.364,
+        "longWinRate": 0.364,
+        "avgReturn": -0.0517,
+        "avgForwardReturn": -0.0517,
+        "medianReturn": -0.0777,
+        "medianForwardReturn": -0.0777,
+        "stopRate": 0.636,
+        "targetHitRate": 0.273
+      },
+      "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 20,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.25,
+        "directionalWinRate": 0.25,
+        "longWinRate": 0.25,
+        "avgReturn": -0.0922,
+        "avgForwardReturn": -0.0922,
+        "medianReturn": -0.1348,
+        "medianForwardReturn": -0.1348,
+        "stopRate": 0.7,
+        "targetHitRate": 0.1
+      },
+      "HEAD_AND_SHOULDERS:BLOCKED": {
+        "sampleCount": 4,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.75,
+        "directionalWinRate": 0.75,
+        "longWinRate": 0.25,
+        "avgReturn": 0.0089,
+        "avgForwardReturn": -0.0089,
+        "medianReturn": 0.0111,
+        "medianForwardReturn": -0.0111,
+        "stopRate": 0.0,
+        "targetHitRate": 0.0
+      },
+      "ASCENDING_TRIANGLE:BLOCKED": {
+        "sampleCount": 5,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.4,
+        "directionalWinRate": 0.4,
+        "longWinRate": 0.4,
+        "avgReturn": 0.0109,
+        "avgForwardReturn": 0.0109,
+        "medianReturn": -0.0196,
+        "medianForwardReturn": -0.0196,
+        "stopRate": 0.4,
+        "targetHitRate": 0.4
+      },
+      "BULL_PENNANT:BREAKOUT_CANDIDATE": {
+        "sampleCount": 1,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.0,
+        "directionalWinRate": 0.0,
+        "longWinRate": 0.0,
+        "avgReturn": -0.2233,
+        "avgForwardReturn": -0.2233,
+        "medianReturn": -0.2233,
+        "medianForwardReturn": -0.2233,
+        "stopRate": 1.0,
+        "targetHitRate": 0.0
+      },
+      "BEAR_PENNANT:BLOCKED": {
+        "sampleCount": 1,
+        "expectedDirection": "BEARISH",
+        "winRate": 1.0,
+        "directionalWinRate": 1.0,
+        "longWinRate": 0.0,
+        "avgReturn": 0.0025,
+        "avgForwardReturn": -0.0025,
+        "medianReturn": 0.0025,
+        "medianForwardReturn": -0.0025,
+        "stopRate": 0.0,
         "targetHitRate": 0.0
       },
       "OVEREXTENDED_BREAKOUT:AVOID": {
@@ -4697,70 +4684,31 @@
         "stopRate": 0.5,
         "targetHitRate": 0.25
       },
-      "RECTANGLE_RANGE:WATCH": {
-        "sampleCount": 13,
-        "expectedDirection": "NEUTRAL",
-        "winRate": 0.077,
-        "directionalWinRate": 0.077,
-        "longWinRate": 0.308,
-        "avgReturn": -0.1651,
-        "avgForwardReturn": -0.0184,
-        "medianReturn": -0.1069,
-        "medianForwardReturn": -0.1033,
-        "stopRate": 0.846,
-        "targetHitRate": 0.077
-      },
-      "SUPPORT_FLIP_RESISTANCE:AVOID": {
-        "sampleCount": 14,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.429,
-        "directionalWinRate": 0.429,
-        "longWinRate": 0.571,
-        "avgReturn": -0.0228,
-        "avgForwardReturn": 0.0228,
-        "medianReturn": -0.0116,
-        "medianForwardReturn": 0.0116,
-        "stopRate": 0.357,
-        "targetHitRate": 0.286
-      },
-      "RESISTANCE_FLIP_SUPPORT:BUY_ZONE": {
-        "sampleCount": 22,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.318,
-        "directionalWinRate": 0.318,
-        "longWinRate": 0.318,
-        "avgReturn": -0.0888,
-        "avgForwardReturn": -0.0888,
-        "medianReturn": -0.0977,
-        "medianForwardReturn": -0.0977,
-        "stopRate": 0.682,
-        "targetHitRate": 0.091
-      },
-      "SUPPORT_FLIP_RESISTANCE:RISK_WATCH": {
+      "FALLING_WEDGE_BREAKOUT:BLOCKED": {
         "sampleCount": 4,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.75,
-        "directionalWinRate": 0.75,
-        "longWinRate": 0.25,
-        "avgReturn": 0.0438,
-        "avgForwardReturn": -0.0438,
-        "medianReturn": 0.0434,
-        "medianForwardReturn": -0.0434,
-        "stopRate": 0.25,
-        "targetHitRate": 0.5
+        "expectedDirection": "BULLISH",
+        "winRate": 0.0,
+        "directionalWinRate": 0.0,
+        "longWinRate": 0.0,
+        "avgReturn": -0.135,
+        "avgForwardReturn": -0.135,
+        "medianReturn": -0.1354,
+        "medianForwardReturn": -0.1354,
+        "stopRate": 0.75,
+        "targetHitRate": 0.0
       },
-      "HEAD_AND_SHOULDERS:RISK_WATCH": {
-        "sampleCount": 16,
+      "RISING_WEDGE_BREAKDOWN:BLOCKED": {
+        "sampleCount": 6,
         "expectedDirection": "BEARISH",
-        "winRate": 0.812,
-        "directionalWinRate": 0.812,
-        "longWinRate": 0.188,
-        "avgReturn": 0.0776,
-        "avgForwardReturn": -0.0776,
-        "medianReturn": 0.0689,
-        "medianForwardReturn": -0.0689,
-        "stopRate": 0.125,
-        "targetHitRate": 0.75
+        "winRate": 0.5,
+        "directionalWinRate": 0.5,
+        "longWinRate": 0.5,
+        "avgReturn": -0.0849,
+        "avgForwardReturn": 0.0849,
+        "medianReturn": -0.0279,
+        "medianForwardReturn": 0.0279,
+        "stopRate": 0.5,
+        "targetHitRate": 0.5
       },
       "FALLING_WEDGE_BREAKOUT:WATCH": {
         "sampleCount": 19,
@@ -4775,6 +4723,45 @@
         "stopRate": 0.684,
         "targetHitRate": 0.211
       },
+      "BULL_FLAG:WATCH": {
+        "sampleCount": 9,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.667,
+        "directionalWinRate": 0.667,
+        "longWinRate": 0.667,
+        "avgReturn": 0.0181,
+        "avgForwardReturn": 0.0181,
+        "medianReturn": 0.0258,
+        "medianForwardReturn": 0.0258,
+        "stopRate": 0.333,
+        "targetHitRate": 0.444
+      },
+      "HEAD_AND_SHOULDERS:RISK_WATCH": {
+        "sampleCount": 16,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.812,
+        "directionalWinRate": 0.812,
+        "longWinRate": 0.188,
+        "avgReturn": 0.0776,
+        "avgForwardReturn": -0.0776,
+        "medianReturn": 0.0689,
+        "medianForwardReturn": -0.0689,
+        "stopRate": 0.125,
+        "targetHitRate": 0.75
+      },
+      "SUPPORT_FLIP_RESISTANCE:RISK_WATCH": {
+        "sampleCount": 4,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.75,
+        "directionalWinRate": 0.75,
+        "longWinRate": 0.25,
+        "avgReturn": 0.0438,
+        "avgForwardReturn": -0.0438,
+        "medianReturn": 0.0434,
+        "medianForwardReturn": -0.0434,
+        "stopRate": 0.25,
+        "targetHitRate": 0.5
+      },
       "RANGE_DRIFT:WATCH": {
         "sampleCount": 73,
         "expectedDirection": "NEUTRAL",
@@ -4788,44 +4775,18 @@
         "stopRate": 0.918,
         "targetHitRate": 0.041
       },
-      "DOUBLE_TOP:BLOCKED": {
-        "sampleCount": 21,
+      "SUPPORT_FLIP_RESISTANCE:AVOID": {
+        "sampleCount": 14,
         "expectedDirection": "BEARISH",
-        "winRate": 0.81,
-        "directionalWinRate": 0.81,
-        "longWinRate": 0.19,
-        "avgReturn": 0.0727,
-        "avgForwardReturn": -0.0727,
-        "medianReturn": 0.0516,
-        "medianForwardReturn": -0.0516,
-        "stopRate": 0.095,
-        "targetHitRate": 0.571
-      },
-      "BULL_PENNANT:BREAKOUT_CANDIDATE": {
-        "sampleCount": 1,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.0,
-        "directionalWinRate": 0.0,
-        "longWinRate": 0.0,
-        "avgReturn": -0.2233,
-        "avgForwardReturn": -0.2233,
-        "medianReturn": -0.2233,
-        "medianForwardReturn": -0.2233,
-        "stopRate": 1.0,
-        "targetHitRate": 0.0
-      },
-      "DISTRIBUTION_WATCH:RISK_WATCH": {
-        "sampleCount": 3,
-        "expectedDirection": "BEARISH",
-        "winRate": 1.0,
-        "directionalWinRate": 1.0,
-        "longWinRate": 0.0,
-        "avgReturn": 0.1799,
-        "avgForwardReturn": -0.1799,
-        "medianReturn": 0.0767,
-        "medianForwardReturn": -0.0767,
-        "stopRate": 0.0,
-        "targetHitRate": 1.0
+        "winRate": 0.429,
+        "directionalWinRate": 0.429,
+        "longWinRate": 0.571,
+        "avgReturn": -0.0228,
+        "avgForwardReturn": 0.0228,
+        "medianReturn": -0.0116,
+        "medianForwardReturn": 0.0116,
+        "stopRate": 0.357,
+        "targetHitRate": 0.286
       },
       "FALLING_CHANNEL:RISK_WATCH": {
         "sampleCount": 16,
@@ -4840,6 +4801,32 @@
         "stopRate": 0.125,
         "targetHitRate": 0.875
       },
+      "DISTRIBUTION_WATCH:RISK_WATCH": {
+        "sampleCount": 3,
+        "expectedDirection": "BEARISH",
+        "winRate": 1.0,
+        "directionalWinRate": 1.0,
+        "longWinRate": 0.0,
+        "avgReturn": 0.1799,
+        "avgForwardReturn": -0.1799,
+        "medianReturn": 0.0767,
+        "medianForwardReturn": -0.0767,
+        "stopRate": 0.0,
+        "targetHitRate": 1.0
+      },
+      "RESISTANCE_FLIP_SUPPORT:BUY_ZONE": {
+        "sampleCount": 22,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.318,
+        "directionalWinRate": 0.318,
+        "longWinRate": 0.318,
+        "avgReturn": -0.0888,
+        "avgForwardReturn": -0.0888,
+        "medianReturn": -0.0977,
+        "medianForwardReturn": -0.0977,
+        "stopRate": 0.682,
+        "targetHitRate": 0.091
+      },
       "RECTANGLE_RANGE:BUY_ZONE": {
         "sampleCount": 2,
         "expectedDirection": "BULLISH",
@@ -4853,31 +4840,31 @@
         "stopRate": 1.0,
         "targetHitRate": 0.0
       },
-      "BEAR_PENNANT:BLOCKED": {
-        "sampleCount": 1,
+      "DOUBLE_TOP:BLOCKED": {
+        "sampleCount": 21,
         "expectedDirection": "BEARISH",
-        "winRate": 1.0,
-        "directionalWinRate": 1.0,
-        "longWinRate": 0.0,
-        "avgReturn": 0.0025,
-        "avgForwardReturn": -0.0025,
-        "medianReturn": 0.0025,
-        "medianForwardReturn": -0.0025,
-        "stopRate": 0.0,
-        "targetHitRate": 0.0
+        "winRate": 0.81,
+        "directionalWinRate": 0.81,
+        "longWinRate": 0.19,
+        "avgReturn": 0.0727,
+        "avgForwardReturn": -0.0727,
+        "medianReturn": 0.0516,
+        "medianForwardReturn": -0.0516,
+        "stopRate": 0.095,
+        "targetHitRate": 0.571
       },
-      "FAILED_BREAKOUT:BLOCKED": {
-        "sampleCount": 18,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.833,
-        "directionalWinRate": 0.833,
-        "longWinRate": 0.167,
-        "avgReturn": 0.1133,
-        "avgForwardReturn": -0.1133,
-        "medianReturn": 0.1392,
-        "medianForwardReturn": -0.1392,
-        "stopRate": 0.167,
-        "targetHitRate": 0.667
+      "RECTANGLE_RANGE:WATCH": {
+        "sampleCount": 13,
+        "expectedDirection": "NEUTRAL",
+        "winRate": 0.077,
+        "directionalWinRate": 0.077,
+        "longWinRate": 0.308,
+        "avgReturn": -0.1651,
+        "avgForwardReturn": -0.0184,
+        "medianReturn": -0.1069,
+        "medianForwardReturn": -0.1033,
+        "stopRate": 0.846,
+        "targetHitRate": 0.077
       },
       "INVERSE_HEAD_AND_SHOULDERS:WATCH": {
         "sampleCount": 3,
@@ -4892,31 +4879,18 @@
         "stopRate": 0.333,
         "targetHitRate": 0.667
       },
-      "ASCENDING_TRIANGLE:WATCH": {
-        "sampleCount": 4,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.0,
-        "directionalWinRate": 0.0,
-        "longWinRate": 0.0,
-        "avgReturn": -0.1329,
-        "avgForwardReturn": -0.1329,
-        "medianReturn": -0.1343,
-        "medianForwardReturn": -0.1343,
-        "stopRate": 1.0,
-        "targetHitRate": 0.0
-      },
-      "HEAD_AND_SHOULDERS:AVOID": {
-        "sampleCount": 12,
+      "FAILED_BREAKOUT:BLOCKED": {
+        "sampleCount": 18,
         "expectedDirection": "BEARISH",
-        "winRate": 0.667,
-        "directionalWinRate": 0.667,
-        "longWinRate": 0.333,
-        "avgReturn": 0.0383,
-        "avgForwardReturn": -0.0383,
-        "medianReturn": 0.0504,
-        "medianForwardReturn": -0.0504,
-        "stopRate": 0.333,
-        "targetHitRate": 0.5
+        "winRate": 0.833,
+        "directionalWinRate": 0.833,
+        "longWinRate": 0.167,
+        "avgReturn": 0.1133,
+        "avgForwardReturn": -0.1133,
+        "medianReturn": 0.1392,
+        "medianForwardReturn": -0.1392,
+        "stopRate": 0.167,
+        "targetHitRate": 0.667
       },
       "RECTANGLE_RANGE:AVOID": {
         "sampleCount": 5,
@@ -4931,29 +4905,29 @@
         "stopRate": 0.2,
         "targetHitRate": 0.2
       },
-      "ASCENDING_TRIANGLE:BUY_ZONE": {
-        "sampleCount": 3,
-        "expectedDirection": "BULLISH",
-        "winRate": 0.0,
-        "directionalWinRate": 0.0,
-        "longWinRate": 0.0,
-        "avgReturn": -0.1737,
-        "avgForwardReturn": -0.1737,
-        "medianReturn": -0.1968,
-        "medianForwardReturn": -0.1968,
-        "stopRate": 1.0,
-        "targetHitRate": 0.0
+      "HEAD_AND_SHOULDERS:AVOID": {
+        "sampleCount": 12,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.667,
+        "directionalWinRate": 0.667,
+        "longWinRate": 0.333,
+        "avgReturn": 0.0383,
+        "avgForwardReturn": -0.0383,
+        "medianReturn": 0.0504,
+        "medianForwardReturn": -0.0504,
+        "stopRate": 0.333,
+        "targetHitRate": 0.5
       },
-      "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
-        "sampleCount": 3,
+      "ASCENDING_TRIANGLE:WATCH": {
+        "sampleCount": 4,
         "expectedDirection": "BULLISH",
         "winRate": 0.0,
         "directionalWinRate": 0.0,
         "longWinRate": 0.0,
-        "avgReturn": -0.1598,
-        "avgForwardReturn": -0.1598,
-        "medianReturn": -0.2009,
-        "medianForwardReturn": -0.2009,
+        "avgReturn": -0.1329,
+        "avgForwardReturn": -0.1329,
+        "medianReturn": -0.1343,
+        "medianForwardReturn": -0.1343,
         "stopRate": 1.0,
         "targetHitRate": 0.0
       },
@@ -4970,16 +4944,29 @@
         "stopRate": 0.333,
         "targetHitRate": 0.333
       },
-      "SYMMETRICAL_TRIANGLE:WATCH": {
-        "sampleCount": 5,
-        "expectedDirection": "NEUTRAL",
+      "FALLING_WEDGE_BREAKOUT:BUY_ZONE": {
+        "sampleCount": 3,
+        "expectedDirection": "BULLISH",
         "winRate": 0.0,
         "directionalWinRate": 0.0,
         "longWinRate": 0.0,
-        "avgReturn": -0.184,
-        "avgForwardReturn": -0.184,
-        "medianReturn": -0.205,
-        "medianForwardReturn": -0.205,
+        "avgReturn": -0.1598,
+        "avgForwardReturn": -0.1598,
+        "medianReturn": -0.2009,
+        "medianForwardReturn": -0.2009,
+        "stopRate": 1.0,
+        "targetHitRate": 0.0
+      },
+      "ASCENDING_TRIANGLE:BUY_ZONE": {
+        "sampleCount": 3,
+        "expectedDirection": "BULLISH",
+        "winRate": 0.0,
+        "directionalWinRate": 0.0,
+        "longWinRate": 0.0,
+        "avgReturn": -0.1737,
+        "avgForwardReturn": -0.1737,
+        "medianReturn": -0.1968,
+        "medianForwardReturn": -0.1968,
         "stopRate": 1.0,
         "targetHitRate": 0.0
       },
@@ -4996,6 +4983,19 @@
         "stopRate": 1.0,
         "targetHitRate": 0.0
       },
+      "SYMMETRICAL_TRIANGLE:WATCH": {
+        "sampleCount": 5,
+        "expectedDirection": "NEUTRAL",
+        "winRate": 0.0,
+        "directionalWinRate": 0.0,
+        "longWinRate": 0.0,
+        "avgReturn": -0.184,
+        "avgForwardReturn": -0.184,
+        "medianReturn": -0.205,
+        "medianForwardReturn": -0.205,
+        "stopRate": 1.0,
+        "targetHitRate": 0.0
+      },
       "BULL_FLAG:BUY_ZONE": {
         "sampleCount": 1,
         "expectedDirection": "BULLISH",
@@ -5008,32 +5008,6 @@
         "medianForwardReturn": -0.2878,
         "stopRate": 1.0,
         "targetHitRate": 0.0
-      },
-      "DESCENDING_TRIANGLE:AVOID": {
-        "sampleCount": 6,
-        "expectedDirection": "BEARISH",
-        "winRate": 0.833,
-        "directionalWinRate": 0.833,
-        "longWinRate": 0.167,
-        "avgReturn": 0.1026,
-        "avgForwardReturn": -0.1026,
-        "medianReturn": 0.0852,
-        "medianForwardReturn": -0.0852,
-        "stopRate": 0.0,
-        "targetHitRate": 0.667
-      },
-      "DESCENDING_TRIANGLE:BLOCKED": {
-        "sampleCount": 2,
-        "expectedDirection": "BEARISH",
-        "winRate": 1.0,
-        "directionalWinRate": 1.0,
-        "longWinRate": 0.0,
-        "avgReturn": 0.0658,
-        "avgForwardReturn": -0.0658,
-        "medianReturn": 0.0658,
-        "medianForwardReturn": -0.0658,
-        "stopRate": 0.0,
-        "targetHitRate": 0.5
       },
       "SYMMETRICAL_TRIANGLE:BUY_ZONE": {
         "sampleCount": 1,
@@ -5048,18 +5022,44 @@
         "stopRate": 1.0,
         "targetHitRate": 0.0
       },
-      "DOUBLE_BOTTOM:BLOCKED": {
-        "sampleCount": 4,
+      "DESCENDING_TRIANGLE:BLOCKED": {
+        "sampleCount": 2,
+        "expectedDirection": "BEARISH",
+        "winRate": 1.0,
+        "directionalWinRate": 1.0,
+        "longWinRate": 0.0,
+        "avgReturn": 0.0658,
+        "avgForwardReturn": -0.0658,
+        "medianReturn": 0.0658,
+        "medianForwardReturn": -0.0658,
+        "stopRate": 0.0,
+        "targetHitRate": 0.5
+      },
+      "DESCENDING_TRIANGLE:AVOID": {
+        "sampleCount": 6,
+        "expectedDirection": "BEARISH",
+        "winRate": 0.833,
+        "directionalWinRate": 0.833,
+        "longWinRate": 0.167,
+        "avgReturn": 0.1026,
+        "avgForwardReturn": -0.1026,
+        "medianReturn": 0.0852,
+        "medianForwardReturn": -0.0852,
+        "stopRate": 0.0,
+        "targetHitRate": 0.667
+      },
+      "FAILED_BREAKDOWN:BUY_ZONE": {
+        "sampleCount": 8,
         "expectedDirection": "BULLISH",
-        "winRate": 0.75,
-        "directionalWinRate": 0.75,
-        "longWinRate": 0.75,
-        "avgReturn": 0.167,
-        "avgForwardReturn": 0.167,
-        "medianReturn": 0.0105,
-        "medianForwardReturn": 0.0105,
-        "stopRate": 0.25,
-        "targetHitRate": 0.25
+        "winRate": 0.375,
+        "directionalWinRate": 0.375,
+        "longWinRate": 0.375,
+        "avgReturn": -0.1492,
+        "avgForwardReturn": -0.1492,
+        "medianReturn": -0.1395,
+        "medianForwardReturn": -0.1395,
+        "stopRate": 0.625,
+        "targetHitRate": 0.125
       },
       "BEAR_FLAG:AVOID": {
         "sampleCount": 1,
@@ -5074,25 +5074,25 @@
         "stopRate": 0.0,
         "targetHitRate": 1.0
       },
-      "FAILED_BREAKDOWN:BUY_ZONE": {
-        "sampleCount": 8,
+      "DOUBLE_BOTTOM:BLOCKED": {
+        "sampleCount": 4,
         "expectedDirection": "BULLISH",
-        "winRate": 0.375,
-        "directionalWinRate": 0.375,
-        "longWinRate": 0.375,
-        "avgReturn": -0.1492,
-        "avgForwardReturn": -0.1492,
-        "medianReturn": -0.1395,
-        "medianForwardReturn": -0.1395,
-        "stopRate": 0.625,
-        "targetHitRate": 0.125
+        "winRate": 0.75,
+        "directionalWinRate": 0.75,
+        "longWinRate": 0.75,
+        "avgReturn": 0.167,
+        "avgForwardReturn": 0.167,
+        "medianReturn": 0.0105,
+        "medianForwardReturn": 0.0105,
+        "stopRate": 0.25,
+        "targetHitRate": 0.25
       }
     }
   },
   "blockedOutcomeStats": {
-    "totalBlocked": 33180,
+    "totalBlocked": 33182,
     "avgReturnIfAllowed": 0.0225,
-    "wouldHaveGainedCount": 14771,
+    "wouldHaveGainedCount": 14772,
     "interpretation": "차단이 다소 보수적일 수 있음 — 기준 완화 검토"
   },
   "leakageCheck": {
@@ -5171,19 +5171,14 @@
       "reason": "승률 50%, 손절률 41% — 매수권 기준 강화 검토"
     },
     {
-      "pattern": "FALLING_WEDGE_BREAKOUT:WATCH",
-      "action": "WEAKEN",
-      "reason": "승률 57%, 손절률 36% — 매수권 기준 강화 검토"
-    },
-    {
       "pattern": "BULL_FLAG:WATCH",
       "action": "WEAKEN",
       "reason": "승률 52%, 손절률 38% — 매수권 기준 강화 검토"
     },
     {
-      "pattern": "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE",
+      "pattern": "FALLING_WEDGE_BREAKOUT:WATCH",
       "action": "WEAKEN",
-      "reason": "승률 55%, 손절률 37% — 매수권 기준 강화 검토"
+      "reason": "승률 57%, 손절률 36% — 매수권 기준 강화 검토"
     },
     {
       "pattern": "RESISTANCE_FLIP_SUPPORT:BREAKOUT_CANDIDATE",
@@ -5191,9 +5186,9 @@
       "reason": "승률 51%, 손절률 42% — 매수권 기준 강화 검토"
     },
     {
-      "pattern": "DOUBLE_BOTTOM:BUY_ZONE",
+      "pattern": "FALLING_WEDGE_BREAKOUT:BREAKOUT_CANDIDATE",
       "action": "WEAKEN",
-      "reason": "승률 48%, 손절률 44% — 매수권 기준 강화 검토"
+      "reason": "승률 55%, 손절률 37% — 매수권 기준 강화 검토"
     },
     {
       "pattern": "FAILED_BREAKDOWN:BUY_ZONE",
@@ -5206,14 +5201,14 @@
       "reason": "승률 48%, 손절률 46% — 매수권 기준 강화 검토"
     },
     {
+      "pattern": "DOUBLE_BOTTOM:BUY_ZONE",
+      "action": "WEAKEN",
+      "reason": "승률 48%, 손절률 44% — 매수권 기준 강화 검토"
+    },
+    {
       "pattern": "INVERSE_HEAD_AND_SHOULDERS:BREAKOUT_CANDIDATE",
       "action": "WEAKEN",
       "reason": "승률 49%, 손절률 42% — 매수권 기준 강화 검토"
-    },
-    {
-      "pattern": "FALLING_CHANNEL:AVOID",
-      "action": "WEAKEN",
-      "reason": "하락 경계 단계인데 방향 확인율 31%로 낮음 — 경계 기준 재검토 필요"
     },
     {
       "pattern": "FALLING_WEDGE_BREAKOUT:BUY_ZONE",
@@ -5221,14 +5216,19 @@
       "reason": "승률 52%, 손절률 39% — 매수권 기준 강화 검토"
     },
     {
-      "pattern": "SYMMETRICAL_TRIANGLE:WATCH",
+      "pattern": "FALLING_CHANNEL:AVOID",
       "action": "WEAKEN",
-      "reason": "승률 12%, 손절률 75% — 매수권 기준 강화 검토"
+      "reason": "하락 경계 단계인데 방향 확인율 31%로 낮음 — 경계 기준 재검토 필요"
     },
     {
       "pattern": "V_REVERSAL:BREAKOUT_CANDIDATE",
       "action": "WEAKEN",
       "reason": "승률 45%, 손절률 40% — 매수권 기준 강화 검토"
+    },
+    {
+      "pattern": "SYMMETRICAL_TRIANGLE:WATCH",
+      "action": "WEAKEN",
+      "reason": "승률 12%, 손절률 75% — 매수권 기준 강화 검토"
     },
     {
       "pattern": "RECTANGLE_RANGE:BUY_ZONE",
@@ -5266,14 +5266,14 @@
       "reason": "승률 47%, 손절률 47% — 매수권 기준 강화 검토"
     },
     {
-      "pattern": "BEAR_PENNANT:RISK_WATCH",
-      "action": "WEAKEN",
-      "reason": "하락 경계 단계인데 방향 확인율 31%로 낮음 — 경계 기준 재검토 필요"
-    },
-    {
       "pattern": "SYMMETRICAL_TRIANGLE:BUY_ZONE",
       "action": "WEAKEN",
       "reason": "승률 54%, 손절률 42% — 매수권 기준 강화 검토"
+    },
+    {
+      "pattern": "BEAR_PENNANT:RISK_WATCH",
+      "action": "WEAKEN",
+      "reason": "하락 경계 단계인데 방향 확인율 31%로 낮음 — 경계 기준 재검토 필요"
     },
     {
       "pattern": "BEAR_FLAG:BLOCKED",
