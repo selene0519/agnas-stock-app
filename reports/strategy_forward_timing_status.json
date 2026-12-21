@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:43:40.370611+09:00",
+  "generatedAt": "2026-12-22T07:16:53.355106+09:00",
   "status": "SHADOW_ONLY",
   "policyFingerprint": "04ba3e9754c069470330c2e062e56628c705717296198c78b1c918c423ae81fb",
   "policy": {
@@ -121,7 +121,7 @@
     "version": "closed-session-observations-v1",
     "recording": {
       "kr": "ALREADY_SEALED",
-      "us": "SEALED_WITHOUT_CANDIDATES"
+      "us": "ALREADY_SEALED"
     },
     "paperOnly": true,
     "markets": {
@@ -2970,34 +2970,32 @@
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0236,
-                  "maxDrawdownPct": 2.4594,
-                  "worstPortfolioDayPct": -1.1329,
+                  "trades": 7,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -2.6495,
+                  "maxDrawdownPct": 3.0825,
+                  "worstPortfolioDayPct": -1.222,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -6.434,
-                  "worstNetTradePct": -7.6986,
+                  "meanNetTradePct": -6.7126,
+                  "worstNetTradePct": -9.2607,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0314,
-                  "maxDrawdownPct": 2.4448,
-                  "worstPortfolioDayPct": -1.1145,
+                  "trades": 7,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -2.7164,
+                  "maxDrawdownPct": 3.1268,
+                  "worstPortfolioDayPct": -1.2444,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -6.6211,
-                  "worstNetTradePct": -7.8831,
+                  "meanNetTradePct": -6.8991,
+                  "worstNetTradePct": -9.4421,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
@@ -3009,81 +3007,77 @@
               },
               "NEXT_CLOSE": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 0,
-                  "netReturnPct": -1.4436,
-                  "maxDrawdownPct": 2.0342,
-                  "worstPortfolioDayPct": -1.0982,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -1.7889,
+                  "maxDrawdownPct": 2.2967,
+                  "worstPortfolioDayPct": -1.102,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -3.9307,
-                  "worstNetTradePct": -6.4846,
+                  "meanNetTradePct": -4.8007,
+                  "worstNetTradePct": -9.1504,
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 0,
-                  "netReturnPct": -1.4905,
-                  "maxDrawdownPct": 2.0312,
-                  "worstPortfolioDayPct": -1.091,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -1.8798,
+                  "maxDrawdownPct": 2.3255,
+                  "worstPortfolioDayPct": -1.0994,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -4.1227,
-                  "worstNetTradePct": -6.6716,
+                  "meanNetTradePct": -4.991,
+                  "worstNetTradePct": -9.332,
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 0.58,
-                  "doubleSlippage": 0.5409
+                  "normalCosts": 0.8606,
+                  "doubleSlippage": 0.8366
                 },
                 "sampleMeetsMinimum": false
               },
               "LIMIT_TOUCH": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0202,
-                  "maxDrawdownPct": 2.4777,
-                  "worstPortfolioDayPct": -1.134,
+                  "trades": 7,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -2.6353,
+                  "maxDrawdownPct": 3.0899,
+                  "worstPortfolioDayPct": -1.2158,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -6.3876,
-                  "worstNetTradePct": -7.6986,
+                  "meanNetTradePct": -6.6719,
+                  "worstNetTradePct": -9.2607,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0281,
-                  "maxDrawdownPct": 2.4625,
-                  "worstPortfolioDayPct": -1.1155,
+                  "trades": 7,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -2.7019,
+                  "maxDrawdownPct": 3.1333,
+                  "worstPortfolioDayPct": -1.2378,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -6.5747,
-                  "worstNetTradePct": -7.8831,
+                  "meanNetTradePct": -6.8585,
+                  "worstNetTradePct": -9.4421,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 0.0034,
-                  "doubleSlippage": 0.0033
+                  "normalCosts": 0.0142,
+                  "doubleSlippage": 0.0145
                 },
                 "sampleMeetsMinimum": false
               },
@@ -3100,8 +3094,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "not_filled": 6,
-                    "ohlcv_gap": 3,
+                    "not_filled": 9,
                     "outside_mature_window": 21
                   }
                 },
@@ -3117,14 +3110,13 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "not_filled": 6,
-                    "ohlcv_gap": 3,
+                    "not_filled": 9,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 2.0236,
-                  "doubleSlippage": 2.0314
+                  "normalCosts": 2.6495,
+                  "doubleSlippage": 2.7164
                 },
                 "sampleMeetsMinimum": false
               },
@@ -3141,8 +3133,7 @@
                   "worstNetTradePct": -4.3987,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "not_filled": 4,
-                    "ohlcv_gap": 3,
+                    "not_filled": 7,
                     "outside_mature_window": 21
                   }
                 },
@@ -3158,14 +3149,13 @@
                   "worstNetTradePct": -4.5898,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "not_filled": 4,
-                    "ohlcv_gap": 3,
+                    "not_filled": 7,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 1.7854,
-                  "doubleSlippage": 1.7824
+                  "normalCosts": 2.4113,
+                  "doubleSlippage": 2.4674
                 },
                 "sampleMeetsMinimum": false
               }
@@ -3766,34 +3756,32 @@
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0115,
-                  "maxDrawdownPct": 2.5184,
-                  "worstPortfolioDayPct": -1.1936,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 3,
+                  "netReturnPct": -2.2535,
+                  "maxDrawdownPct": 2.7592,
+                  "worstPortfolioDayPct": -1.2002,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.7965,
-                  "worstNetTradePct": -7.6986,
+                  "meanNetTradePct": -6.1784,
+                  "worstNetTradePct": -8.0882,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0388,
-                  "maxDrawdownPct": 2.518,
-                  "worstPortfolioDayPct": -1.1761,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 3,
+                  "netReturnPct": -2.3474,
+                  "maxDrawdownPct": 2.8251,
+                  "worstPortfolioDayPct": -1.188,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.9848,
-                  "worstNetTradePct": -7.8831,
+                  "meanNetTradePct": -6.366,
+                  "worstNetTradePct": -8.2719,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
@@ -3805,81 +3793,77 @@
               },
               "NEXT_CLOSE": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 0,
-                  "netReturnPct": -1.1295,
-                  "maxDrawdownPct": 1.8096,
-                  "worstPortfolioDayPct": -1.0812,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -1.2493,
+                  "maxDrawdownPct": 1.9291,
+                  "worstPortfolioDayPct": -1.0827,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -3.0727,
-                  "worstNetTradePct": -4.5365,
+                  "meanNetTradePct": -3.89,
+                  "worstNetTradePct": -7.9764,
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 0,
-                  "netReturnPct": -1.1993,
-                  "maxDrawdownPct": 1.8231,
-                  "worstPortfolioDayPct": -1.0827,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -1.334,
+                  "maxDrawdownPct": 1.9575,
+                  "worstPortfolioDayPct": -1.086,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -3.2665,
-                  "worstNetTradePct": -4.7273,
+                  "meanNetTradePct": -4.0821,
+                  "worstNetTradePct": -8.1604,
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 0.882,
-                  "doubleSlippage": 0.8395
+                  "normalCosts": 1.0042,
+                  "doubleSlippage": 1.0134
                 },
                 "sampleMeetsMinimum": false
               },
               "LIMIT_TOUCH": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0093,
-                  "maxDrawdownPct": 2.5423,
-                  "worstPortfolioDayPct": -1.1949,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 3,
+                  "netReturnPct": -2.2328,
+                  "maxDrawdownPct": 2.7646,
+                  "worstPortfolioDayPct": -1.201,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.75,
-                  "worstNetTradePct": -7.6986,
+                  "meanNetTradePct": -6.1397,
+                  "worstNetTradePct": -8.0882,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0367,
-                  "maxDrawdownPct": 2.5409,
-                  "worstPortfolioDayPct": -1.1773,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 3,
+                  "netReturnPct": -2.3273,
+                  "maxDrawdownPct": 2.83,
+                  "worstPortfolioDayPct": -1.1886,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.9384,
-                  "worstNetTradePct": -7.8831,
+                  "meanNetTradePct": -6.3273,
+                  "worstNetTradePct": -8.2719,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 0.0022,
-                  "doubleSlippage": 0.0021
+                  "normalCosts": 0.0207,
+                  "doubleSlippage": 0.0201
                 },
                 "sampleMeetsMinimum": false
               },
@@ -3896,8 +3880,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "not_filled": 6,
-                    "ohlcv_gap": 3,
+                    "not_filled": 9,
                     "outside_mature_window": 21
                   }
                 },
@@ -3913,14 +3896,13 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "not_filled": 6,
-                    "ohlcv_gap": 3,
+                    "not_filled": 9,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 2.0115,
-                  "doubleSlippage": 2.0388
+                  "normalCosts": 2.2535,
+                  "doubleSlippage": 2.3474
                 },
                 "sampleMeetsMinimum": false
               },
@@ -3937,8 +3919,7 @@
                   "worstNetTradePct": -4.3987,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "not_filled": 4,
-                    "ohlcv_gap": 3,
+                    "not_filled": 7,
                     "outside_mature_window": 21
                   }
                 },
@@ -3954,14 +3935,13 @@
                   "worstNetTradePct": -4.5898,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "not_filled": 4,
-                    "ohlcv_gap": 3,
+                    "not_filled": 7,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 1.7389,
-                  "doubleSlippage": 1.7544
+                  "normalCosts": 1.9809,
+                  "doubleSlippage": 2.063
                 },
                 "sampleMeetsMinimum": false
               }
@@ -4562,34 +4542,34 @@
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
+                  "trades": 7,
+                  "signalDates": 3,
                   "capacitySkips": 1,
-                  "netReturnPct": -2.0617,
-                  "maxDrawdownPct": 2.6689,
-                  "worstPortfolioDayPct": -1.2038,
+                  "netReturnPct": -2.6772,
+                  "maxDrawdownPct": 3.2806,
+                  "worstPortfolioDayPct": -1.3331,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.5465,
+                  "meanNetTradePct": -5.836,
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
+                    "not_filled": 1,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
+                  "trades": 7,
+                  "signalDates": 3,
                   "capacitySkips": 1,
-                  "netReturnPct": -2.1161,
-                  "maxDrawdownPct": 2.6872,
-                  "worstPortfolioDayPct": -1.1924,
+                  "netReturnPct": -2.781,
+                  "maxDrawdownPct": 3.3483,
+                  "worstPortfolioDayPct": -1.378,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.7353,
+                  "meanNetTradePct": -6.0242,
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
+                    "not_filled": 1,
                     "outside_mature_window": 21
                   }
                 },
@@ -4601,81 +4581,77 @@
               },
               "NEXT_CLOSE": {
                 "normalCosts": {
-                  "trades": 4,
-                  "signalDates": 2,
-                  "capacitySkips": 0,
-                  "netReturnPct": -1.1031,
-                  "maxDrawdownPct": 1.7026,
-                  "worstPortfolioDayPct": -1.0121,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 1,
+                  "netReturnPct": -1.6837,
+                  "maxDrawdownPct": 2.2281,
+                  "worstPortfolioDayPct": -1.0221,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -4.3177,
+                  "meanNetTradePct": -4.5076,
                   "worstNetTradePct": -9.8789,
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 2,
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 4,
-                  "signalDates": 2,
-                  "capacitySkips": 0,
-                  "netReturnPct": -1.1491,
-                  "maxDrawdownPct": 1.7039,
-                  "worstPortfolioDayPct": -1.0103,
+                  "trades": 6,
+                  "signalDates": 3,
+                  "capacitySkips": 1,
+                  "netReturnPct": -1.7471,
+                  "maxDrawdownPct": 2.2362,
+                  "worstPortfolioDayPct": -1.0306,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -4.509,
+                  "meanNetTradePct": -4.6985,
                   "worstNetTradePct": -10.059,
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 2,
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 0.9586,
-                  "doubleSlippage": 0.967
+                  "normalCosts": 0.9935,
+                  "doubleSlippage": 1.0339
                 },
                 "sampleMeetsMinimum": false
               },
               "LIMIT_TOUCH": {
                 "normalCosts": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.0532,
-                  "maxDrawdownPct": 2.6926,
-                  "worstPortfolioDayPct": -1.2055,
+                  "trades": 7,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -2.6491,
+                  "maxDrawdownPct": 3.2846,
+                  "worstPortfolioDayPct": -1.3149,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.5,
+                  "meanNetTradePct": -5.7953,
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
-                  "trades": 5,
-                  "signalDates": 2,
-                  "capacitySkips": 1,
-                  "netReturnPct": -2.1075,
-                  "maxDrawdownPct": 2.7093,
-                  "worstPortfolioDayPct": -1.194,
+                  "trades": 7,
+                  "signalDates": 3,
+                  "capacitySkips": 2,
+                  "netReturnPct": -2.753,
+                  "maxDrawdownPct": 3.3508,
+                  "worstPortfolioDayPct": -1.36,
                   "winRatePct": 0.0,
-                  "meanNetTradePct": -5.6889,
+                  "meanNetTradePct": -5.9837,
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "ohlcv_gap": 3,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 0.0085,
-                  "doubleSlippage": 0.0086
+                  "normalCosts": 0.0281,
+                  "doubleSlippage": 0.028
                 },
                 "sampleMeetsMinimum": false
               },
@@ -4692,8 +4668,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "not_filled": 6,
-                    "ohlcv_gap": 3,
+                    "not_filled": 9,
                     "outside_mature_window": 21
                   }
                 },
@@ -4709,14 +4684,13 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "not_filled": 6,
-                    "ohlcv_gap": 3,
+                    "not_filled": 9,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 2.0617,
-                  "doubleSlippage": 2.1161
+                  "normalCosts": 2.6772,
+                  "doubleSlippage": 2.781
                 },
                 "sampleMeetsMinimum": false
               },
@@ -4733,8 +4707,7 @@
                   "worstNetTradePct": -10.47,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "not_filled": 4,
-                    "ohlcv_gap": 3,
+                    "not_filled": 7,
                     "outside_mature_window": 21
                   }
                 },
@@ -4750,14 +4723,13 @@
                   "worstNetTradePct": -10.6489,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "not_filled": 4,
-                    "ohlcv_gap": 3,
+                    "not_filled": 7,
                     "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
-                  "normalCosts": 1.4526,
-                  "doubleSlippage": 1.4996
+                  "normalCosts": 2.0681,
+                  "doubleSlippage": 2.1645
                 },
                 "sampleMeetsMinimum": false
               }

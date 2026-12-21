@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:11:28.318117+00:00",
+  "generatedAt": "2026-12-21T22:12:48.153065+00:00",
   "source": "us_ohlcv_quant_scanner",
   "symbols": 158,
   "liveSymbols": 111,
@@ -15,10 +15,10 @@
     "regime": "BEAR",
     "label": "약세장",
     "scoreAdjust": -15.0,
-    "description": "US SPY 60일 추세 -5.2%, 거래량비 1.10",
+    "description": "US SPY 60일 추세 -5.2%, 거래량비 1.11",
     "benchmark": "SPY",
-    "trend60": -5.16,
-    "volRatio": 1.104,
+    "trend60": -5.17,
+    "volRatio": 1.112,
     "definition": "trend60+거래량(약추세만)",
     "asOf": "2026-12-21",
     "source": "us_SPY_daily.csv"
@@ -47,7 +47,7 @@
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
-      "PROFILE_MISMATCH": 1,
+      "A_ma_align": 1,
       "REGIME_SCORE_FLOOR": 140,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
