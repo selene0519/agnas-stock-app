@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:21:49.310809+09:00",
+  "generatedAt": "2026-12-22T06:15:34.187120+09:00",
   "status": "SHADOW_ONLY",
   "policyFingerprint": "04ba3e9754c069470330c2e062e56628c705717296198c78b1c918c423ae81fb",
   "policy": {
@@ -121,7 +121,7 @@
     "version": "closed-session-observations-v1",
     "recording": {
       "kr": "ALREADY_SEALED",
-      "us": "ALREADY_SEALED"
+      "us": "SEALED_WITHOUT_CANDIDATES"
     },
     "paperOnly": true,
     "markets": {
@@ -2521,12 +2521,12 @@
         ]
       },
       "us": {
-        "signalDates": 10,
-        "latestSignalDate": "2026-12-18",
+        "signalDates": 11,
+        "latestSignalDate": "2026-12-21",
         "latestBatch": {
-          "sealedAt": "2026-12-19T07:11:31.678230+09:00",
+          "sealedAt": "2026-12-22T06:15:34.187120+09:00",
           "regime": "BEAR",
-          "generationTimestamp": "2026-12-18T22:07:36.910326+00:00",
+          "generationTimestamp": "2026-12-21T21:11:28.318117+00:00",
           "filterStages": {
             "conservative_short": {
               "REGIME_SCORE_FLOOR": 141,
@@ -2569,692 +2569,7 @@
               "MARKET_MODE_DISABLED": 141
             }
           },
-          "candidates": [
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "CEG",
-                "mode": "conservative",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 273.6700134277344,
-                "stop": 261.81361179896766,
-                "target": 297.38281668526787,
-                "score": 10.449792688757945,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 271.5
-              },
-              "name": "Constellation Energy",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +21.1% · 지수 대비 +18.0%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "ORCL",
-                "mode": "conservative",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 120.45999908447266,
-                "stop": 113.9859122140067,
-                "target": 133.40817282540456,
-                "score": 10.27130396401094,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 121.05999755859375
-              },
-              "name": "Oracle",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +24.0% · 지수 대비 +20.8%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "DDOG",
-                "mode": "conservative",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 203.1199951171875,
-                "stop": 189.1057064601353,
-                "target": 231.14857243129185,
-                "score": 9.635882010185849,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 202.47000122070312
-              },
-              "name": "Datadog",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +22.8% · 지수 대비 +19.7%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "RGTI",
-                "mode": "conservative",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 13.210000038146973,
-                "stop": 11.760142975194114,
-                "target": 16.10971416405269,
-                "score": 46.10805336854541,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 12.350000381469727
-              },
-              "name": "Rigetti",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +63.9% · 지수 대비 +62.3%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "IONQ",
-                "mode": "conservative",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 36.720001220703125,
-                "stop": 32.6820764541626,
-                "target": 44.79585075378418,
-                "score": 45.273346019650816,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 36.220001220703125
-              },
-              "name": "IonQ",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +61.7% · 지수 대비 +60.1%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "conservative",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 31.483494871003288,
-                "target": 39.063005222593034,
-                "score": 29.410979300276075,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +41.6% · 지수 대비 +40.0%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "APP",
-                "mode": "conservative",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 491.7099914550781,
-                "stop": 443.26995980398993,
-                "target": 588.5900547572545,
-                "score": 53.304924736721006,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 463.0
-              },
-              "name": "AppLovin",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +57.4% · 지수 대비 +62.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "conservative",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 30.64132705415998,
-                "target": 40.74734085627965,
-                "score": 36.383950672617836,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +41.8% · 지수 대비 +47.0%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "CELH",
-                "mode": "conservative",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 35.79999923706055,
-                "stop": 32.2731072970799,
-                "target": 42.853783117021834,
-                "score": 23.602992906227755,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 37.20000076293945
-              },
-              "name": "Celsius",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +25.9% · 지수 대비 +31.1%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "conservative",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 28.956991420473372,
-                "target": 44.116012123652865,
-                "score": 122.38734702253763,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +130.7% · 지수 대비 +133.0%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "OKTA",
-                "mode": "conservative",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 223.8800048828125,
-                "stop": 179.57976368495397,
-                "target": 312.48048727852955,
-                "score": 84.87799393160984,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 244.99000549316406
-              },
-              "name": "Okta",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +93.1% · 지수 대비 +95.4%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "PLTR",
-                "mode": "conservative",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 204.25999450683594,
-                "stop": 182.4995900290353,
-                "target": 247.7808034624372,
-                "score": 65.05109850193602,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 195.9499969482422
-              },
-              "name": "Palantir",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +70.9% · 지수 대비 +73.2%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "RGTI",
-                "mode": "balanced",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 13.210000038146973,
-                "stop": 11.845428684779575,
-                "target": 16.212057015555246,
-                "score": 39.80713282644469,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 12.350000381469727
-              },
-              "name": "Rigetti",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +28.6% · 지수 대비 +25.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "ALAB",
-                "mode": "balanced",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 240.6199951171875,
-                "stop": 217.97857491629463,
-                "target": 290.4311195591518,
-                "score": 39.80499792954303,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 240.0500030517578
-              },
-              "name": "Astera Labs",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +28.6% · 지수 대비 +25.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "IONQ",
-                "mode": "balanced",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 36.720001220703125,
-                "stop": 32.91960144042969,
-                "target": 45.08088073730469,
-                "score": 36.79757796584803,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 36.220001220703125
-              },
-              "name": "IonQ",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +26.6% · 지수 대비 +23.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "RGTI",
-                "mode": "balanced",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 13.210000038146973,
-                "stop": 11.504285846437726,
-                "target": 16.962571259907314,
-                "score": 94.23442964123726,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 12.350000381469727
-              },
-              "name": "Rigetti",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +63.9% · 지수 대비 +62.3%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "IONQ",
-                "mode": "balanced",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 36.720001220703125,
-                "stop": 31.969501495361328,
-                "target": 47.17110061645508,
-                "score": 90.92711472307383,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 36.220001220703125
-              },
-              "name": "IonQ",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +61.7% · 지수 대비 +60.1%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "AVAV",
-                "mode": "balanced",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 137.3300018310547,
-                "stop": 122.8314288003104,
-                "target": 169.2268624986921,
-                "score": 63.170244699798914,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 147.60000610351562
-              },
-              "name": "AeroVironment",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +43.2% · 지수 대비 +41.6%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "APP",
-                "mode": "balanced",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 491.7099914550781,
-                "stop": 434.72171892438615,
-                "target": 617.0841910226004,
-                "score": 91.22998242982005,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 463.0
-              },
-              "name": "AppLovin",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +57.4% · 지수 대비 +62.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "balanced",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 30.046855654035294,
-                "target": 42.7289121900286,
-                "score": 67.92630399626697,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +41.8% · 지수 대비 +47.0%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "CELH",
-                "mode": "balanced",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 35.79999923706055,
-                "stop": 31.650714601789204,
-                "target": 44.928425434657505,
-                "score": 44.07150188306838,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 37.20000076293945
-              },
-              "name": "Celsius",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +25.9% · 지수 대비 +31.1%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "balanced",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 28.06528432028634,
-                "target": 47.0883691242763,
-                "score": 198.38278760700842,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +130.7% · 지수 대비 +133.0%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "OKTA",
-                "mode": "balanced",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 223.8800048828125,
-                "stop": 171.76207406180245,
-                "target": 338.5394526890346,
-                "score": 141.93356819978874,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 244.99000549316406
-              },
-              "name": "Okta",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +93.1% · 지수 대비 +95.4%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "NET",
-                "mode": "balanced",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 374.8299865722656,
-                "stop": 292.5581948416574,
-                "target": 555.8279283796038,
-                "score": 109.74549802796172,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 389.0
-              },
-              "name": "Cloudflare",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +71.6% · 지수 대비 +73.9%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "RGTI",
-                "mode": "aggressive",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 13.210000038146973,
-                "stop": 11.640742981774466,
-                "target": 17.13314267907824,
-                "score": 71.54288727353011,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 12.350000381469727
-              },
-              "name": "Rigetti",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +28.6% · 지수 대비 +25.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "IONQ",
-                "mode": "aggressive",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 36.720001220703125,
-                "stop": 32.34954147338867,
-                "target": 47.64615058898926,
-                "score": 61.21231844835917,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 36.220001220703125
-              },
-              "name": "IonQ",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +26.6% · 지수 대비 +23.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "ALAB",
-                "mode": "aggressive",
-                "horizon": "short",
-                "day": "2026-12-18",
-                "entry": 240.6199951171875,
-                "stop": 214.58236188616073,
-                "target": 305.71407819475445,
-                "score": 55.29943274399105,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 240.0500030517578
-              },
-              "name": "Astera Labs",
-              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +28.6% · 지수 대비 +25.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "RGTI",
-                "mode": "aggressive",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 13.210000038146973,
-                "stop": 11.248428717681339,
-                "target": 18.113928339311055,
-                "score": 143.60453899170582,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 12.350000381469727
-              },
-              "name": "Rigetti",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +63.9% · 지수 대비 +62.3%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "IONQ",
-                "mode": "aggressive",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 36.720001220703125,
-                "stop": 31.25692653656006,
-                "target": 50.37768793106079,
-                "score": 132.87695675644585,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 36.220001220703125
-              },
-              "name": "IonQ",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +61.7% · 지수 대비 +60.1%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "aggressive",
-                "horizon": "swing",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 30.591787770816257,
-                "target": 42.55552469832557,
-                "score": 87.77171398697432,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +41.6% · 지수 대비 +40.0%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "APP",
-                "mode": "aggressive",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 491.7099914550781,
-                "stop": 426.17347804478237,
-                "target": 655.5512749808175,
-                "score": 129.16060226813985,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 463.0
-              },
-              "name": "AppLovin",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +57.4% · 지수 대비 +62.5%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "aggressive",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 29.45238425391061,
-                "target": 45.40403349058968,
-                "score": 94.92189872367558,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +41.8% · 지수 대비 +47.0%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "CELH",
-                "mode": "aggressive",
-                "horizon": "mid",
-                "day": "2026-12-18",
-                "entry": 35.79999923706055,
-                "stop": 31.0283219064985,
-                "target": 47.72919256346566,
-                "score": 60.56120329174208,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 37.20000076293945
-              },
-              "name": "Celsius",
-              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +25.9% · 지수 대비 +31.1%p",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "S",
-                "mode": "aggressive",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 34.0099983215332,
-                "stop": 27.17357722009931,
-                "target": 51.10105107511793,
-                "score": 269.83146959523873,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 34.189998626708984
-              },
-              "name": "SentinelOne",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +130.7% · 지수 대비 +133.0%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "OKTA",
-                "mode": "aggressive",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 223.8800048828125,
-                "stop": 163.94438443865096,
-                "target": 373.71905599321633,
-                "score": 193.7051088679759,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 244.99000549316406
-              },
-              "name": "Okta",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +93.1% · 지수 대비 +95.4%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            },
-            {
-              "signal": {
-                "market": "us",
-                "symbol": "PLTR",
-                "mode": "aggressive",
-                "horizon": "long",
-                "day": "2026-12-18",
-                "entry": 204.25999450683594,
-                "stop": 174.8194472721645,
-                "target": 277.86136259351457,
-                "score": 148.99773887329027,
-                "entry_method": "OBSERVE",
-                "breakout_trigger": 195.9499969482422
-              },
-              "name": "Palantir",
-              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +70.9% · 지수 대비 +73.2%p · 60·120일 추세 확인",
-              "regime": "BEAR",
-              "setup": "상승·지수 대비 상대강세"
-            }
-          ]
+          "candidates": []
         },
         "results": [
           {
@@ -3666,7 +2981,8 @@
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -3681,7 +2997,8 @@
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -3704,7 +3021,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -3720,7 +3038,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -3742,7 +3061,8 @@
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -3757,7 +3077,8 @@
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -3780,7 +3101,8 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 6,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -3796,7 +3118,8 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 6,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -3819,7 +3142,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 4,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -3835,7 +3159,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 4,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -4452,7 +3777,8 @@
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -4467,7 +3793,8 @@
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -4490,7 +3817,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -4506,7 +3834,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -4528,7 +3857,8 @@
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -4543,7 +3873,8 @@
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -4566,7 +3897,8 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 6,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -4582,7 +3914,8 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 6,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -4605,7 +3938,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 4,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -4621,7 +3955,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 4,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -5238,7 +4573,8 @@
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -5253,7 +4589,8 @@
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -5276,7 +4613,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 2,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -5292,7 +4630,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 2,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -5314,7 +4653,8 @@
                   "worstNetTradePct": -7.6986,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -5329,7 +4669,8 @@
                   "worstNetTradePct": -7.8831,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -5352,7 +4693,8 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 6,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -5368,7 +4710,8 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 6,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
@@ -5391,7 +4734,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 4,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "doubleSlippage": {
@@ -5407,7 +4751,8 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 4,
-                    "outside_mature_window": 24
+                    "ohlcv_gap": 3,
+                    "outside_mature_window": 21
                   }
                 },
                 "netReturnUpliftPp": {
