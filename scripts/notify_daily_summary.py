@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import os
 import re
 import sys
@@ -25,6 +26,7 @@ import time
 import urllib.error
 import urllib.request
 import urllib.parse
+from collections import Counter
 from datetime import datetime, timedelta
 from functools import lru_cache
 from html import escape, unescape
@@ -38,6 +40,7 @@ DATA_DIR = ROOT / "data"
 CALENDAR_DIR = DATA_DIR / "calendar"
 MODES    = ("conservative", "balanced", "aggressive")
 HORIZONS = ("short", "swing", "mid")
+OBSERVATION_PREVIEW_LIMIT = 3
 BACKEND = ROOT / "mone-web-app" / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
@@ -284,10 +287,15 @@ def _collect_recommendations(market: str) -> list[dict]:
     payloads = _profile_payloads(market)
     if any(payload.get("status") == "ERROR" for payload in payloads.values()):
         raise RuntimeError("추천 검증 응답 오류")
+    basis = _text((_report(f"{market}_recommendation_gen_status.json").get("marketRegime") or {}).get("asOf"))[:10]
+    if not basis:
+        raise RuntimeError("추천 가격 기준일 확인 불가")
     for (mode, horizon), payload in payloads.items():
+        if payload.get("observationFallback"):
+            continue
         for row in payload.get("items") or []:
             sym = str(row.get("symbol", "")).strip()
-            if not sym or not _passes_public_gate(row):
+            if not sym or _row_basis(row) != basis or not _passes_public_gate(row):
                 continue
             ev = _num(row.get("expectedValue") or row.get("ev") or 0)
             score = _num(row.get("finalScore") or row.get("score") or 0)
@@ -410,6 +418,122 @@ def _safe_text(value: Any, limit: int = 135) -> str:
     return escape(" ".join(_text(value).split())[:limit], quote=False)
 
 
+_FILTER_REASONS = {
+    "REGIME_SCORE_FLOOR": "장세별 점수 미달",
+    "MARKET_MODE_DISABLED": "현 장세 전략 비활성",
+    "PROFILE_MISMATCH": "전략 조건 불일치",
+    "NEGATIVE_EV": "음수 기대수익",
+    "MA_TREND": "이평 추세 미충족",
+    "RSI_RANGE": "RSI 조건 미충족",
+    "VOLUME": "거래량 조건 미충족",
+    "MA20_DISTANCE": "20일선 이격 조건 미충족",
+    "RISK_REWARD": "손익비 미달",
+    "BULL_CANDLE_QUALITY": "양봉 조건 미충족",
+    "GAP_CHASE_RISK": "갭 추격 위험",
+    "SECTOR_LIMIT": "업종 비중 제한",
+    "A_ma_align": "이평 정배열 미충족",
+}
+
+
+def _strategy_rejection(generation: dict, strategy: str) -> str:
+    stages = (generation.get("filterStages") or {}).get(strategy) or {}
+    ranked = sorted(
+        ((key, count) for key, count in stages.items()
+         if key not in {"PUBLISHED", "NOT_REACHED_AFTER_LIMIT"} and isinstance(count, int) and count > 0),
+        key=lambda pair: pair[1], reverse=True,
+    )
+    return _safe_text(_FILTER_REASONS.get(ranked[0][0], ranked[0][0])) if ranked else ""
+
+
+def _measured_pct(value: Any, *, fraction: bool = False, signed: bool = False) -> str:
+    """Missing performance evidence must never look like a measured zero."""
+    if value is None or isinstance(value, bool):
+        return "미확인"
+    try:
+        number = float(value) * (100 if fraction else 1)
+    except (ValueError, TypeError):
+        return "미확인"
+    if not math.isfinite(number):
+        return "미확인"
+    return f"{number:+.2f}%" if signed else f"{number:.1f}%"
+
+
+def _performance_lines(market: str) -> list[str]:
+    wins = _report("strategy_win_rates.json")
+    verified = (wins.get("byMarket") or {}).get(market) or {}
+    nav = _report("strategy_sleeve_nav_v2.json")
+    sleeves = (nav.get("byMarket") or {}).get(market) or {}
+    lines = ["<b>📊 검증 성과</b>"]
+    if not verified and not sleeves:
+        return lines + ["  시장별 정산·가상매매 자료 확인 대기"]
+    if verified.get("totalSamples"):
+        lines.append(f"정산 {verified['totalSamples']}건 · 실측 승률 {_measured_pct(verified.get('overallWinRate'), fraction=True)}")
+    else:
+        lines.append("정산 표본 확인 대기")
+    results = [v for v in sleeves.values() if isinstance(v.get("trades"), int) and v["trades"] > 0
+               and isinstance(v.get("totalReturnPct"), (int, float)) and math.isfinite(v["totalReturnPct"])]
+    if results:
+        positive = sum(v["totalReturnPct"] > 0 for v in results)
+        negative = sum(v["totalReturnPct"] < 0 for v in results)
+        incomplete = sum(v.get("valuationStatus") == "INCOMPLETE" for v in results)
+        lines.append(f"비용 반영 가상계좌 · 양수 {positive} / 음수 {negative}전략"
+                     f" · 평가 불완전 {incomplete}전략")
+        best = max(v["totalReturnPct"] for v in results)
+        worst = min(v["totalReturnPct"] for v in results)
+        lines.append(f"누적수익률 범위 {_measured_pct(worst, signed=True)} ~ {_measured_pct(best, signed=True)} (평가종료분)")
+    else:
+        lines.append("가상계좌 평가 표본 없음" if sleeves else "가상계좌 자료 확인 대기")
+    lines.append("<a href='https://github.com/selene0519/agnas-stock-app/blob/main/reports/strategy_win_rates.json'>9전략 승률·평균손익</a> · "
+                 "<a href='https://github.com/selene0519/agnas-stock-app/blob/main/reports/strategy_sleeve_nav_v2.json'>가상계좌 상세</a>")
+    return lines
+
+
+def _health_lines() -> list[str]:
+    health = _report("data_freshness_status.json")
+    shadow = _report("self_correction_shadow.json")
+    promotion = _report("self_correction_promotion.json")
+    summary = shadow.get("summary") or {}
+    lines = ["<b>⚙️ 신선도·자가보정</b>"]
+    health_label = {"OK": "정상", "WARN": "주의", "ERROR": "오류", "STALE": "지연"}.get(health.get("overall"))
+    updated = _text(health.get("generatedAt"))
+    if updated:
+        try:
+            stamp = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+            if stamp.tzinfo is not None:
+                updated = stamp.astimezone(ZoneInfo("Asia/Seoul")).strftime("%m/%d %H:%M KST")
+        except ValueError:
+            pass
+    lines.append(f"전체 데이터 검사 {health_label or '확인 대기'} · {_safe_text(updated, 24) or '미기록'}")
+    warnings = [check for check in health.get("checks") or [] if check.get("status") not in ("OK", None)
+                and (check.get("name") != "local_collector_run" or check.get("critical"))]
+    if warnings:
+        lines.append(f"주의·오류 {len(warnings)}건 · <a href='https://github.com/selene0519/agnas-stock-app/blob/main/reports/data_freshness_status.json'>검사 상세</a>")
+    if shadow and promotion:
+        state = "검증 단계·신규 적용 없음" if promotion.get("status") == "SHADOW_ONLY" else _safe_text(promotion.get("status"))
+        lines.append(f"자가보정 {state or '상태 미확인'} · 평가 {summary.get('settledPredictions', '미확인')}건"
+                     f" · 적용 인증서 {len(promotion.get('certificates') or [])}건")
+    else:
+        lines.append("자가보정 결과 확인 대기")
+    return lines
+
+
+def _row_basis(row: dict) -> str:
+    return _text(row.get("dataDate") or row.get("ohlcvLatestDate") or row.get("latestDataDate")
+                 or row.get("asOfDate") or row.get("priceSourceDate"))[:10]
+
+
+def _pages(header: str, lines: list[str]) -> list[str]:
+    messages = []
+    message = header
+    for line in lines:
+        if len((message + "\n" + line).encode("utf-16-le")) > 7600:
+            messages.append(message)
+            message = header
+        message += "\n" + line
+    messages.append(message)
+    return messages
+
+
 def _lens_lines(basis: str) -> list[str]:
     lens = _report("regime_lens_candidates_kr.json")
     close_status = _report("kr_close_ohlcv_refresh_status.json")
@@ -426,7 +550,7 @@ def _lens_lines(basis: str) -> list[str]:
     candidates = [row for row in lens["candidates"] if isinstance(row, dict) and row.get("symbol")]
     rows = [row for row in candidates if row.get("asOfDate") == basis]
     passed = sum(row.get("calibrationGate") == "ACTIVE" for row in rows)
-    lines = [f"<b>국장 렌즈 관찰 {len(rows)}건</b> · 렌즈 자체 검증 통과 {passed}건", *coverage]
+    lines = [f"<b>국장 렌즈 관찰 {len(rows)}건</b> · 렌즈 자체 검증 통과 {passed}건 · 진입 가능 {sum(row.get('actionable') is True for row in rows)}건", *coverage]
     checked = (lens.get("coverage") or {}).get("currentSymbols")
     if len(candidates) != len(rows):
         lines.append(f"  종목 시세 기준일 불일치 {len(candidates) - len(rows)}건 제외")
@@ -440,12 +564,19 @@ def _lens_lines(basis: str) -> list[str]:
     setup_reasons = {"BOTTOM_CATCH": "RSI·20일선 이격 기준 반등 탐색", "BREAKOUT": "이동평균 정배열·최근 고점 접근"}
     gate_reasons = {"ACTIVE": "최종 매수 심사는 별도", "PAPER_ONLY": "가상 검증 단계",
                     "INSUFFICIENT_SAMPLE": "자가보정 표본 부족", "SUPPRESSED_LOW_EDGE": "자가보정 수익성 기준 미달"}
+    groups: dict[tuple[str, str], list[dict]] = {}
     for row in rows:
+        setup = setup_reasons.get(row.get("setup"), row.get("setup")) or "발굴 근거 미기록"
         gate = row.get("calibrationGate")
-        setup = setup_reasons.get(row.get("setup"), row.get("setup"))
         reason = gate_reasons.get(gate) or (f"렌즈 검증 {gate}" if gate else "렌즈 검증 상태 미기록")
-        lines.append(f"• <b>{_safe_text(row.get('name') or row['symbol'], 48)}</b> ({_safe_text(row['symbol'], 15)})"
-                     f" · 발굴 근거 {_safe_text(setup) or '미기록'} · 매수 보류 {_safe_text(reason)}")
+        groups.setdefault((setup, reason), []).append(row)
+    for (setup, reason), group in list(groups.items())[:3]:
+        row = group[0]
+        name = _safe_text(_display_name(row['symbol'], row.get('name'), 'kr'), 30)
+        extra = f" 외 {len(group) - 1}건" if len(group) > 1 else ""
+        lines.append(f"• {name} ({_safe_text(row['symbol'], 15)}){extra} · {_safe_text(setup, 40)} · {_safe_text(reason, 35)}")
+    if rows:
+        lines.append("<a href='https://github.com/selene0519/agnas-stock-app/blob/main/reports/regime_lens_candidates_kr.json'>전체 렌즈 후보·종목별 가격 및 근거</a>")
     return lines
 
 
@@ -453,62 +584,115 @@ def build_observation_messages(market: str) -> list[str]:
     generation = _report(f"{market}_recommendation_gen_status.json")
     regime = generation.get("marketRegime") or {}
     basis = _text(regime.get("asOf"))[:10]
-    market_name = "국장" if market == "kr" else "미장"
-    header = f"🔎 <b>{market_name} 전략별 발굴·매수 심사</b>"
-    if basis:
-        header += f" · {_safe_text(basis)} 기준"
+    market_name = "🇰🇷 국장" if market == "kr" else "🇺🇸 미장"
+    header = f"<b>MONE {market_name} 장전 브리핑</b> · {basis or '기준일 미확인'}"
     if DELAY_NOTICE:
         header += f"\n{_safe_text(DELAY_NOTICE)}"
 
-    lines = []
-    observations: dict[tuple[str, str, str, str], list[str]] = {}
-    for (mode, horizon), payload in _profile_payloads(market).items():
-        strategy = f"{_fmt_mode(mode)}·{_fmt_horizon(horizon)}"
-        if payload.get("status") == "ERROR":
-            lines.append(f"<b>{strategy}</b> · 추천 검증 오류 · 후보 확인 대기")
-            continue
-        rows = [row for row in payload.get("items") or [] if row.get("symbol")]
-        approved = [row for row in rows if _passes_public_gate(row)
-                    and row.get("decisionBucket") == "오늘 진입" and (row.get("executionPlan") or {}).get("status") == "READY"]
-        if not rows and (generation.get("results") or {}).get(f"{mode}_{horizon}") != 0:
-            lines.append(f"<b>{strategy}</b> · 발굴 결과 확인 대기")
-            continue
-        source = "캐시 관찰" if payload.get("observationFallback") else "발굴"
-        lines.append(f"<b>{strategy}</b> · {source} {len(rows)}건 · 오늘 진입 {len(approved)}건")
-        if not rows:
-            lines.append("  공개 추천 및 관찰 목록에 나온 후보 없음")
-        for row in rows:
-            symbol = _safe_text(row["symbol"], 15)
-            name = _safe_text(_display_name(row["symbol"], row.get("name") or row.get("companyName"), market), 48)
-            basis_text = (row.get("bearSurvivorReason") or row.get("setupReason") or row.get("finReason")
-                          or row.get("setupBucket"))
-            if row in approved:
-                state = "오늘 진입 심사 통과"
-            else:
-                plan = row.get("executionPlan") or {}
-                plan_reason = next((_PLAN_REASONS[code] for code in plan.get("reasonCodes") or [] if code in _PLAN_REASONS), "")
-                hold = (row.get("tradeBlockReason") or row.get("actionAdjustmentReason")
-                        or ("추정 기대수익이 음수" if _num(row.get("expectedValue")) < 0 else "")
-                        or plan_reason or row.get("timingReason") or "최종 매수 심사 통과 미확인")
-                state = f"매수 보류 {_safe_text(hold)}"
-            key = (symbol, name, _safe_text(basis_text) or "미기록", state)
-            strategies = observations.setdefault(key, [])
-            if strategy not in strategies:
-                strategies.append(strategy)
-    for (symbol, name, reason, state), strategies in observations.items():
-        lines.append(f"• <b>{name}</b> ({symbol}) · {', '.join(strategies)} · 발굴 근거 {reason} · {state}")
-    if market == "kr":
-        lines.extend(_lens_lines(basis))
+    coverage = generation.get("scanCoverage") or {}
+    lines = [f"장세 {_safe_text(regime.get('label') or regime.get('regime')) or '확인 대기'}"]
+    if coverage.get("configuredUniverseSymbols") is not None:
+        lines[0] += f" · 일봉 {coverage.get('ohlcvEligibleSymbols', '미확인')}/{coverage['configuredUniverseSymbols']}종목"
+    results = generation.get("results") or {}
+    profiles = _profile_payloads(market)
+    mode_lines: list[str] = []
+    rejection_reasons: Counter[str] = Counter()
+    observations: dict[tuple[int, str, str, str], list[str]] = {}
+    approved_total = 0
+    published_total = sum(count for count in results.values() if isinstance(count, int))
+    pending_profiles = 0
+    stale_count = 0
+    for mode in MODES:
+        horizons = []
+        for horizon in HORIZONS:
+            strategy = f"{_fmt_mode(mode)}·{_fmt_horizon(horizon)}"
+            key = f"{mode}_{horizon}"
+            published = results.get(key)
+            payload = profiles.get((mode, horizon), {"status": "ERROR"})
+            if payload.get("status") == "ERROR" or published is None:
+                pending_profiles += 1
+                horizons.append(f"{_fmt_horizon(horizon)} {published if published is not None else '?'}/확인대기")
+                continue
+            rows = [row for row in payload.get("items") or [] if row.get("symbol")]
+            fallback = bool(payload.get("observationFallback"))
+            current = [row for row in rows if basis and _row_basis(row) == basis]
+            stale_count += len(rows) - len(current)
+            approved = [row for row in current if not fallback and _passes_public_gate(row)
+                        and row.get("decisionBucket") == "오늘 진입" and (row.get("executionPlan") or {}).get("status") == "READY"]
+            approved_total += len(approved)
+            horizons.append(f"{_fmt_horizon(horizon)} {published}/{len(approved)}")
+            reason = _strategy_rejection(generation, key)
+            if reason:
+                rejection_reasons[reason] += 1
+            for row in current:
+                symbol = _safe_text(row["symbol"], 15)
+                name = _safe_text(_display_name(row["symbol"], row.get("name") or row.get("companyName"), market), 30)
+                label = name if name.upper() == symbol.upper() else f"{name} ({symbol})"
+                if row in approved:
+                    state = "진입 심사 통과"
+                    state += (f" · 진입 {_fmt_price(_num(row.get('entry')), market)}"
+                              f" / 손절 {_fmt_price(_num(row.get('stop')), market)}"
+                              f" / 목표 {_fmt_price(_num(row.get('target')), market)}")
+                    if _text(row.get("expectedValue")):
+                        state += f" · EV {_measured_pct(row['expectedValue'], signed=True)}"
+                    valid_until = _text((row.get("executionPlan") or {}).get("validUntil"))
+                    if valid_until:
+                        try:
+                            expiry = datetime.fromisoformat(valid_until).astimezone(ZoneInfo("Asia/Seoul"))
+                            state += f" · {expiry:%m/%d %H:%M}까지"
+                        except ValueError:
+                            pass
+                    priority = 0
+                else:
+                    plan = row.get("executionPlan") or {}
+                    plan_reason = next((_PLAN_REASONS[code] for code in plan.get("reasonCodes") or [] if code in _PLAN_REASONS), "")
+                    hold = (row.get("tradeBlockReason") or row.get("actionAdjustmentReason")
+                            or ("추정 기대수익이 음수" if _num(row.get("expectedValue")) < 0 else "")
+                            or plan_reason or row.get("timingReason") or "최종 심사 통과 미확인")
+                    if row.get("referencePlanStatus") == "REBUILT_REVIEW_PLAN":
+                        hold = "기준가 변경으로 관찰 전용"
+                    state = f"매수 보류 · {_safe_text(hold, 55)}"
+                    priority = 2 if fallback else 1
+                basis_text = (row.get("bearSurvivorReason") or row.get("setupReason") or row.get("finReason") or row.get("setupBucket"))
+                chart = row.get("chartSignalSummary")
+                if not basis_text and isinstance(chart, dict):
+                    basis_text = {"none": "확정 차트 신호 없음", "developing": "차트 신호 형성 중",
+                                  "confirmed": "차트 신호 확인"}.get(chart.get("status"))
+                reason_text = _safe_text(basis_text, 55) or "발굴 근거 미기록"
+                group = observations.setdefault((priority, label, state, reason_text), [])
+                if strategy not in group:
+                    group.append(strategy)
+        mode_lines.append(f"{_fmt_mode(mode)} | " + " · ".join(horizons))
 
-    messages = []
-    message = header
-    for line in lines:
-        if len((message + "\n" + line).encode("utf-16-le")) > 7600:
-            messages.append(message)
-            message = header
-        message += "\n" + line
-    messages.append(message)
-    return messages
+    decision = f"<b>추천 발행 {published_total} · 진입 심사 통과 {approved_total}건</b> · 전략별 합계"
+    if pending_profiles or not basis:
+        decision += " · 일부 확인 대기"
+    lines.append(decision)
+    lines.extend(["<b>9전략 (발행/진입)</b>", *mode_lines])
+    if rejection_reasons:
+        summary = ", ".join(f"{reason} ({count}전략)" for reason, count in rejection_reasons.most_common(2))
+        lines.append(f"주요 차단 · {summary}")
+    if stale_count:
+        lines.append(f"기준일 불일치/미확인 후보 {stale_count}건 제외 (전략별 합계)")
+
+    if observations:
+        lines.append("\n<b>주요 후보·판단 근거</b>")
+        seen: set[str] = set()
+        preview_limit = OBSERVATION_PREVIEW_LIMIT if approved_total or published_total else 2
+        for (_, label, state, reason), strategies in sorted(observations.items(), key=lambda item: item[0][0]):
+            if label in seen:
+                continue
+            seen.add(label)
+            profile = strategies[0] + (f" 외 {len(strategies) - 1}전략" if len(strategies) > 1 else "")
+            lines.append(f"• <b>{label}</b> · {profile}\n  {state} / {reason}")
+            if len(seen) >= preview_limit:
+                break
+        if len({key[1] for key in observations}) > len(seen):
+            lines.append("전체 전략 후보는 하단 MONE 앱에서 확인")
+    if market == "kr":
+        lines.extend(["", *_lens_lines(basis)])
+    lines.extend(["", *_performance_lines(market), "", *_health_lines()])
+    return _pages(header, lines)
 
 
 def build_recommendation_section(
@@ -1006,73 +1190,56 @@ def _parse_market_arg() -> str:
     return "all"
 
 
+def _compact_events(section: str, label: str, limit: int) -> list[str]:
+    if not section:
+        return []
+    lines = [line.strip() for line in section.splitlines() if line.strip()]
+    bullets = [line for line in lines[1:] if line.startswith("•")]
+    if not bullets:
+        return []
+    shown = [f"• {label} {line.removeprefix('•').strip()}" for line in bullets[:limit]]
+    if len(bullets) > limit:
+        shown[-1] += f" 외 {len(bullets) - limit}건"
+    return shown
+
+
 def main() -> int:
     market = _parse_market_arg()
     if market not in ("kr", "us", "all"):
         market = "all"
-
-    tz = ZoneInfo("Asia/Seoul") if market != "us" else ZoneInfo("America/New_York")
-    now = datetime.now(tz).strftime("%Y-%m-%d %H:%M %Z")
-    mkt_label = {"kr": "🇰🇷 국장", "us": "🇺🇸 미장", "all": "국장+미장"}[market]
-    print(f"[{now}] 일일 요약 알림 시작 (market={market})")
-
-    observation_ok = True
-    for active_market in (("kr", "us") if market == "all" else (market,)):
-        for message in build_observation_messages(active_market):
+    markets = ("kr", "us") if market == "all" else (market,)
+    ok = True
+    for active_market in markets:
+        briefings = build_observation_messages(active_market)
+        earnings, _ = build_earnings_risk_section(active_market)
+        economic = build_economic_section(active_market)
+        news = build_market_news_section(active_market)
+        dart = build_dart_section() if active_market == "kr" else ""
+        event_lines = (
+            _compact_events(economic, "경제", 2)
+            + _compact_events(earnings, "실적", 2)
+            + _compact_events(news, "뉴스", 1)
+            + _compact_events(dart, "공시", 1)
+        )
+        if event_lines:
+            event_lines.insert(0, "<b>오늘의 주요 일정·뉴스</b>")
+            if economic or earnings:
+                event_lines.append("  발표 전후 갭 추격·신규 진입 재평가")
+        event_lines.append("<a href='https://mone-by-agnas.vercel.app'>📱 MONE 앱 열기</a>")
+        # Keep the normal briefing in one message. Split at full lines if unusually
+        # long event titles or unexpected report content exceed Telegram's limit.
+        addon = "\n".join(event_lines)
+        if len((briefings[-1] + "\n\n" + addon).encode("utf-16-le")) <= 7600:
+            briefings[-1] += "\n\n" + addon
+        else:
+            briefings.extend(_pages(f"<b>MONE {'국장' if active_market == 'kr' else '미장'} 주요 일정</b>", event_lines))
+        for message in briefings:
+            print(f"메시지 길이: {len(message)}자")
             if not _send(message):
-                observation_ok = False
+                ok = False
                 break
 
-    header = f"🤖 <b>MONE {mkt_label} 투자 점검</b>\n{now}"
-    if DELAY_NOTICE:
-        header += f"\n{DELAY_NOTICE}"
-    sections = [header]
-
-    # 국장 블록
-    if market in ("kr", "all"):
-        kr_earn, kr_earn_symbols = build_earnings_risk_section("kr")
-        kr_economic = build_economic_section("kr")
-        if kr_economic:
-            sections.append(kr_economic)
-        kr_mkt = build_market_news_section("kr")
-        if kr_mkt:
-            sections.append(kr_mkt)
-        kr_rec = build_recommendation_section("kr", kr_earn_symbols)
-        if kr_rec:
-            sections.append("\n" + kr_rec)
-        if kr_earn:
-            sections.append(kr_earn)
-        dart = build_dart_section()
-        if dart:
-            sections.append(dart)
-
-    # 미장 블록
-    if market in ("us", "all"):
-        us_earn, us_earn_symbols = build_earnings_risk_section("us")
-        us_economic = build_economic_section("us")
-        if us_economic:
-            sections.append(us_economic)
-        us_mkt = build_market_news_section("us")
-        if us_mkt:
-            sections.append(us_mkt)
-        us_rec = build_recommendation_section("us", us_earn_symbols)
-        if us_rec:
-            sections.append("\n" + us_rec)
-        if us_earn:
-            sections.append(us_earn)
-
-    sections.append("\n<a href='https://mone-by-agnas.vercel.app'>📱 MONE 앱 열기</a>")
-
-    message = "\n".join(sections)
-    # 텔레그램 최대 4096자 제한
-    if len(message) > 4000:
-        message = message[:3980] + "\n...(생략)"
-    print(f"메시지 길이: {len(message)}자")
-
-    ok = _send(message) and observation_ok
     print("미리보기 완료" if DRY_RUN and ok else "전송 완료" if ok else "전송 실패")
-    # GitHub Actions가 실제 전송 실패를 '성공'으로 기록하면 운영자가 알 방법이 없다.
-    # 비밀값 누락·API 거절·네트워크 실패 모두 실행 실패로 올려 재발을 드러낸다.
     return 0 if ok else 1
 
 
