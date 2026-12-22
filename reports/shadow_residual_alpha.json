@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-22T13:07:51.673789+00:00",
+  "generatedAt": "2026-12-22T18:49:14.804727+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -57,7 +57,7 @@
     "fingerprint": "7f3642213237690bb880"
   },
   "data": {
-    "rawJournalRows": 7277,
+    "rawJournalRows": 7285,
     "forwardIndependentRows": 532,
     "labeledIndependentDecisions": 506,
     "distinctSignalDates": 27,
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 1,
+    "predictionJournalRows": 0,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,7 +139,7 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 1,
+      "appendedRows": 0,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
@@ -147,50 +147,27 @@
       "immutableConflicts": 0,
       "schemaError": null,
       "recordMarket": "all",
-      "candidateRowsConsidered": 1
+      "candidateRowsConsidered": 0
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 1,
+      "predictionRows": 0,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 1,
+      "unresolvedPredictions": 0,
       "immutableConflicts": 0,
       "schemaError": null
     },
     "integrityBlockingReasons": []
   },
   "summary": {
-    "candidates": 1,
-    "predicted": 1,
-    "positiveLower90": 1,
+    "candidates": 0,
+    "predicted": 0,
+    "positiveLower90": 0,
     "evidenceStatus": "WAIT"
   },
-  "predictions": [
-    {
-      "candidateKey": "d205ae5a74194f1b7ba740e5",
-      "economicEventKey": "265566204d2b08160418ff89",
-      "signalDate": "2026-12-22",
-      "generatedAt": "2026-12-22T13:07:35.576221+00:00",
-      "market": "kr",
-      "mode": "conservative",
-      "horizon": "mid",
-      "symbol": "457190",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "e148d7d187d6eb9c6d3ed8844a16569ac5f8871c08900564d0704a36bb4cf2e2",
-      "modelInstanceFingerprint": "96c420fd4cb5a11671c8ef1b",
-      "trainRows": 506,
-      "trainDates": 27,
-      "status": "PREDICTED",
-      "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 21.172294,
-      "predictionLower90Pct": 3.122322,
-      "baselinePredictionPct": -3.218025,
-      "predictionId": "29dcce1dcb8b104738a6af6edb23",
-      "forwardSealStatus": "SEALED_FORWARD"
-    }
-  ],
+  "predictions": [],
   "forwardOosAudit": [],
   "researchOosAudit": [
     {
