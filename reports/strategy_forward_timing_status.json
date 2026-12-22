@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:14:54.764497+09:00",
+  "generatedAt": "2026-12-22T21:33:12.616682+09:00",
   "status": "SHADOW_ONLY",
   "policyFingerprint": "04ba3e9754c069470330c2e062e56628c705717296198c78b1c918c423ae81fb",
   "policy": {
@@ -75,7 +75,7 @@
     "maxDrawdownPct": 8.0
   },
   "recording": {
-    "kr": "NO_VALID_SIGNALS",
+    "kr": "SEALED",
     "us": "NO_VALID_SIGNALS"
   },
   "readyForReview": 0,
@@ -120,61 +120,753 @@
   "observationEvidence": {
     "version": "closed-session-observations-v1",
     "recording": {
-      "kr": "ALREADY_SEALED",
+      "kr": "SEALED",
       "us": "ALREADY_SEALED"
     },
     "paperOnly": true,
     "markets": {
       "kr": {
-        "signalDates": 10,
-        "latestSignalDate": "2026-12-21",
+        "signalDates": 11,
+        "latestSignalDate": "2026-12-22",
         "latestBatch": {
-          "sealedAt": "2026-12-21T22:05:45.295989+09:00",
+          "sealedAt": "2026-12-22T21:33:12.616682+09:00",
           "regime": "BEAR",
-          "generationTimestamp": "2026-12-21T13:03:55.853704+00:00",
+          "generationTimestamp": "2026-12-22T12:31:07.354381+00:00",
           "filterStages": {
             "conservative_short": {
+              "REGIME_SCORE_FLOOR": 937,
               "PUBLISHED": 0,
               "NOT_REACHED_AFTER_LIMIT": 0
             },
             "conservative_swing": {
+              "REGIME_SCORE_FLOOR": 937,
               "PUBLISHED": 0,
               "NOT_REACHED_AFTER_LIMIT": 0
             },
             "conservative_mid": {
-              "PUBLISHED": 0,
+              "MA_TREND": 1,
+              "REGIME_SCORE_FLOOR": 935,
+              "PUBLISHED": 1,
               "NOT_REACHED_AFTER_LIMIT": 0
             },
             "balanced_short": {
+              "REGIME_SCORE_FLOOR": 937,
               "PUBLISHED": 0,
               "NOT_REACHED_AFTER_LIMIT": 0
             },
             "balanced_swing": {
+              "REGIME_SCORE_FLOOR": 937,
               "PUBLISHED": 0,
               "NOT_REACHED_AFTER_LIMIT": 0
             },
             "balanced_mid": {
+              "REGIME_SCORE_FLOOR": 937,
               "PUBLISHED": 0,
               "NOT_REACHED_AFTER_LIMIT": 0
             },
             "aggressive_short": {
-              "MARKET_MODE_DISABLED": 0
+              "MARKET_MODE_DISABLED": 937
             },
             "aggressive_swing": {
-              "MARKET_MODE_DISABLED": 0
+              "MARKET_MODE_DISABLED": 937
             },
             "aggressive_mid": {
-              "MARKET_MODE_DISABLED": 0
+              "MARKET_MODE_DISABLED": 937
             }
           },
-          "candidates": []
+          "candidates": [
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "001450",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 44850.0,
+                "stop": 42616.92857142857,
+                "target": 49316.142857142855,
+                "score": 10.46443328488229,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 46250.0
+              },
+              "name": "현대해상",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +21.9% · 지수 대비 +18.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000370",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 7490.0,
+                "stop": 7041.2,
+                "target": 8387.6,
+                "score": 7.643658799141248,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 7790.0
+              },
+              "name": "한화손해보험",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +18.3% · 지수 대비 +15.1%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "031980",
+                "mode": "conservative",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 152400.0,
+                "stop": 138790.2857142857,
+                "target": 179619.42857142858,
+                "score": 6.359598587390034,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 167400.0
+              },
+              "name": "피에스케이홀딩스",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +23.1% · 지수 대비 +19.8%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 200070.0,
+                "target": 265860.0,
+                "score": 94.91954062349527,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +111.0% · 지수 대비 +107.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "018260",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 289500.0,
+                "stop": 257898.2142857143,
+                "target": 352703.5714285714,
+                "score": 49.68232535803653,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 313500.0
+              },
+              "name": "삼성에스디에스",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +61.9% · 지수 대비 +58.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "272210",
+                "mode": "conservative",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 71800.0,
+                "stop": 65843.92857142857,
+                "target": 83712.14285714286,
+                "score": 42.47144133616957,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 71900.0
+              },
+              "name": "한화시스템",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +55.1% · 지수 대비 +51.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 228000.0,
+                "stop": 196373.92857142858,
+                "target": 291252.14285714284,
+                "score": 72.91085693036645,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +60.6% · 지수 대비 +87.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 77800.0,
+                "stop": 68195.0,
+                "target": 97010.0,
+                "score": 67.40167146288621,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +50.8% · 지수 대비 +77.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "conservative",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 192760.0,
+                "target": 280480.0,
+                "score": 66.5431026404962,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +52.4% · 지수 대비 +79.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "008930",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 58600.0,
+                "stop": 48873.57142857143,
+                "target": 78052.85714285714,
+                "score": 131.5306308496014,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 63400.0
+              },
+              "name": "한미사이언스",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +97.6% · 지수 대비 +140.5%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "161890",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 131400.0,
+                "stop": 113131.07142857142,
+                "target": 167937.85714285716,
+                "score": 88.12656825200517,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 145000.0
+              },
+              "name": "한국콜마",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +51.9% · 지수 대비 +94.8%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000400",
+                "mode": "conservative",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 2640.0,
+                "stop": 2466.0535714285716,
+                "target": 2987.892857142857,
+                "score": 85.82377859952244,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 2750.0
+              },
+              "name": "롯데손해보험",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +45.4% · 지수 대비 +88.2%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "031980",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 152400.0,
+                "stop": 136388.57142857142,
+                "target": 187625.14285714284,
+                "score": 31.39181338089595,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 167400.0
+              },
+              "name": "피에스케이홀딩스",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +23.1% · 지수 대비 +19.8%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "087010",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 102100.0,
+                "stop": 91068.57142857143,
+                "target": 126369.14285714286,
+                "score": 30.37224131641505,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 107000.0
+              },
+              "name": "펩트론",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +22.4% · 지수 대비 +19.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "001450",
+                "mode": "balanced",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 44850.0,
+                "stop": 42222.857142857145,
+                "target": 50629.71428571428,
+                "score": 29.551647791235204,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 46250.0
+              },
+              "name": "현대해상",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +21.9% · 지수 대비 +18.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 196200.0,
+                "target": 278760.0,
+                "score": 163.19635629696748,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +111.0% · 지수 대비 +107.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "018260",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 289500.0,
+                "stop": 252321.42857142858,
+                "target": 371292.85714285716,
+                "score": 89.52555985937335,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 313500.0
+              },
+              "name": "삼성에스디에스",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +61.9% · 지수 대비 +58.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "298380",
+                "mode": "balanced",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 53100.0,
+                "stop": 44898.21428571429,
+                "target": 71143.92857142858,
+                "score": 83.71000377116624,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 54900.0
+              },
+              "name": "에이비엘바이오",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +58.0% · 지수 대비 +54.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 228000.0,
+                "stop": 190792.85714285716,
+                "target": 309855.7142857143,
+                "score": 117.78380154786923,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +60.6% · 지수 대비 +87.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 187600.0,
+                "target": 297680.0,
+                "score": 105.49054993109928,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +52.4% · 지수 대비 +79.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "balanced",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 77800.0,
+                "stop": 66500.0,
+                "target": 102660.0,
+                "score": 103.10152182300843,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +50.8% · 지수 대비 +77.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "008930",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 58600.0,
+                "stop": 47157.142857142855,
+                "target": 83774.28571428571,
+                "score": 189.30921523065433,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 63400.0
+              },
+              "name": "한미사이언스",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +97.6% · 지수 대비 +140.5%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "161890",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 131400.0,
+                "stop": 109907.14285714286,
+                "target": 178684.28571428574,
+                "score": 120.71180225265476,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 145000.0
+              },
+              "name": "한국콜마",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +51.9% · 지수 대비 +94.8%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "028050",
+                "mode": "balanced",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 71300.0,
+                "stop": 61185.71428571429,
+                "target": 93551.42857142858,
+                "score": 112.68609069968409,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 73800.0
+              },
+              "name": "삼성E&A",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +46.6% · 지수 대비 +89.4%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "087010",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 102100.0,
+                "stop": 89413.85714285714,
+                "target": 133815.35714285713,
+                "score": 52.20082395409689,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 107000.0
+              },
+              "name": "펩트론",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +22.4% · 지수 대비 +19.2%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "001450",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 44850.0,
+                "stop": 41828.78571428572,
+                "target": 52403.03571428571,
+                "score": 39.60516989068271,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 46250.0
+              },
+              "name": "현대해상",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +21.9% · 지수 대비 +18.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "aggressive",
+                "horizon": "short",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 198264.0,
+                "target": 281340.0,
+                "score": 36.25473337962622,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 5거래일 수익 +17.5% · 지수 대비 +14.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 192330.0,
+                "target": 296175.0,
+                "score": 223.18025251705248,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +111.0% · 지수 대비 +107.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "018260",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 289500.0,
+                "stop": 246744.64285714287,
+                "target": 396388.39285714284,
+                "score": 120.48193569829952,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 313500.0
+              },
+              "name": "삼성에스디에스",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +61.9% · 지수 대비 +58.6%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "298380",
+                "mode": "aggressive",
+                "horizon": "swing",
+                "day": "2026-12-22",
+                "entry": 53100.0,
+                "stop": 43667.94642857143,
+                "target": 76680.13392857142,
+                "score": 113.67843125622869,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 54900.0
+              },
+              "name": "에이비엘바이오",
+              "reason": "상승·지수 대비 상대강세 · 20거래일 수익 +58.0% · 지수 대비 +54.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "000650",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 228000.0,
+                "stop": 185211.7857142857,
+                "target": 334970.5357142857,
+                "score": 151.00002893476398,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 246500.0
+              },
+              "name": "천일고속",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +60.6% · 지수 대비 +87.5%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "310210",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 222000.0,
+                "stop": 182440.0,
+                "target": 320900.0,
+                "score": 136.14507776831516,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 221000.0
+              },
+              "name": "보로노이",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +52.4% · 지수 대비 +79.3%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "121600",
+                "mode": "aggressive",
+                "horizon": "mid",
+                "day": "2026-12-22",
+                "entry": 77800.0,
+                "stop": 64805.0,
+                "target": 110287.5,
+                "score": 125.01517331280394,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 86300.0
+              },
+              "name": "나노신소재",
+              "reason": "상승·지수 대비 상대강세 · 60거래일 수익 +50.8% · 지수 대비 +77.7%p",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "008930",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 58600.0,
+                "stop": 45440.71428571429,
+                "target": 91498.21428571429,
+                "score": 237.78864072766598,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 63400.0
+              },
+              "name": "한미사이언스",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +97.6% · 지수 대비 +140.5%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "161890",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 131400.0,
+                "stop": 106683.21428571429,
+                "target": 193191.9642857143,
+                "score": 146.21101402354282,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 145000.0
+              },
+              "name": "한국콜마",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +51.9% · 지수 대비 +94.8%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            },
+            {
+              "signal": {
+                "market": "kr",
+                "symbol": "028050",
+                "mode": "aggressive",
+                "horizon": "long",
+                "day": "2026-12-22",
+                "entry": 71300.0,
+                "stop": 59668.57142857143,
+                "target": 100378.57142857142,
+                "score": 134.71807334467218,
+                "entry_method": "OBSERVE",
+                "breakout_trigger": 73800.0
+              },
+              "name": "삼성E&A",
+              "reason": "상승·지수 대비 상대강세 · 126거래일 수익 +46.6% · 지수 대비 +89.4%p · 60·120일 추세 확인",
+              "regime": "BEAR",
+              "setup": "상승·지수 대비 상대강세"
+            }
+          ]
         },
         "results": [
           {
             "regime": "BEAR",
             "mode": "aggressive",
             "horizon": "long",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -189,7 +881,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -204,7 +896,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -226,7 +918,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -241,7 +933,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -263,7 +955,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -278,7 +970,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -300,7 +992,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -315,7 +1007,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -337,7 +1029,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -352,7 +1044,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -369,7 +1061,7 @@
             "regime": "BEAR",
             "mode": "aggressive",
             "horizon": "mid",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -384,7 +1076,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -399,7 +1091,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -421,7 +1113,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -436,7 +1128,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -458,7 +1150,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -473,7 +1165,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -495,7 +1187,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -510,7 +1202,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -532,7 +1224,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -547,7 +1239,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -564,7 +1256,7 @@
             "regime": "BEAR",
             "mode": "aggressive",
             "horizon": "short",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -579,7 +1271,7 @@
                   "worstNetTradePct": -10.2732,
                   "profitFactor": 0.0363,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -594,7 +1286,7 @@
                   "worstNetTradePct": -10.4527,
                   "profitFactor": 0.027,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -616,7 +1308,7 @@
                   "worstNetTradePct": -10.7979,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -631,7 +1323,7 @@
                   "worstNetTradePct": -10.9764,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -653,7 +1345,7 @@
                   "worstNetTradePct": -9.7423,
                   "profitFactor": 0.0816,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -668,7 +1360,7 @@
                   "worstNetTradePct": -9.9228,
                   "profitFactor": 0.0708,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -691,7 +1383,7 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 2,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -707,7 +1399,7 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 2,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -729,7 +1421,7 @@
                   "worstNetTradePct": -9.5639,
                   "profitFactor": 0.3249,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -744,7 +1436,7 @@
                   "worstNetTradePct": -9.7448,
                   "profitFactor": 0.3071,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -761,7 +1453,7 @@
             "regime": "BEAR",
             "mode": "aggressive",
             "horizon": "swing",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -776,7 +1468,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -791,7 +1483,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -813,7 +1505,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -828,7 +1520,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -850,7 +1542,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -865,7 +1557,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -887,7 +1579,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -902,7 +1594,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -924,7 +1616,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -939,7 +1631,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -956,7 +1648,7 @@
             "regime": "BEAR",
             "mode": "balanced",
             "horizon": "long",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -971,7 +1663,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -986,7 +1678,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1008,7 +1700,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1023,7 +1715,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1045,7 +1737,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1060,7 +1752,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1082,7 +1774,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1097,7 +1789,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1119,7 +1811,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1134,7 +1826,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1151,7 +1843,7 @@
             "regime": "BEAR",
             "mode": "balanced",
             "horizon": "mid",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -1166,7 +1858,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1181,7 +1873,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1203,7 +1895,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1218,7 +1910,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1240,7 +1932,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1255,7 +1947,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1277,7 +1969,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1292,7 +1984,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1314,7 +2006,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1329,7 +2021,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1346,7 +2038,7 @@
             "regime": "BEAR",
             "mode": "balanced",
             "horizon": "short",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -1361,7 +2053,7 @@
                   "worstNetTradePct": -9.0631,
                   "profitFactor": 0.041,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -1376,7 +2068,7 @@
                   "worstNetTradePct": -9.245,
                   "profitFactor": 0.0304,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1398,7 +2090,7 @@
                   "worstNetTradePct": -9.5949,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -1413,7 +2105,7 @@
                   "worstNetTradePct": -9.7757,
                   "profitFactor": 0.0,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1435,7 +2127,7 @@
                   "worstNetTradePct": -8.525,
                   "profitFactor": 0.0933,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -1450,7 +2142,7 @@
                   "worstNetTradePct": -8.7079,
                   "profitFactor": 0.0807,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1473,7 +2165,7 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 3,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -1489,7 +2181,7 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 3,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1511,7 +2203,7 @@
                   "worstNetTradePct": -8.3442,
                   "profitFactor": 0.4121,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -1526,7 +2218,7 @@
                   "worstNetTradePct": -8.5275,
                   "profitFactor": 0.3802,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1543,7 +2235,7 @@
             "regime": "BEAR",
             "mode": "balanced",
             "horizon": "swing",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -1558,7 +2250,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1573,7 +2265,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1595,7 +2287,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1610,7 +2302,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1632,7 +2324,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1647,7 +2339,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1669,7 +2361,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1684,7 +2376,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1706,7 +2398,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1721,7 +2413,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1738,7 +2430,7 @@
             "regime": "BEAR",
             "mode": "conservative",
             "horizon": "long",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -1753,7 +2445,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1768,7 +2460,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1790,7 +2482,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1805,7 +2497,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1827,7 +2519,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1842,7 +2534,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1864,7 +2556,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1879,7 +2571,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1901,7 +2593,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1916,7 +2608,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1933,7 +2625,7 @@
             "regime": "BEAR",
             "mode": "conservative",
             "horizon": "mid",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -1948,7 +2640,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -1963,7 +2655,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -1985,7 +2677,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2000,7 +2692,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2022,7 +2714,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2037,7 +2729,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2059,7 +2751,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2074,7 +2766,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2096,7 +2788,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2111,7 +2803,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2128,7 +2820,7 @@
             "regime": "BEAR",
             "mode": "conservative",
             "horizon": "short",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -2143,7 +2835,7 @@
                   "worstNetTradePct": -7.8529,
                   "profitFactor": 0.0512,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -2158,7 +2850,7 @@
                   "worstNetTradePct": -8.0372,
                   "profitFactor": 0.0371,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2181,7 +2873,7 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -2197,7 +2889,7 @@
                   "profitFactor": 0.0,
                   "excluded": {
                     "not_filled": 1,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2219,7 +2911,7 @@
                   "worstNetTradePct": -7.3077,
                   "profitFactor": 0.1182,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -2234,7 +2926,7 @@
                   "worstNetTradePct": -7.4931,
                   "profitFactor": 0.0997,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2257,7 +2949,7 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 3,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -2273,7 +2965,7 @@
                   "profitFactor": null,
                   "excluded": {
                     "not_filled": 3,
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2295,7 +2987,7 @@
                   "worstNetTradePct": -7.1245,
                   "profitFactor": 0.5626,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "doubleSlippage": {
@@ -2310,7 +3002,7 @@
                   "worstNetTradePct": -7.3103,
                   "profitFactor": 0.5148,
                   "excluded": {
-                    "outside_mature_window": 9
+                    "outside_mature_window": 12
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2327,7 +3019,7 @@
             "regime": "BEAR",
             "mode": "conservative",
             "horizon": "swing",
-            "sealedSignals": 12,
+            "sealedSignals": 15,
             "entryMethods": {
               "NEXT_OPEN": {
                 "normalCosts": {
@@ -2342,7 +3034,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2357,7 +3049,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2379,7 +3071,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2394,7 +3086,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2416,7 +3108,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2431,7 +3123,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2453,7 +3145,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2468,7 +3160,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -2490,7 +3182,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "doubleSlippage": {
@@ -2505,7 +3197,7 @@
                   "worstNetTradePct": null,
                   "profitFactor": null,
                   "excluded": {
-                    "outside_mature_window": 12
+                    "outside_mature_window": 15
                   }
                 },
                 "netReturnUpliftPp": {
@@ -4938,8 +5630,8 @@
   },
   "coverage": {
     "kr": {
-      "signalDates": 3,
-      "latestSignalDate": "2026-12-18"
+      "signalDates": 4,
+      "latestSignalDate": "2026-12-22"
     },
     "us": {
       "signalDates": 0,
@@ -5042,7 +5734,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -5184,7 +5876,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -5235,13 +5927,13 @@
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
-      "sealedSignals": 3,
+      "sealedSignals": 4,
       "publishedMethods": {
-        "OBSERVE": 3
+        "OBSERVE": 4
       },
       "paperTimingComparisons": {
         "NEXT_OPEN": {
-          "sealedSignals": 3,
+          "sealedSignals": 4,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -5254,13 +5946,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 3
+              "outside_mature_window": 4
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "NEXT_CLOSE": {
-          "sealedSignals": 3,
+          "sealedSignals": 4,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -5273,13 +5965,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 3
+              "outside_mature_window": 4
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "LIMIT_TOUCH": {
-          "sealedSignals": 3,
+          "sealedSignals": 4,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -5292,13 +5984,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 3
+              "outside_mature_window": 4
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "BREAKOUT_CONFIRM_CLOSE": {
-          "sealedSignals": 3,
+          "sealedSignals": 4,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -5311,13 +6003,13 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 3
+              "outside_mature_window": 4
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
         },
         "PULLBACK_RECLAIM": {
-          "sealedSignals": 3,
+          "sealedSignals": 4,
           "filledComparison": {
             "trades": 0,
             "signalDates": 0,
@@ -5330,7 +6022,7 @@
             "worstNetTradePct": null,
             "profitFactor": null,
             "excluded": {
-              "outside_mature_window": 3
+              "outside_mature_window": 4
             }
           },
           "status": "PAPER_TIMING_COMPARISON"
@@ -5338,7 +6030,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -5353,7 +6045,7 @@
         "worstNetTradePct": null,
         "profitFactor": null,
         "excluded": {
-          "no_executable_entry_plan": 3
+          "no_executable_entry_plan": 4
         }
       },
       "challenger": {
@@ -5368,7 +6060,7 @@
         "worstNetTradePct": null,
         "profitFactor": null,
         "excluded": {
-          "no_executable_entry_plan": 3
+          "no_executable_entry_plan": 4
         }
       },
       "doubleSlippage": {
@@ -5383,7 +6075,7 @@
         "worstNetTradePct": null,
         "profitFactor": null,
         "excluded": {
-          "no_executable_entry_plan": 3
+          "no_executable_entry_plan": 4
         }
       },
       "status": "COLLECTING",
@@ -5628,7 +6320,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -5770,7 +6462,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -5912,7 +6604,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -6196,7 +6888,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -6338,7 +7030,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
@@ -6480,7 +7172,7 @@
       },
       "timingEvidence": {
         "eligibleSignals": 0,
-        "developmentSessions": 8,
+        "developmentSessions": 9,
         "status": "COLLECTING_DEVELOPMENT"
       },
       "baseline": {
