@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T04:14:34.058094+00:00",
+  "generatedAt": "2026-12-22T19:58:42.742724+00:00",
   "basis": {
     "positionFraction": 0.1,
     "startNav": 100.0,
@@ -9,8 +9,8 @@
     "forwardSourcesOnly": true
   },
   "dataQuality": {
-    "totalTrades": 2897,
-    "estimatedTimingTrades": 2897,
+    "totalTrades": 2898,
+    "estimatedTimingTrades": 2898,
     "estimatedTimingNote": "exitDate가 없는 과거 정산분은 만기일로 실현 시점을 근사했다. 곡선의 시점 정확도만 영향받고 최종 NAV는 영향받지 않는다.",
     "excluded": {
       "nonRealized": 283,
@@ -26,9 +26,9 @@
   },
   "byRegime": {
     "UNRECORDED": {
-      "trades": 2897,
-      "winRate": 0.4018,
-      "avgReturnPct": -0.2602,
+      "trades": 2898,
+      "winRate": 0.402,
+      "avgReturnPct": -0.2601,
       "sampleWarning": null
     }
   },
@@ -2234,16 +2234,16 @@
       ]
     },
     "conservative_mid": {
-      "trades": 519,
-      "nav": 80.96,
-      "totalReturnPct": -19.04,
-      "winRate": 0.2351,
-      "avgReturnPct": -0.4052,
-      "avgGainPct": 0.993,
+      "trades": 520,
+      "nav": 80.967,
+      "totalReturnPct": -19.033,
+      "winRate": 0.2365,
+      "avgReturnPct": -0.4043,
+      "avgGainPct": 0.9856,
       "avgLossPct": -0.8349,
-      "payoffRatio": 1.189,
+      "payoffRatio": 1.181,
       "maxDrawdownPct": 19.42,
-      "estimatedTimingTrades": 519,
+      "estimatedTimingTrades": 520,
       "curve": [
         {
           "date": "2026-08-12",
@@ -5356,6 +5356,12 @@
         {
           "date": "2026-12-22",
           "nav": 80.96,
+          "symbol": "MCD",
+          "returnPct": 0.0869
+        },
+        {
+          "date": "2026-12-23",
+          "nav": 80.967,
           "symbol": "MCD",
           "returnPct": 0.0869
         }
