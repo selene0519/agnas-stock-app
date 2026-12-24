@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-24T18:20:02.797587+00:00",
+  "generatedAt": "2026-12-24T19:34:31.119978+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 34,
+    "predictionJournalRows": 0,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,23 +139,23 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 34,
+      "appendedRows": 0,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "all",
-      "candidateRowsConsidered": 34
+      "recordMarket": "none",
+      "candidateRowsConsidered": 0
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 34,
+      "predictionRows": 0,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 34,
+      "unresolvedPredictions": 0,
       "immutableConflicts": 0,
       "schemaError": null
     },
@@ -188,7 +188,7 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "7919335b70c85d8393416fa8e097",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "852557621cfd3e142e4d9c05",
@@ -210,7 +210,7 @@
       "predictionLower90Pct": -20.305016,
       "baselinePredictionPct": -3.218025,
       "predictionId": "75f04168e468f1c1b9d0c2e7d90a",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "f83743297a801f8b6d9428c6",
@@ -232,7 +232,7 @@
       "predictionLower90Pct": -16.892217,
       "baselinePredictionPct": -3.218025,
       "predictionId": "22cbd5e3ea1ac69c476a919fee28",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "15f605f2ccf91862562d9a8b",
@@ -254,7 +254,7 @@
       "predictionLower90Pct": -23.406649,
       "baselinePredictionPct": -3.218025,
       "predictionId": "c3edf9a58a380920ff39c12dbdab",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "e4708452b39d8510b31f795a",
@@ -276,7 +276,7 @@
       "predictionLower90Pct": -14.608014,
       "baselinePredictionPct": -3.218025,
       "predictionId": "223ead32bf7ec0b89492f9f49c70",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "a5553a7ac8052f458ad09780",
@@ -298,7 +298,7 @@
       "predictionLower90Pct": -21.071305,
       "baselinePredictionPct": -3.218025,
       "predictionId": "91581b2a3d69ff56e8b1720847da",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "b9b21612023c8bf1fb70c107",
@@ -320,7 +320,7 @@
       "predictionLower90Pct": -11.952296,
       "baselinePredictionPct": -3.218025,
       "predictionId": "af8db69bf25b693ffc06f49a3822",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "7fffa06bc025ca978e991bb3",
@@ -342,7 +342,7 @@
       "predictionLower90Pct": -15.128122,
       "baselinePredictionPct": -3.218025,
       "predictionId": "079c29af3475e16a669eba3b29ae",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "bf45b837b9e92b84e82e6d97",
@@ -364,7 +364,7 @@
       "predictionLower90Pct": -7.071327,
       "baselinePredictionPct": -3.218025,
       "predictionId": "d65901d3c87d854164f11f268993",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "8fbdc81c6acc27fdd0bd1d1b",
@@ -386,7 +386,7 @@
       "predictionLower90Pct": -14.37206,
       "baselinePredictionPct": -3.218025,
       "predictionId": "6b1e6ef97107d9bc674aa95f0c04",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "fd07f5def31010c97750801b",
@@ -408,7 +408,7 @@
       "predictionLower90Pct": -13.801926,
       "baselinePredictionPct": -3.218025,
       "predictionId": "3d7f6d4768dc839533fa2fbc3fe4",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "8be2cd4028b2cd4bc31f5026",
@@ -430,7 +430,7 @@
       "predictionLower90Pct": -9.343355,
       "baselinePredictionPct": -3.218025,
       "predictionId": "94d090542b7d12c71fffd528209e",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "be4412d30bb2c1f92b952275",
@@ -452,7 +452,7 @@
       "predictionLower90Pct": -14.388349,
       "baselinePredictionPct": -3.218025,
       "predictionId": "6968d0bb7ba2d4e6fd76f5527bc4",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "1feb3f2e20ff44a751e998bc",
@@ -474,7 +474,7 @@
       "predictionLower90Pct": -0.698167,
       "baselinePredictionPct": -3.218025,
       "predictionId": "d43869261d5d8d33394effb66620",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "d169aa64e20e45cad232c096",
@@ -496,7 +496,7 @@
       "predictionLower90Pct": -11.465501,
       "baselinePredictionPct": -3.218025,
       "predictionId": "91d25c356624419ec8851d6c801a",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "a2f2364180225b1c52050395",
@@ -518,7 +518,7 @@
       "predictionLower90Pct": -15.859126,
       "baselinePredictionPct": -3.218025,
       "predictionId": "2da09e49548d498568e86b57991c",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "7e014e306075bad2fbc2d3a0",
@@ -540,7 +540,7 @@
       "predictionLower90Pct": -11.902046,
       "baselinePredictionPct": -3.218025,
       "predictionId": "75e5aa39f06ebbb10dc171e6c5c5",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "46fe7bb89f732df305e33cae",
@@ -562,7 +562,7 @@
       "predictionLower90Pct": -17.55693,
       "baselinePredictionPct": -3.218025,
       "predictionId": "58197d28bf821fde7ae3338473b0",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "ebab89ec6aebfc0c4f086e87",
@@ -584,7 +584,7 @@
       "predictionLower90Pct": -10.027922,
       "baselinePredictionPct": -3.218025,
       "predictionId": "a3ad4b85215b2450c027cfa1ef06",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "11b6bd76127373fcf763a565",
@@ -606,7 +606,7 @@
       "predictionLower90Pct": -16.537338,
       "baselinePredictionPct": -3.218025,
       "predictionId": "d326996470448527482bb567b137",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "a2413d80797d9837963e832e",
@@ -628,7 +628,7 @@
       "predictionLower90Pct": -12.895192,
       "baselinePredictionPct": -3.218025,
       "predictionId": "78d26a8c21f084982262170620be",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "898327cdd7daebac1cfccf37",
@@ -650,7 +650,7 @@
       "predictionLower90Pct": -9.374911,
       "baselinePredictionPct": -3.218025,
       "predictionId": "c8c0249f171cb885b1c29f804524",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "ceb450749e32c8a6124505e1",
@@ -672,7 +672,7 @@
       "predictionLower90Pct": -12.373214,
       "baselinePredictionPct": -3.218025,
       "predictionId": "7c446a47a9052ac3f2ef4521f0dd",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "7f9e9f707276d430e6fcfb8a",
@@ -694,7 +694,7 @@
       "predictionLower90Pct": -5.891479,
       "baselinePredictionPct": -3.218025,
       "predictionId": "aef6bc891099856768b04990017f",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "daba05f96fe8a35a57a4c3b4",
@@ -716,7 +716,7 @@
       "predictionLower90Pct": -9.724837,
       "baselinePredictionPct": -3.218025,
       "predictionId": "cc30690035a6e0d5619251a97dea",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "87b62ddb2d2a7a1d813f9fa0",
@@ -738,7 +738,7 @@
       "predictionLower90Pct": -6.36322,
       "baselinePredictionPct": -3.218025,
       "predictionId": "1e771609cb477d076d799bf56f23",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "f774e66c216e7a04b7d37185",
@@ -760,7 +760,7 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "7add40cb24f3a0f6ea283b9a910b",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "f8c6efdcfc21205a59e025fc",
@@ -782,7 +782,7 @@
       "predictionLower90Pct": -2.539094,
       "baselinePredictionPct": -3.218025,
       "predictionId": "4f43f3441c1adc469a78c86209de",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "7703457e9f3a088094e4250a",
@@ -804,7 +804,7 @@
       "predictionLower90Pct": -4.023016,
       "baselinePredictionPct": -3.218025,
       "predictionId": "d9d571f58f42e280c2725afb0050",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "ab4b2b57d6f06237e4139b05",
@@ -826,7 +826,7 @@
       "predictionLower90Pct": 1.520093,
       "baselinePredictionPct": -3.218025,
       "predictionId": "7d331aa4b56624a6ca5cd3c7fd82",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "8d7cca1a0d5e5bb3576e7001",
@@ -848,7 +848,7 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "a8224ed6cbe794c7e4ead7f7760c",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "4c5b2bdf7138cc589499583a",
@@ -870,7 +870,7 @@
       "predictionLower90Pct": -15.211952,
       "baselinePredictionPct": -3.218025,
       "predictionId": "325ad1b01e1a535f44ff2eccd508",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "709fb9d46ed5ff427c50df5b",
@@ -892,7 +892,7 @@
       "predictionLower90Pct": -13.302913,
       "baselinePredictionPct": -3.218025,
       "predictionId": "431ad1ddaeb015d8d941e27bd4cd",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     },
     {
       "candidateKey": "349ebe77d5a4dd5ee1dad612",
@@ -914,7 +914,7 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "0a0031b11642498c96be857668ca",
-      "forwardSealStatus": "SEALED_FORWARD"
+      "forwardSealStatus": "UNSEALED"
     }
   ],
   "forwardOosAudit": [],
@@ -928,8 +928,8 @@
       "trainDates": 23,
       "trainingDataFingerprint": "7fdec0df1ed94ec1e2b608ab01192d6dfb613ba053b664d13646e2fc743e7fd3",
       "modelInstanceFingerprint": "10b3756d346451717c6c0d5b",
-      "predictedResidualAlphaPct": -9.24591819269045,
-      "predictionLower90Pct": -27.586717547823593,
+      "predictedResidualAlphaPct": -9.245918192690446,
+      "predictionLower90Pct": -27.58671754782359,
       "baselinePredictionPct": -3.626818493225629,
       "realizedResidualAlphaPct": -11.535769654400886
     },
@@ -942,8 +942,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": -4.819552862399074,
-      "predictionLower90Pct": -22.92506817322472,
+      "predictedResidualAlphaPct": -4.819552862399002,
+      "predictionLower90Pct": -22.925068173224645,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": -3.217988999620232
     },
@@ -956,8 +956,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": 1.7027611849412876,
-      "predictionLower90Pct": -16.402754125884357,
+      "predictedResidualAlphaPct": 1.7027611849413555,
+      "predictionLower90Pct": -16.40275412588429,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 1.5933615528243246
     },
@@ -970,8 +970,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": -3.147924974184173,
-      "predictionLower90Pct": -21.253440285009816,
+      "predictedResidualAlphaPct": -3.147924974184109,
+      "predictionLower90Pct": -21.253440285009752,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 11.301959060668999
     },
@@ -984,8 +984,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": -4.362806961259869,
-      "predictionLower90Pct": -22.468322272085516,
+      "predictedResidualAlphaPct": -4.362806961259803,
+      "predictionLower90Pct": -22.468322272085448,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 14.440765299758088
     },
@@ -998,8 +998,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": 2.2903741156048323,
-      "predictionLower90Pct": -15.815141195220813,
+      "predictedResidualAlphaPct": 2.290374115604898,
+      "predictionLower90Pct": -15.815141195220747,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 4.934986650276423
     }

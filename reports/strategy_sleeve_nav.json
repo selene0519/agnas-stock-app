@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T03:32:14.959648+00:00",
+  "generatedAt": "2026-12-24T19:34:23.826600+00:00",
   "basis": {
     "positionFraction": 0.1,
     "startNav": 100.0,
@@ -9,11 +9,11 @@
     "forwardSourcesOnly": true
   },
   "dataQuality": {
-    "totalTrades": 2938,
-    "estimatedTimingTrades": 2938,
+    "totalTrades": 2987,
+    "estimatedTimingTrades": 2987,
     "estimatedTimingNote": "exitDate가 없는 과거 정산분은 만기일로 실현 시점을 근사했다. 곡선의 시점 정확도만 영향받고 최종 NAV는 영향받지 않는다.",
     "excluded": {
-      "nonRealized": 286,
+      "nonRealized": 295,
       "replaySource": 0,
       "beforeCleanWindow": 660,
       "unknownSleeve": 0,
@@ -26,9 +26,9 @@
   },
   "byRegime": {
     "UNRECORDED": {
-      "trades": 2938,
-      "winRate": 0.3965,
-      "avgReturnPct": -0.2966,
+      "trades": 2987,
+      "winRate": 0.3944,
+      "avgReturnPct": -0.3042,
       "sampleWarning": null
     }
   },
@@ -36,12 +36,12 @@
   "ranking": [
     "balanced_mid",
     "aggressive_short",
-    "aggressive_swing",
     "balanced_swing",
+    "aggressive_swing",
     "balanced_short",
-    "conservative_swing",
     "conservative_short",
     "aggressive_mid",
+    "conservative_swing",
     "conservative_mid"
   ],
   "sleeves": {
@@ -1470,16 +1470,16 @@
       ]
     },
     "conservative_swing": {
-      "trades": 147,
-      "nav": 89.7928,
-      "totalReturnPct": -10.2072,
-      "winRate": 0.3605,
-      "avgReturnPct": -0.7281,
-      "avgGainPct": 1.914,
-      "avgLossPct": -2.2178,
-      "payoffRatio": 0.863,
-      "maxDrawdownPct": 10.21,
-      "estimatedTimingTrades": 147,
+      "trades": 172,
+      "nav": 85.5952,
+      "totalReturnPct": -14.4048,
+      "winRate": 0.3256,
+      "avgReturnPct": -0.8995,
+      "avgGainPct": 2.1686,
+      "avgLossPct": -2.3807,
+      "payoffRatio": 0.911,
+      "maxDrawdownPct": 14.4,
+      "estimatedTimingTrades": 172,
       "curve": [
         {
           "date": "2026-07-27",
@@ -2362,6 +2362,156 @@
           "nav": 89.7928,
           "symbol": "454910",
           "returnPct": -2.8715
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 89.4265,
+          "symbol": "000270",
+          "returnPct": -4.0794
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 89.0127,
+          "symbol": "003670",
+          "returnPct": -4.6269
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 88.5565,
+          "symbol": "005490",
+          "returnPct": -5.1257
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 88.2498,
+          "symbol": "009540",
+          "returnPct": -3.4624
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.9854,
+          "symbol": "042700",
+          "returnPct": -2.9964
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.7407,
+          "symbol": "058470",
+          "returnPct": -2.7814
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.5234,
+          "symbol": "086520",
+          "returnPct": -2.4761
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.3266,
+          "symbol": "196170",
+          "returnPct": -2.2492
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.2139,
+          "symbol": "207940",
+          "returnPct": -1.29
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 86.9785,
+          "symbol": "267260",
+          "returnPct": -2.6999
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.4306,
+          "symbol": "373220",
+          "returnPct": 5.1985
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 87.1607,
+          "symbol": "375500",
+          "returnPct": -3.087
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 86.9104,
+          "symbol": "454910",
+          "returnPct": -2.8719
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.5268,
+          "symbol": "001440",
+          "returnPct": -4.4135
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.1265,
+          "symbol": "003670",
+          "returnPct": -4.6269
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 85.8283,
+          "symbol": "009540",
+          "returnPct": -3.4625
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.7198,
+          "symbol": "012330",
+          "returnPct": 10.3876
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.4786,
+          "symbol": "058470",
+          "returnPct": -2.7819
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.2644,
+          "symbol": "086520",
+          "returnPct": -2.4766
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.6455,
+          "symbol": "103590",
+          "returnPct": 4.4175
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.5337,
+          "symbol": "207940",
+          "returnPct": -1.29
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.3588,
+          "symbol": "373220",
+          "returnPct": -2.0207
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 86.0923,
+          "symbol": "375500",
+          "returnPct": -3.0867
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 85.8417,
+          "symbol": "403870",
+          "returnPct": -2.9104
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 85.5952,
+          "symbol": "454910",
+          "returnPct": -2.8721
         }
       ]
     },
@@ -7032,16 +7182,16 @@
       ]
     },
     "balanced_swing": {
-      "trades": 54,
-      "nav": 92.6074,
-      "totalReturnPct": -7.3926,
-      "winRate": 0.4259,
-      "avgReturnPct": -1.4157,
-      "avgGainPct": 1.1888,
-      "avgLossPct": -3.3482,
-      "payoffRatio": 0.355,
-      "maxDrawdownPct": 8.71,
-      "estimatedTimingTrades": 54,
+      "trades": 78,
+      "nav": 93.5491,
+      "totalReturnPct": -6.4509,
+      "winRate": 0.4231,
+      "avgReturnPct": -0.8448,
+      "avgGainPct": 2.9704,
+      "avgLossPct": -3.6425,
+      "payoffRatio": 0.815,
+      "maxDrawdownPct": 10.83,
+      "estimatedTimingTrades": 78,
       "curve": [
         {
           "date": "2026-08-06",
@@ -7366,6 +7516,150 @@
           "nav": 92.6074,
           "symbol": "454910",
           "returnPct": -3.9532
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 93.7589,
+          "symbol": "000270",
+          "returnPct": 12.4335
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 93.4443,
+          "symbol": "003490",
+          "returnPct": -3.355
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 92.8471,
+          "symbol": "003670",
+          "returnPct": -6.3913
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 92.5799,
+          "symbol": "005490",
+          "returnPct": -2.8775
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 92.1379,
+          "symbol": "009540",
+          "returnPct": -4.7739
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 92.46,
+          "symbol": "042660",
+          "returnPct": 3.4948
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 92.106,
+          "symbol": "058470",
+          "returnPct": -3.828
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 91.7925,
+          "symbol": "086520",
+          "returnPct": -3.404
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 91.2991,
+          "symbol": "086790",
+          "returnPct": -5.3751
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 91.0171,
+          "symbol": "196170",
+          "returnPct": -3.0889
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 91.6208,
+          "symbol": "207940",
+          "returnPct": 6.6334
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 92.2338,
+          "symbol": "373220",
+          "returnPct": 6.6902
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 91.8416,
+          "symbol": "375500",
+          "returnPct": -4.2518
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 91.4785,
+          "symbol": "454910",
+          "returnPct": -3.9537
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 90.8939,
+          "symbol": "003670",
+          "returnPct": -6.3913
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 90.4599,
+          "symbol": "009540",
+          "returnPct": -4.774
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 91.6669,
+          "symbol": "012330",
+          "returnPct": 13.3428
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 91.8731,
+          "symbol": "058470",
+          "returnPct": 2.2492
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 91.5603,
+          "symbol": "086520",
+          "returnPct": -3.4047
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 91.9648,
+          "symbol": "103590",
+          "returnPct": 4.4175
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 92.5748,
+          "symbol": "207940",
+          "returnPct": 6.6334
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 93.1941,
+          "symbol": "373220",
+          "returnPct": 6.69
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 92.7979,
+          "symbol": "375500",
+          "returnPct": -4.2521
+        },
+        {
+          "date": "2026-12-25",
+          "nav": 93.5491,
+          "symbol": "403870",
+          "returnPct": 8.0957
         }
       ]
     },
