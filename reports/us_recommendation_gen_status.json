@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:19:57.091806+00:00",
+  "generatedAt": "2026-12-24T22:07:05.403510+00:00",
   "source": "us_ohlcv_quant_scanner",
   "symbols": 158,
   "liveSymbols": 111,
@@ -15,95 +15,98 @@
     "regime": "SIDE",
     "label": "횡보장",
     "scoreAdjust": 0.0,
-    "description": "US SPY 60일 추세 -2.9%, 거래량비 1.00",
+    "description": "US SPY 60일 추세 -2.9%, 거래량비 1.01",
     "benchmark": "SPY",
     "trend60": -2.94,
-    "volRatio": 1.005,
+    "volRatio": 1.009,
     "definition": "trend60+거래량(약추세만)",
     "asOf": "2026-12-24",
     "source": "us_SPY_daily.csv"
   },
   "evFiltered": 0,
   "results": {
-    "conservative_short": 7,
-    "conservative_swing": 0,
-    "conservative_mid": 1,
-    "balanced_short": 7,
+    "conservative_short": 1,
+    "conservative_swing": 1,
+    "conservative_mid": 0,
+    "balanced_short": 0,
     "balanced_swing": 0,
-    "balanced_mid": 2,
-    "aggressive_short": 1,
-    "aggressive_swing": 3,
-    "aggressive_mid": 12
+    "balanced_mid": 1,
+    "aggressive_short": 0,
+    "aggressive_swing": 2,
+    "aggressive_mid": 9
   },
   "filterStages": {
     "conservative_short": {
-      "PROFILE_MISMATCH": 65,
-      "C_volume": 3,
-      "A_ma_align": 21,
-      "H_sector_diversity": 4,
-      "REGIME_SCORE_FLOOR": 41,
-      "PUBLISHED": 7,
+      "PROFILE_MISMATCH": 61,
+      "A_ma_align": 18,
+      "C_volume": 12,
+      "REGIME_SCORE_FLOOR": 49,
+      "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
-      "PROFILE_MISMATCH": 102,
-      "C_volume": 1,
-      "A_ma_align": 10,
-      "REGIME_SCORE_FLOOR": 28,
-      "PUBLISHED": 0,
-      "NOT_REACHED_AFTER_LIMIT": 0
-    },
-    "conservative_mid": {
-      "PROFILE_MISMATCH": 95,
-      "A_ma_align": 11,
-      "C_volume": 2,
-      "D_distance_ma20": 1,
+      "PROFILE_MISMATCH": 78,
+      "C_volume": 9,
+      "A_ma_align": 22,
       "REGIME_SCORE_FLOOR": 31,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
+    "conservative_mid": {
+      "C_volume": 13,
+      "A_ma_align": 7,
+      "PROFILE_MISMATCH": 94,
+      "D_distance_ma20": 1,
+      "REGIME_SCORE_FLOOR": 26,
+      "PUBLISHED": 0,
+      "NOT_REACHED_AFTER_LIMIT": 0
+    },
     "balanced_short": {
-      "PROFILE_MISMATCH": 65,
-      "A_ma_align": 5,
-      "REGIME_SCORE_FLOOR": 64,
-      "PUBLISHED": 7,
+      "PROFILE_MISMATCH": 53,
+      "REGIME_SCORE_FLOOR": 88,
+      "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
-      "PROFILE_MISMATCH": 83,
-      "A_ma_align": 4,
-      "REGIME_SCORE_FLOOR": 54,
+      "PROFILE_MISMATCH": 73,
+      "A_ma_align": 1,
+      "REGIME_SCORE_FLOOR": 67,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_mid": {
-      "PROFILE_MISMATCH": 91,
-      "B_rsi": 2,
-      "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 45,
-      "PUBLISHED": 2,
-      "NOT_REACHED_AFTER_LIMIT": 0
-    },
-    "aggressive_short": {
-      "PROFILE_MISMATCH": 70,
-      "A_ma_align": 6,
-      "REGIME_SCORE_FLOOR": 64,
+      "PROFILE_MISMATCH": 79,
+      "B_rsi": 3,
+      "C_volume": 1,
+      "A_ma_align": 3,
+      "REGIME_SCORE_FLOOR": 54,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
-    "aggressive_swing": {
+    "aggressive_short": {
+      "PROFILE_MISMATCH": 45,
+      "A_ma_align": 3,
       "C_volume": 1,
-      "PROFILE_MISMATCH": 80,
-      "A_ma_align": 5,
-      "REGIME_SCORE_FLOOR": 52,
-      "PUBLISHED": 3,
+      "REGIME_SCORE_FLOOR": 92,
+      "PUBLISHED": 0,
+      "NOT_REACHED_AFTER_LIMIT": 0
+    },
+    "aggressive_swing": {
+      "PROFILE_MISMATCH": 63,
+      "C_volume": 2,
+      "A_ma_align": 3,
+      "REGIME_SCORE_FLOOR": 71,
+      "PUBLISHED": 2,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_mid": {
-      "PROFILE_MISMATCH": 8,
-      "H_sector_diversity": 1,
-      "PUBLISHED": 12,
-      "NOT_REACHED_AFTER_LIMIT": 120
+      "C_volume": 4,
+      "B_rsi": 2,
+      "PROFILE_MISMATCH": 71,
+      "A_ma_align": 1,
+      "REGIME_SCORE_FLOOR": 54,
+      "PUBLISHED": 9,
+      "NOT_REACHED_AFTER_LIMIT": 0
     }
   }
 }

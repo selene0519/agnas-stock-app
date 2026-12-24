@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-25T03:22:03.195167+09:00",
+  "runAt": "2026-12-25T07:09:30.321659+09:00",
   "status": "OK",
   "precondition": "OK — 최신 봉 2026-12-24 (1일 전)",
   "forced": false,
@@ -7,11 +7,11 @@
     "kr",
     "us"
   ],
-  "ledgerRowsBefore": 4261,
-  "ledgerRowsAfter": 4295,
-  "rowsAdded": 34,
-  "capturedToday": 34,
-  "capturedTodayBefore": 0,
+  "ledgerRowsBefore": 4295,
+  "ledgerRowsAfter": 4302,
+  "rowsAdded": 7,
+  "capturedToday": 41,
+  "capturedTodayBefore": 34,
   "comboCount": 18,
   "errorCount": 0,
   "steps": [
@@ -90,21 +90,13 @@
     {
       "combo": "us_conservative_short",
       "status": "OK",
-      "items": 7,
-      "eligible": 7,
+      "items": 1,
+      "eligible": 1,
       "actionableSymbols": [],
       "actionablePlans": {}
     },
     {
       "combo": "us_conservative_swing",
-      "status": "OK",
-      "items": 50,
-      "eligible": 0,
-      "actionableSymbols": [],
-      "actionablePlans": {}
-    },
-    {
-      "combo": "us_conservative_mid",
       "status": "OK",
       "items": 1,
       "eligible": 1,
@@ -112,10 +104,18 @@
       "actionablePlans": {}
     },
     {
+      "combo": "us_conservative_mid",
+      "status": "OK",
+      "items": 50,
+      "eligible": 0,
+      "actionableSymbols": [],
+      "actionablePlans": {}
+    },
+    {
       "combo": "us_balanced_short",
       "status": "OK",
-      "items": 7,
-      "eligible": 7,
+      "items": 50,
+      "eligible": 0,
       "actionableSymbols": [],
       "actionablePlans": {}
     },
@@ -130,32 +130,32 @@
     {
       "combo": "us_balanced_mid",
       "status": "OK",
-      "items": 2,
-      "eligible": 2,
-      "actionableSymbols": [],
-      "actionablePlans": {}
-    },
-    {
-      "combo": "us_aggressive_short",
-      "status": "OK",
       "items": 1,
       "eligible": 1,
       "actionableSymbols": [],
       "actionablePlans": {}
     },
     {
+      "combo": "us_aggressive_short",
+      "status": "OK",
+      "items": 50,
+      "eligible": 0,
+      "actionableSymbols": [],
+      "actionablePlans": {}
+    },
+    {
       "combo": "us_aggressive_swing",
       "status": "OK",
-      "items": 3,
-      "eligible": 3,
+      "items": 2,
+      "eligible": 2,
       "actionableSymbols": [],
       "actionablePlans": {}
     },
     {
       "combo": "us_aggressive_mid",
       "status": "OK",
-      "items": 12,
-      "eligible": 12,
+      "items": 9,
+      "eligible": 9,
       "actionableSymbols": [],
       "actionablePlans": {}
     }
@@ -516,7 +516,7 @@
     {
       "date": "2026-12-25",
       "market": "kr",
-      "runAt": "2026-12-25T03:22:03.195167+09:00",
+      "runAt": "2026-12-25T07:09:30.321659+09:00",
       "status": "OK",
       "eligible": 1,
       "skipReason": ""
@@ -524,9 +524,9 @@
     {
       "date": "2026-12-25",
       "market": "us",
-      "runAt": "2026-12-25T03:22:03.195167+09:00",
+      "runAt": "2026-12-25T07:09:30.321659+09:00",
       "status": "OK",
-      "eligible": 33,
+      "eligible": 14,
       "skipReason": ""
     }
   ]
