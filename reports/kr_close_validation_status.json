@@ -1,49 +1,56 @@
 {
   "date": "2026-12-24",
-  "created": [],
-  "skipped": [
+  "created": [
     {
       "market": "kr",
       "mode": "conservative",
       "horizon": "short",
+      "file": "mone_v36_final_trade_validation_kr_conservative_short_20261224.csv",
       "rows": 17,
-      "reason": "no_today_ohlcv_or_no_recommendations"
+      "normalRows": 17
     },
     {
       "market": "kr",
       "mode": "conservative",
       "horizon": "swing",
+      "file": "mone_v36_final_trade_validation_kr_conservative_swing_20261224.csv",
       "rows": 31,
-      "reason": "no_today_ohlcv_or_no_recommendations"
+      "normalRows": 31
     },
     {
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
-      "rows": 34,
-      "reason": "no_today_ohlcv_or_no_recommendations"
+      "file": "mone_v36_final_trade_validation_kr_conservative_mid_20261224.csv",
+      "rows": 36,
+      "normalRows": 36
     },
     {
       "market": "kr",
       "mode": "balanced",
       "horizon": "short",
+      "file": "mone_v36_final_trade_validation_kr_balanced_short_20261224.csv",
       "rows": 20,
-      "reason": "no_today_ohlcv_or_no_recommendations"
+      "normalRows": 20
     },
     {
       "market": "kr",
       "mode": "balanced",
       "horizon": "swing",
+      "file": "mone_v36_final_trade_validation_kr_balanced_swing_20261224.csv",
       "rows": 32,
-      "reason": "no_today_ohlcv_or_no_recommendations"
+      "normalRows": 32
     },
     {
       "market": "kr",
       "mode": "balanced",
       "horizon": "mid",
+      "file": "mone_v36_final_trade_validation_kr_balanced_mid_20261224.csv",
       "rows": 31,
-      "reason": "no_today_ohlcv_or_no_recommendations"
-    },
+      "normalRows": 31
+    }
+  ],
+  "skipped": [
     {
       "market": "kr",
       "mode": "aggressive",
@@ -129,5 +136,5 @@
       "reason": "no_today_ohlcv_or_no_recommendations"
     }
   ],
-  "updatedAt": "2026-12-24T12:25:26"
+  "updatedAt": "2026-12-24T21:30:04"
 }

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-24T03:25:22.906091+00:00",
+  "generatedAt": "2026-12-24T12:29:54.852818+00:00",
   "market": "kr",
   "marketRegime": "BEAR",
   "marketRegimeLabel": "약세장",
   "regimeDetail": {
-    "asOf": "2026-12-23",
-    "distToMa20": 0.8,
-    "mom5": 3.65,
-    "trend60": -24.19,
-    "volRatio": 0.909,
+    "asOf": "2026-12-24",
+    "distToMa20": 0.72,
+    "mom5": 1.8,
+    "trend60": -23.64,
+    "volRatio": 0.912,
     "definition": "trend60+거래량(약추세만)",
-    "kospi": 5223.44
+    "kospi": 5246.43
   },
   "favorableRegime": false,
   "finalScoreThreshold": 84.0,
@@ -29,7 +29,34 @@
     "winRate": null
   },
   "note": "앱이 지는 이유=전부 거래. 실측상 (+)인 유일 구성(강세장+finalScore≥84)만 실전. 약세/횡보/저점수는 실전 없음(현금 보존). 이게 −1.92%→+0.72%의 차이.",
-  "candidateCount": 0,
+  "candidateCount": 2,
   "actionableCount": 0,
-  "candidates": []
+  "candidates": [
+    {
+      "symbol": "000020",
+      "name": "000020",
+      "finalScore": 74.2,
+      "entry": null,
+      "stop": null,
+      "target": null,
+      "decisionBucket": "오늘 진입",
+      "supplySignal": "STRONG_BUY",
+      "eventBadges": "이격도수렴 | 기관+외국인 동반매수",
+      "highConviction": false,
+      "gateReason": "관찰만 — 약세장(실전 게이트 OFF)"
+    },
+    {
+      "symbol": "088980",
+      "name": "088980",
+      "finalScore": 73.0,
+      "entry": null,
+      "stop": null,
+      "target": null,
+      "decisionBucket": "오늘 진입",
+      "supplySignal": "FOREIGN_BUY",
+      "eventBadges": "이격도수렴 | 외국인 순매수",
+      "highConviction": false,
+      "gateReason": "관찰만 — 약세장(실전 게이트 OFF)"
+    }
+  ]
 }
