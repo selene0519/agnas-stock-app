@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T19:56:01.548097+00:00",
+  "generatedAt": "2026-12-24T03:32:34.939581+00:00",
   "overall": "WARN",
   "criticalFailures": 0,
   "hardFailures": 0,
@@ -16,30 +16,30 @@
     {
       "name": "kr_ohlcv",
       "status": "OK",
-      "detail": "0.83d, asOf=2026-12-23",
+      "detail": "1.15d, asOf=2026-12-23",
       "critical": true,
-      "ageDays": 0.83
+      "ageDays": 1.15
     },
     {
       "name": "kr_kospi_ohlcv",
       "status": "OK",
-      "detail": "0.83d, asOf=2026-12-23, kr_KOSPI_daily.csv trailing OHLC is valid",
+      "detail": "1.15d, asOf=2026-12-23, kr_KOSPI_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 0.83
+      "ageDays": 1.15
     },
     {
       "name": "kr_kosdaq_ohlcv",
       "status": "OK",
-      "detail": "0.83d, asOf=2026-12-23, kr_KOSDAQ_daily.csv trailing OHLC is valid",
+      "detail": "1.15d, asOf=2026-12-23, kr_KOSDAQ_daily.csv trailing OHLC is valid",
       "critical": true,
-      "ageDays": 0.83
+      "ageDays": 1.15
     },
     {
       "name": "kr_recommendations",
       "status": "OK",
-      "detail": "0.05d, asOf=2026-12-23T18:39:49.582335+00:00",
+      "detail": "0.01d, asOf=2026-12-24T03:18:54.421490+00:00",
       "critical": true,
-      "ageDays": 0.05
+      "ageDays": 0.01
     },
     {
       "name": "collector_steps",
@@ -58,56 +58,56 @@
     {
       "name": "collector_run",
       "status": "OK",
-      "detail": "0.05d, asOf=2026-12-24T03:39:54+09:00, source=cloud:us_close, reportedAt=2026-12-24T03:39:54",
+      "detail": "0.01d, asOf=2026-12-24T12:19:00+09:00, source=cloud:us_close, reportedAt=2026-12-24T12:19:00",
       "critical": true,
-      "ageDays": 0.05
+      "ageDays": 0.01
     },
     {
       "name": "local_collector_run",
       "status": "STALE",
-      "detail": "optional local collector 148.51d old; cloud source remains authoritative",
+      "detail": "optional local collector 148.83d old; cloud source remains authoritative",
       "critical": false,
-      "ageDays": 148.51
+      "ageDays": 148.83
     },
     {
       "name": "vtj_journal",
       "status": "OK",
-      "detail": "0.28d, asOf=2026-12-23T22:14:08+09:00",
+      "detail": "0.04d, asOf=2026-12-24T11:41:23+09:00",
       "critical": false,
-      "ageDays": 0.28
+      "ageDays": 0.04
     },
     {
       "name": "live_calibration",
       "status": "OK",
-      "detail": "-0.17d, asOf=2026-12-24",
+      "detail": "0.15d, asOf=2026-12-24",
       "critical": false,
-      "ageDays": -0.17
+      "ageDays": 0.15
     },
     {
       "name": "strategy_win_rates",
       "status": "OK",
-      "detail": "-0.37d, asOf=2026-12-24 04:55:36",
+      "detail": "-0.37d, asOf=2026-12-24 12:32:14",
       "critical": false,
       "ageDays": -0.37
     },
     {
       "name": "prediction_capture",
       "status": "OK",
-      "detail": "0.05d, asOf=2026-12-24T03:45:19.967862+09:00",
+      "detail": "0.0d, asOf=2026-12-24T12:25:22.969784+09:00",
       "critical": true,
-      "ageDays": 0.05
+      "ageDays": 0.0
     },
     {
       "name": "capture_continuity",
       "status": "OK",
-      "detail": "확정 거래일 15일 중 정상 실행 15일 (저장 대상 0건 10일)",
+      "detail": "확정 거래일 14일 중 정상 실행 14일 (저장 대상 0건 10일)",
       "critical": false,
       "ageDays": null
     },
     {
       "name": "settlement_backlog",
-      "status": "OK",
-      "detail": "만기경과 미정산 0건 / 대기중 375건",
+      "status": "WARN",
+      "detail": "만기경과 미정산 32건 / 대기중 375건",
       "critical": false,
       "ageDays": null
     },
