@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+  "generatedAt": "2026-12-25T12:14:00.661525+00:00",
   "source": "us_ohlcv_quant_scanner",
   "symbols": 158,
   "liveSymbols": 111,
@@ -38,26 +38,26 @@
   "filterStages": {
     "conservative_short": {
       "PROFILE_MISMATCH": 60,
-      "A_ma_align": 19,
-      "C_volume": 12,
-      "REGIME_SCORE_FLOOR": 49,
+      "A_ma_align": 20,
+      "C_volume": 10,
+      "REGIME_SCORE_FLOOR": 50,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
-      "PROFILE_MISMATCH": 78,
+      "PROFILE_MISMATCH": 77,
       "C_volume": 9,
-      "A_ma_align": 22,
-      "REGIME_SCORE_FLOOR": 31,
+      "A_ma_align": 21,
+      "REGIME_SCORE_FLOOR": 33,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
       "C_volume": 13,
       "A_ma_align": 7,
-      "PROFILE_MISMATCH": 94,
+      "PROFILE_MISMATCH": 92,
       "D_distance_ma20": 1,
-      "REGIME_SCORE_FLOOR": 26,
+      "REGIME_SCORE_FLOOR": 28,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
@@ -68,9 +68,9 @@
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
-      "PROFILE_MISMATCH": 73,
+      "PROFILE_MISMATCH": 72,
       "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 67,
+      "REGIME_SCORE_FLOOR": 68,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
@@ -84,27 +84,27 @@
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_short": {
-      "PROFILE_MISMATCH": 46,
+      "PROFILE_MISMATCH": 45,
       "A_ma_align": 2,
       "C_volume": 1,
-      "REGIME_SCORE_FLOOR": 92,
+      "REGIME_SCORE_FLOOR": 93,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_swing": {
-      "PROFILE_MISMATCH": 62,
+      "PROFILE_MISMATCH": 61,
       "C_volume": 2,
       "A_ma_align": 3,
-      "REGIME_SCORE_FLOOR": 72,
+      "REGIME_SCORE_FLOOR": 73,
       "PUBLISHED": 2,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_mid": {
       "C_volume": 4,
       "B_rsi": 2,
-      "PROFILE_MISMATCH": 71,
+      "PROFILE_MISMATCH": 70,
       "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 54,
+      "REGIME_SCORE_FLOOR": 55,
       "PUBLISHED": 9,
       "NOT_REACHED_AFTER_LIMIT": 0
     }

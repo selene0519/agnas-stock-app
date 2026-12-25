@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-25T03:29:52.487157+00:00",
+  "generatedAt": "2026-12-25T12:14:09.678757+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 0,
+    "predictionJournalRows": 15,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,23 +139,23 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 0,
+      "appendedRows": 15,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "none",
-      "candidateRowsConsidered": 0
+      "recordMarket": "all",
+      "candidateRowsConsidered": 15
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 0,
+      "predictionRows": 15,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 0,
+      "unresolvedPredictions": 15,
       "immutableConflicts": 0,
       "schemaError": null
     },
@@ -172,7 +172,7 @@
       "candidateKey": "2b8e81ffb9a224f9ea296fd3",
       "economicEventKey": "a2e37d7435005815aaa05f1a",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:27.457356+00:00",
+      "generatedAt": "2026-12-25T12:13:52.611441+00:00",
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
@@ -188,13 +188,13 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "7919335b70c85d8393416fa8e097",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "584ff391752449d669e0abb5",
       "economicEventKey": "f98552414a1110a0aedab4b5",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -206,17 +206,17 @@
       "trainDates": 27,
       "status": "PREDICTED",
       "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 1.881577,
-      "predictionLower90Pct": -16.168395,
+      "predictedResidualAlphaPct": 2.230568,
+      "predictionLower90Pct": -15.819404,
       "baselinePredictionPct": -3.218025,
       "predictionId": "deb546ed0bb9fccc6e96e54bbc39",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "1bfa1d0fb5d20047677b7463",
       "economicEventKey": "cd827a222974b023d704bc31",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -232,13 +232,13 @@
       "predictionLower90Pct": -21.674369,
       "baselinePredictionPct": -3.218025,
       "predictionId": "bcb316727f56f94df701a9a2b5a3",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "1dfbb704f50ba97ea716fd88",
       "economicEventKey": "db3be67258d27e977fefab9c",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -254,13 +254,13 @@
       "predictionLower90Pct": -8.301291,
       "baselinePredictionPct": -3.218025,
       "predictionId": "c4e412299edac9deeab71a4d6198",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "7688ef306087180009060fb0",
       "economicEventKey": "da82b5ab155747e4b2eca22d",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -276,13 +276,13 @@
       "predictionLower90Pct": -12.041698,
       "baselinePredictionPct": -3.218025,
       "predictionId": "6d420a161b877528cd9535ddbb95",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "96a8ce9bae4adece81668337",
       "economicEventKey": "dd46276af12d1e52f00ef351",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -298,13 +298,13 @@
       "predictionLower90Pct": -16.22593,
       "baselinePredictionPct": -3.218025,
       "predictionId": "494f938519d645bd517bac29f4a0",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "c443da39cd50c8facd4f1d54",
       "economicEventKey": "3527639085ab3905493a0584",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -320,13 +320,13 @@
       "predictionLower90Pct": -18.287389,
       "baselinePredictionPct": -3.218025,
       "predictionId": "e4a5cc79cc0015ee0f78158bf80a",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "71d82905114d64153d35d06e",
       "economicEventKey": "8842ecb2f5ef945d8b5412de",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -342,13 +342,13 @@
       "predictionLower90Pct": -5.450347,
       "baselinePredictionPct": -3.218025,
       "predictionId": "d936bbe958be9537dd304c82b970",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "b6b91d6dfddae0837e16f00e",
       "economicEventKey": "46fc8d83760453584d858c8a",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -360,17 +360,17 @@
       "trainDates": 27,
       "status": "PREDICTED",
       "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 12.149311,
-      "predictionLower90Pct": -5.900661,
+      "predictedResidualAlphaPct": 11.93425,
+      "predictionLower90Pct": -6.115722,
       "baselinePredictionPct": -3.218025,
       "predictionId": "e62548f489e3f7e028aedec9fecf",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "fdec8f845388d11d39fe453f",
       "economicEventKey": "95b984c3a35c191f5ce50984",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "mid",
@@ -386,13 +386,13 @@
       "predictionLower90Pct": -9.359692,
       "baselinePredictionPct": -3.218025,
       "predictionId": "5bc4d255c5b604add8dfe84b31e5",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "39d2028b6963a14ac7a8cb03",
       "economicEventKey": "1831a535f65debbab272eed5",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "swing",
@@ -404,17 +404,17 @@
       "trainDates": 27,
       "status": "PREDICTED",
       "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 6.780001,
-      "predictionLower90Pct": -11.269971,
+      "predictedResidualAlphaPct": 6.669601,
+      "predictionLower90Pct": -11.380371,
       "baselinePredictionPct": -3.218025,
       "predictionId": "d34eddc2c1a10d369ee10aa09393",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "aff6453fc698612316ec6221",
       "economicEventKey": "8fd743cbeb9534160e81ca6d",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "aggressive",
       "horizon": "swing",
@@ -430,13 +430,13 @@
       "predictionLower90Pct": -10.473885,
       "baselinePredictionPct": -3.218025,
       "predictionId": "77ddda281dcc0f3660ca3e96ff80",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "cc7edff0b6502a8555e0f27e",
       "economicEventKey": "47fa4042132b622bf1c8c3cc",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "balanced",
       "horizon": "mid",
@@ -452,13 +452,13 @@
       "predictionLower90Pct": -21.191562,
       "baselinePredictionPct": -3.218025,
       "predictionId": "e72a90195424664047b438ac6a46",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "f166888730c92de0b8399b13",
       "economicEventKey": "22f2034fd657032df413a1df",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "conservative",
       "horizon": "short",
@@ -470,17 +470,17 @@
       "trainDates": 27,
       "status": "PREDICTED",
       "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 17.596753,
-      "predictionLower90Pct": -0.453219,
+      "predictedResidualAlphaPct": 16.786283,
+      "predictionLower90Pct": -1.26369,
       "baselinePredictionPct": -3.218025,
       "predictionId": "b583ff914c711ecd3959efedd0ca",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "0a201940eb02df1e840d42ba",
       "economicEventKey": "1ebe2f2ea51594ee0ffdcba2",
       "signalDate": "2026-12-24",
-      "generatedAt": "2026-12-24T23:43:32.097318+00:00",
+      "generatedAt": "2026-12-25T12:14:00.661525+00:00",
       "market": "us",
       "mode": "conservative",
       "horizon": "swing",
@@ -492,11 +492,11 @@
       "trainDates": 27,
       "status": "PREDICTED",
       "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 2.261089,
-      "predictionLower90Pct": -15.788884,
+      "predictedResidualAlphaPct": 1.230765,
+      "predictionLower90Pct": -16.819207,
       "baselinePredictionPct": -3.218025,
       "predictionId": "69a24ab50e361fecce9d959548da",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     }
   ],
   "forwardOosAudit": [],
@@ -510,8 +510,8 @@
       "trainDates": 23,
       "trainingDataFingerprint": "7fdec0df1ed94ec1e2b608ab01192d6dfb613ba053b664d13646e2fc743e7fd3",
       "modelInstanceFingerprint": "10b3756d346451717c6c0d5b",
-      "predictedResidualAlphaPct": -9.24591819269045,
-      "predictionLower90Pct": -27.586717547823593,
+      "predictedResidualAlphaPct": -9.245918192690446,
+      "predictionLower90Pct": -27.58671754782359,
       "baselinePredictionPct": -3.626818493225629,
       "realizedResidualAlphaPct": -11.535769654400886
     },
@@ -524,8 +524,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": -4.819552862399074,
-      "predictionLower90Pct": -22.92506817322472,
+      "predictedResidualAlphaPct": -4.819552862399002,
+      "predictionLower90Pct": -22.925068173224645,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": -3.217988999620232
     },
@@ -538,8 +538,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": 1.7027611849412876,
-      "predictionLower90Pct": -16.402754125884357,
+      "predictedResidualAlphaPct": 1.7027611849413555,
+      "predictionLower90Pct": -16.40275412588429,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 1.5933615528243246
     },
@@ -552,8 +552,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": -3.147924974184173,
-      "predictionLower90Pct": -21.253440285009816,
+      "predictedResidualAlphaPct": -3.147924974184109,
+      "predictionLower90Pct": -21.253440285009752,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 11.301959060668999
     },
@@ -566,8 +566,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": -4.362806961259869,
-      "predictionLower90Pct": -22.468322272085516,
+      "predictedResidualAlphaPct": -4.362806961259803,
+      "predictionLower90Pct": -22.468322272085448,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 14.440765299758088
     },
@@ -580,8 +580,8 @@
       "trainDates": 25,
       "trainingDataFingerprint": "850c1bc9693273448ab06c85f50024fc242a6bb62fed79160da633c0af365128",
       "modelInstanceFingerprint": "a7d9a5ce33daf865e618874b",
-      "predictedResidualAlphaPct": 2.2903741156048323,
-      "predictionLower90Pct": -15.815141195220813,
+      "predictedResidualAlphaPct": 2.290374115604898,
+      "predictionLower90Pct": -15.815141195220747,
       "baselinePredictionPct": -3.3048166452098195,
       "realizedResidualAlphaPct": 4.934986650276423
     }
