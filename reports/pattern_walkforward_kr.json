@@ -2,9 +2,9 @@
   "status": "OK",
   "market": "kr",
   "fromDate": "2014-01-01",
-  "toDate": "2026-12-20",
+  "toDate": "2026-12-27",
   "horizonDays": 20,
-  "evalDates": 677,
+  "evalDates": 678,
   "summary": {
     "trend_up_pullback": {
       "sampleCount": 5809,
@@ -23,7 +23,7 @@
       "targetHitRate": 0.362
     },
     "structure_breakdown_risk": {
-      "sampleCount": 25701,
+      "sampleCount": 25703,
       "winRate": 0.524,
       "avgReturn": 0.0221,
       "medianReturn": 0.0069,
@@ -193,13 +193,13 @@
       "targetHitRate": 0.481
     },
     "FALLING_CHANNEL:RISK_WATCH": {
-      "sampleCount": 2938,
+      "sampleCount": 2939,
       "expectedDirection": "BEARISH",
-      "winRate": 0.429,
-      "directionalWinRate": 0.429,
+      "winRate": 0.428,
+      "directionalWinRate": 0.428,
       "longWinRate": 0.567,
-      "avgReturn": -0.0382,
-      "avgForwardReturn": 0.0382,
+      "avgReturn": -0.0383,
+      "avgForwardReturn": 0.0383,
       "medianReturn": -0.0187,
       "medianForwardReturn": 0.0187,
       "stopRate": 0.496,
@@ -713,17 +713,17 @@
       "targetHitRate": 0.344
     },
     "HEAD_AND_SHOULDERS:AVOID": {
-      "sampleCount": 640,
+      "sampleCount": 641,
       "expectedDirection": "BEARISH",
-      "winRate": 0.461,
-      "directionalWinRate": 0.461,
+      "winRate": 0.46,
+      "directionalWinRate": 0.46,
       "longWinRate": 0.53,
       "avgReturn": -0.0193,
       "avgForwardReturn": 0.0193,
-      "medianReturn": -0.0079,
-      "medianForwardReturn": 0.0079,
-      "stopRate": 0.447,
-      "targetHitRate": 0.319
+      "medianReturn": -0.008,
+      "medianForwardReturn": 0.008,
+      "stopRate": 0.448,
+      "targetHitRate": 0.318
     },
     "BULL_FLAG:BREAKOUT_CANDIDATE": {
       "sampleCount": 120,
@@ -1067,7 +1067,7 @@
   "regimeCounts": {
     "SIDE": 157,
     "BEAR": 220,
-    "BULL": 288,
+    "BULL": 289,
     "OVERHEATED": 12
   },
   "regimeSummary": {
@@ -1163,11 +1163,11 @@
         "targetHitRate": 0.37
       },
       "structure_breakdown_risk": {
-        "sampleCount": 12703,
+        "sampleCount": 12705,
         "winRate": 0.588,
         "avgReturn": 0.0414,
         "medianReturn": 0.023,
-        "stopRate": 0.333,
+        "stopRate": 0.332,
         "targetHitRate": 0.438
       },
       "relative_strength": {
@@ -2484,16 +2484,16 @@
         "targetHitRate": 0.521
       },
       "FALLING_CHANNEL:RISK_WATCH": {
-        "sampleCount": 1246,
+        "sampleCount": 1247,
         "expectedDirection": "BEARISH",
         "winRate": 0.362,
         "directionalWinRate": 0.362,
-        "longWinRate": 0.633,
+        "longWinRate": 0.634,
         "avgReturn": -0.0536,
         "avgForwardReturn": 0.0536,
-        "medianReturn": -0.0388,
-        "medianForwardReturn": 0.0388,
-        "stopRate": 0.563,
+        "medianReturn": -0.0389,
+        "medianForwardReturn": 0.0389,
+        "stopRate": 0.564,
         "targetHitRate": 0.237
       },
       "RISING_CHANNEL:BUY_ZONE": {
@@ -2887,17 +2887,17 @@
         "targetHitRate": 0.311
       },
       "HEAD_AND_SHOULDERS:AVOID": {
-        "sampleCount": 330,
+        "sampleCount": 331,
         "expectedDirection": "BEARISH",
-        "winRate": 0.424,
-        "directionalWinRate": 0.424,
-        "longWinRate": 0.567,
-        "avgReturn": -0.0365,
-        "avgForwardReturn": 0.0365,
-        "medianReturn": -0.0166,
-        "medianForwardReturn": 0.0166,
-        "stopRate": 0.488,
-        "targetHitRate": 0.285
+        "winRate": 0.423,
+        "directionalWinRate": 0.423,
+        "longWinRate": 0.568,
+        "avgReturn": -0.0364,
+        "avgForwardReturn": 0.0364,
+        "medianReturn": -0.0167,
+        "medianForwardReturn": 0.0167,
+        "stopRate": 0.489,
+        "targetHitRate": 0.284
       },
       "RISING_CHANNEL:WATCH": {
         "sampleCount": 267,
@@ -5090,9 +5090,9 @@
     }
   },
   "blockedOutcomeStats": {
-    "totalBlocked": 33182,
+    "totalBlocked": 33184,
     "avgReturnIfAllowed": 0.0225,
-    "wouldHaveGainedCount": 14772,
+    "wouldHaveGainedCount": 14774,
     "interpretation": "차단이 다소 보수적일 수 있음 — 기준 완화 검토"
   },
   "leakageCheck": {
