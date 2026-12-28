@@ -92,6 +92,12 @@ def test_decision_journal_is_append_only_and_idempotent(tmp_path: Path) -> None:
 
     first = cc.record_decisions(meta, ledger, "2026-07-30T00:00:00+00:00", risk_context=risk_context)
     second = cc.record_decisions(meta, ledger, "2026-07-31T00:00:00+00:00", risk_context=risk_context)
+    later = cc.record_decisions(
+        {"decisions": [_decision(score=95.0, generatedAt="2026-07-30T09:10:00+09:00")]},
+        ledger,
+        "2026-07-30T00:20:00+00:00",
+        risk_context=risk_context,
+    )
     conflict = cc.record_decisions(
         {"decisions": [_decision(score=99.0)]},
         ledger,
@@ -101,6 +107,9 @@ def test_decision_journal_is_append_only_and_idempotent(tmp_path: Path) -> None:
 
     assert first["appended"] == 1
     assert second["appended"] == 0
+    assert second["conflicts"] == 0
+    assert later["laterPublicationsSkipped"] == 1
+    assert later["conflicts"] == 0
     assert conflict["conflicts"] == 1
     rows = cc._read_csv(ledger)
     assert len(rows) == 1

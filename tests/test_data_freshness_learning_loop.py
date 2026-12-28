@@ -226,3 +226,21 @@ def test_overdue_pending_is_flagged(tmp_path, monkeypatch) -> None:
     assert stats["overduePending"] == 30
     backlog = {c["name"]: c for c in hc.run(3.0)["checks"]}["settlement_backlog"]
     assert backlog["status"] in {"WARN", "ERROR"}, backlog
+
+
+def test_kr_same_day_maturity_waits_for_after_close_settlement(tmp_path, monkeypatch) -> None:
+    hc = _load_module()
+    monkeypatch.setattr(hc, "ROOT", tmp_path)
+    _write_csv(tmp_path / "reports" / "virtual_prediction_ledger.csv", [*LEDGER_FIELDS, "validationDueDate"], [
+        {"market": "kr", "status": "PENDING", "validationDueDate": day}
+        for day in ("2026-12-24", "2026-12-28", "2026-12-29")
+    ])
+
+    monkeypatch.setattr(hc, "NOW", datetime(2026, 12, 28, 3, tzinfo=timezone.utc))
+    morning = hc._learning_loop_stats()
+    assert morning["overduePending"] == 1
+    assert morning["krDueTodayWaiting"] == 1
+    monkeypatch.setattr(hc, "NOW", datetime(2026, 12, 28, 13, 16, tzinfo=timezone.utc))
+    evening = hc._learning_loop_stats()
+    assert evening["overduePending"] == 2
+    assert evening["krDueTodayWaiting"] == 0

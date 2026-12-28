@@ -330,6 +330,29 @@ def _record_hash(row: dict[str, Any]) -> str:
     return _full_fingerprint(payload)
 
 
+def _publication_time(value: Any) -> datetime | None:
+    try:
+        timestamp = datetime.fromisoformat(_text(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return timestamp if timestamp.tzinfo is not None else None
+
+
+def _is_later_publication(previous: dict[str, Any], current: dict[str, Any]) -> bool:
+    # A recomputation of the same signal after its original seal is a separate
+    # publication. The forward comparison continues to use the first decision.
+    original = _publication_time(previous.get("generated_at"))
+    sealed = _publication_time(previous.get("recorded_at"))
+    generated = _publication_time(current.get("generated_at"))
+    recorded = _publication_time(current.get("recorded_at"))
+    return bool(
+        original and sealed and generated and recorded
+        and original <= sealed < generated <= recorded
+        and _decision_key(previous) == _decision_key(current)
+        and _text(previous.get("candidate_key")) == _text(current.get("candidate_key"))
+    )
+
+
 def _ledger_row(
     decision: dict[str, Any],
     recorded_at: str,
@@ -398,10 +421,10 @@ def record_decisions(
     appended = 0
     conflicts = 0
     skipped = 0
-    immutable_fields = [field for field in LEDGER_FIELDS if field != "recorded_at"]
+    later_publications = 0
     decisions = meta.get("decisions") if isinstance(meta.get("decisions"), list) else []
     if risk_context is not None and not risk_context.get("valid"):
-        return {"appended": 0, "conflicts": 0, "skipped": len(decisions), "total": len(existing)}
+        return {"appended": 0, "conflicts": 0, "skipped": len(decisions), "laterPublicationsSkipped": 0, "total": len(existing)}
     for decision in decisions:
         row = _ledger_row(decision, now, risk_context)
         if row is None:
@@ -409,8 +432,13 @@ def record_decisions(
             continue
         previous = by_id.get(row["decision_id"])
         if previous is not None:
-            if any(_text(previous.get(field)) != _text(row.get(field)) for field in immutable_fields):
+            if previous.get("record_hash") != _record_hash(previous):
                 conflicts += 1
+            elif previous.get("record_hash") != row["record_hash"]:
+                if _is_later_publication(previous, row):
+                    later_publications += 1
+                else:
+                    conflicts += 1
             continue
         existing.append(row)
         by_id[row["decision_id"]] = row
@@ -418,7 +446,8 @@ def record_decisions(
     existing.sort(key=lambda row: (_text(row.get("signal_date")), _text(row.get("decision_id"))))
     if appended or (not ledger_path.exists() and existing):
         _write_ledger(ledger_path, existing)
-    return {"appended": appended, "conflicts": conflicts, "skipped": skipped, "total": len(existing)}
+    return {"appended": appended, "conflicts": conflicts, "skipped": skipped,
+            "laterPublicationsSkipped": later_publications, "total": len(existing)}
 
 
 def _decision_key(row: dict[str, Any]) -> str:
@@ -729,7 +758,9 @@ def build(
 ) -> dict[str, Any]:
     meta = _read_json(meta_path)
     risk_context = _risk_context(meta, _read_json(risk_path))
-    record_status = record_decisions(meta, ledger_path, risk_context=risk_context) if record else {"appended": 0, "conflicts": 0, "skipped": 0, "total": len(_read_csv(ledger_path))}
+    record_status = record_decisions(meta, ledger_path, risk_context=risk_context) if record else {
+        "appended": 0, "conflicts": 0, "skipped": 0, "laterPublicationsSkipped": 0, "total": len(_read_csv(ledger_path)),
+    }
     all_ledger_rows = _read_csv(ledger_path)
     active_fingerprint = _fingerprint(_policy())
     meta_policy = meta.get("policy") if isinstance(meta.get("policy"), dict) else {}

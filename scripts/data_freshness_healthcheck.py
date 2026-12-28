@@ -10,16 +10,24 @@ data_freshness_healthcheck.py — 데이터 신선도 헬스게이트 + 조용�
   4) critical 항목이 STALE/ERROR/MISSING이면 exit 1 → 워크플로가 알람(텔레그램)
 
 실행: python scripts/data_freshness_healthcheck.py [--max-stale-days N]
-stdlib만 사용.
+KR 종가 검사는 거래소 캘린더와 장후 정산 시각을 사용한다.
 """
 from __future__ import annotations
 import argparse
 import csv
 import json
 import math
+import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    from kr_close_paths import kr_close_files
+    from strategy_observation_candidates import completed_session
+else:
+    from scripts.kr_close_paths import kr_close_files
+    from scripts.strategy_observation_candidates import completed_session
 
 # Windows 콘솔(cp949)은 em-dash를 못 찍고 UnicodeEncodeError로 죽는다.
 # 헬스체크가 리포트 출력 중에 죽으면 exit code가 의미를 잃으므로 치환 출력으로 낮춘다.
@@ -31,6 +39,9 @@ for _stream in (sys.stdout, sys.stderr):
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.now(timezone.utc)
+KST = timezone(timedelta(hours=9))
+# The scheduled after-close settlement starts at 22:15 KST.
+KR_SETTLEMENT_TIME = time(22, 15)
 
 
 def _parse_dt(s: str) -> datetime | None:
@@ -82,9 +93,8 @@ def _load_json(rel: str):
     return None
 
 
-def _newest_csv_date(rel_glob: str, sample: int = 5) -> str | None:
+def _newest_csv_date(files: list[Path], sample: int = 5) -> str | None:
     """대표 CSV 몇 개의 마지막 행 date 중 최신값 (전량 로드 회피)."""
-    files = sorted((ROOT).glob(rel_glob))
     if not files:
         return None
     newest = None
@@ -99,6 +109,15 @@ def _newest_csv_date(rel_glob: str, sample: int = 5) -> str | None:
         except Exception:
             continue
     return newest
+
+
+def _kr_close_expectations(now: datetime) -> tuple[str | None, str | None]:
+    local = now.astimezone(KST)
+    latest = completed_session("kr", local)
+    if local.time() >= KR_SETTLEMENT_TIME or latest != local.date().isoformat():
+        return latest, latest
+    midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    return completed_session("kr", midnight), latest
 
 
 def _benchmark_ohlcv_state(symbol: str) -> tuple[str, str | None, str]:
@@ -166,7 +185,7 @@ def _trading_days_since(start: str, sample: int = 5) -> list[str]:
     헬스체크가 거짓말을 시작하고, 이 레포는 이미 그 방식으로 세 번 당했다.
     거래정지/신규상장 종목은 봉이 빠지므로 여러 파일의 **합집합**을 쓴다.
     """
-    files = sorted(ROOT.glob("data/market/ohlcv/kr_*_daily.csv"))
+    files = kr_close_files(ROOT / "data" / "market" / "ohlcv")
     if not files:
         return []
     days: set[str] = set()
@@ -230,17 +249,26 @@ def _learning_loop_stats() -> dict:
     # settle_pending_validations.py의 `unsettled`는 **만기 전 대기**까지 세므로
     # (settle_pending_validations.py:327 `due_date > TODAY` 분기) 그 값으로
     # 적체를 판단하면 캡처가 건강해질수록 숫자가 커져 영영 경고가 뜬다.
+    local = NOW.astimezone(KST)
+    kr_today = local.date().isoformat()
     today = NOW.strftime("%Y-%m-%d")
-    overdue = [
-        r for r in ledger
-        if str(r.get("status") or "").upper() == "PENDING"
-        and str(r.get("validationDueDate") or "")[:10]
-        and str(r.get("validationDueDate") or "")[:10] <= today
-    ]
+    waiting_for_kr_settlement = local.time() < KR_SETTLEMENT_TIME
+    kr_cutoff = (local.date() - timedelta(days=int(waiting_for_kr_settlement))).isoformat()
     pending = [r for r in ledger if str(r.get("status") or "").upper() == "PENDING"]
+    overdue = 0
+    kr_due_today_waiting = 0
+    for row in pending:
+        due = str(row.get("validationDueDate") or "")[:10]
+        is_kr = row.get("market") == "kr"
+        cutoff = kr_cutoff if is_kr else today
+        if due and due <= cutoff:
+            overdue += 1
+        elif is_kr and waiting_for_kr_settlement and due == kr_today:
+            kr_due_today_waiting += 1
     return {
         "pendingTotal": len(pending),
-        "overduePending": len(overdue),
+        "overduePending": overdue,
+        "krDueTodayWaiting": kr_due_today_waiting,
         "newestCapture": created[-1] if created else None,
         "ledgerRows": len(ledger),
         "cleanWindowStart": clean_start or None,
@@ -250,7 +278,7 @@ def _learning_loop_stats() -> dict:
 
 
 # mone_v65_api_stabilizer.PUBLIC_QUANT_POLICY["minLiveCalibrationEffN"]와 같은 값.
-# 헬스체크는 stdlib만 쓰므로 백엔드를 import 하지 않고 상수를 복제한다.
+# 헬스체크에서는 백엔드 모듈을 로드하지 않는다.
 # (백엔드 쪽을 바꾸면 여기도 같이 바꿔야 한다 — 테스트가 두 값의 일치를 검사한다.)
 LIVE_GATE_MIN_EFFN = 30.0
 
@@ -341,16 +369,41 @@ def run(max_stale_days: float = 3.0) -> dict:
             add("measurement_stability", "OK",
                 f"멱등 + 두 원장 일치 {cross.get('agreeShare')}", True)
 
-    # 1) KR OHLCV 최신 봉 날짜
-    check_date("kr_ohlcv", _newest_csv_date("data/market/ohlcv/kr_*_daily.csv"), max_stale_days + 1, True)
+    # 1) KR 종가 신선도는 달력 경과일이 아니라 마감·수집이 끝나야 할 거래일로 검사한다.
+    try:
+        expected, latest_completed = _kr_close_expectations(NOW)
+    except (ImportError, RuntimeError, ValueError):
+        expected = latest_completed = None
+
+    def check_kr_close(name, day, detail=""):
+        suffix = f" · {detail}" if detail else ""
+        if not expected or not latest_completed:
+            add(name, "ERROR", f"KR 거래일 캘린더 확인 실패{suffix}", True)
+            return
+        day = str(day or "")[:10]
+        try:
+            parsed_date = date.fromisoformat(day).isoformat()
+        except ValueError:
+            add(name, "MISSING", f"종가 기준일 확인 실패 · 필요 거래일 {expected}{suffix}", True)
+            return
+        status = "OK"
+        if parsed_date > latest_completed:
+            status = "ERROR"
+        elif parsed_date < expected:
+            status = "STALE"
+        age = _age_days(_parse_dt(parsed_date))
+        add(name, status, f"최신 {parsed_date} · 필요 거래일 {expected}{suffix}", True, age)
+
+    stock_files = [path for path in kr_close_files(ROOT / "data" / "market" / "ohlcv")
+                   if re.fullmatch(r"kr_[0-9]{6}_daily\.csv", path.name)]
+    check_kr_close("kr_ohlcv", _newest_csv_date(stock_files))
     # A fresh stock universe must not hide a stopped or NaN regime benchmark.
     for benchmark in ("KOSPI", "KOSDAQ"):
         state, day, detail = _benchmark_ohlcv_state(benchmark)
         if state != "OK":
             add(f"kr_{benchmark.lower()}_ohlcv", state, detail, True)
         else:
-            check_date(f"kr_{benchmark.lower()}_ohlcv", day, max_stale_days + 1, True)
-            checks[-1]["detail"] += f", {detail}"
+            check_kr_close(f"kr_{benchmark.lower()}_ohlcv", day, detail)
 
     # 2) KR 추천 생성
     gen = _load_json("reports/kr_recommendation_gen_status.json")
@@ -478,6 +531,8 @@ def run(max_stale_days: float = 3.0) -> dict:
     overdue = loop["overduePending"]
     pending = loop["pendingTotal"]
     detail = f"만기경과 미정산 {overdue}건 / 대기중 {pending}건"
+    if loop["krDueTodayWaiting"]:
+        detail += f" · 국장 당일 장후 정산 대기 {loop['krDueTodayWaiting']}건"
     if overdue > 100:
         add("settlement_backlog", "ERROR", detail + " — 정산이 멈춘 것으로 보임", False)
     elif overdue > 20:

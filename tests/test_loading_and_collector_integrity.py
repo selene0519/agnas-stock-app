@@ -27,6 +27,35 @@ def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
+def test_kr_close_health_uses_trading_sessions_and_private_stock_bars(tmp_path, monkeypatch) -> None:
+    hc = _load_healthcheck()
+    monkeypatch.setattr(hc, "ROOT", tmp_path)
+    public = tmp_path / "data" / "market" / "ohlcv"
+    public.mkdir(parents=True)
+    private = tmp_path / "private"
+    private.mkdir()
+    (tmp_path / "reports").mkdir()
+    monkeypatch.setenv("MONE_PRIVATE_KR_OHLCV_DIR", str(private))
+    old = "date,open,high,low,close\n2026-12-24,100,103,99,102\n"
+    for symbol in ("KOSPI", "KOSDAQ"):
+        (public / f"kr_{symbol}_daily.csv").write_text(old, encoding="utf-8")
+    (private / "kr_005930_daily.csv").write_text(old, encoding="utf-8")
+
+    def states(hour):
+        monkeypatch.setattr(hc, "NOW", datetime(2026, 12, 28, hour, 20, tzinfo=timezone.utc))
+        return {row["name"]: row["status"] for row in hc.run()["checks"]}
+
+    # Monday, after a Friday holiday. The prior Thursday close is still current.
+    morning = states(3)
+    assert [morning[key] for key in ("kr_ohlcv", "kr_kospi_ohlcv", "kr_kosdaq_ohlcv")] == ["OK"] * 3
+    evening = states(13)
+    assert [evening[key] for key in ("kr_ohlcv", "kr_kospi_ohlcv", "kr_kosdaq_ohlcv")] == ["STALE"] * 3
+    (private / "kr_005930_daily.csv").write_text(old + "2026-12-28,101,104,98,103\n", encoding="utf-8")
+    evening = states(13)
+    assert evening["kr_ohlcv"] == "OK"
+    assert evening["kr_kospi_ohlcv"] == "STALE"
+
+
 def test_fresh_cloud_collector_outranks_stale_optional_local_runner(tmp_path, monkeypatch) -> None:
     hc = _load_healthcheck()
     monkeypatch.setattr(hc, "ROOT", tmp_path)
@@ -206,6 +235,7 @@ def test_regime_benchmark_invalid_trailing_bar_is_critical(tmp_path, monkeypatch
 
 
 def test_weekend_kr_close_refresh_is_clean_skip(tmp_path, monkeypatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     spec = importlib.util.spec_from_file_location("kr_weekend_refresh", ROOT / "scripts" / "refresh_kr_close_ohlcv.py")
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
