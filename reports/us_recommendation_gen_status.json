@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:31:08.433931+00:00",
+  "generatedAt": "2026-12-28T13:03:28.070001+00:00",
   "source": "us_ohlcv_quant_scanner",
   "symbols": 158,
   "liveSymbols": 111,
@@ -37,27 +37,27 @@
   },
   "filterStages": {
     "conservative_short": {
-      "PROFILE_MISMATCH": 62,
+      "PROFILE_MISMATCH": 64,
       "A_ma_align": 17,
       "C_volume": 11,
-      "REGIME_SCORE_FLOOR": 51,
+      "REGIME_SCORE_FLOOR": 49,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
-      "PROFILE_MISMATCH": 75,
+      "PROFILE_MISMATCH": 76,
       "C_volume": 10,
       "A_ma_align": 23,
-      "REGIME_SCORE_FLOOR": 31,
+      "REGIME_SCORE_FLOOR": 30,
       "PUBLISHED": 2,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
       "C_volume": 12,
       "A_ma_align": 7,
-      "PROFILE_MISMATCH": 91,
+      "PROFILE_MISMATCH": 93,
       "D_distance_ma20": 1,
-      "REGIME_SCORE_FLOOR": 30,
+      "REGIME_SCORE_FLOOR": 28,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
@@ -68,8 +68,7 @@
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
-      "PROFILE_MISMATCH": 73,
-      "C_volume": 1,
+      "PROFILE_MISMATCH": 74,
       "A_ma_align": 1,
       "REGIME_SCORE_FLOOR": 66,
       "PUBLISHED": 0,
@@ -78,34 +77,34 @@
     "balanced_mid": {
       "PROFILE_MISMATCH": 79,
       "B_rsi": 3,
-      "A_ma_align": 3,
       "C_volume": 1,
+      "A_ma_align": 3,
       "REGIME_SCORE_FLOOR": 54,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_short": {
-      "PROFILE_MISMATCH": 43,
-      "A_ma_align": 2,
+      "PROFILE_MISMATCH": 44,
+      "A_ma_align": 3,
       "C_volume": 1,
-      "REGIME_SCORE_FLOOR": 94,
+      "REGIME_SCORE_FLOOR": 92,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_swing": {
-      "PROFILE_MISMATCH": 67,
-      "C_volume": 1,
-      "A_ma_align": 3,
-      "REGIME_SCORE_FLOOR": 68,
+      "PROFILE_MISMATCH": 66,
+      "C_volume": 2,
+      "A_ma_align": 2,
+      "REGIME_SCORE_FLOOR": 69,
       "PUBLISHED": 2,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_mid": {
       "C_volume": 4,
       "B_rsi": 2,
-      "PROFILE_MISMATCH": 75,
+      "PROFILE_MISMATCH": 74,
       "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 51,
+      "REGIME_SCORE_FLOOR": 52,
       "PUBLISHED": 8,
       "NOT_REACHED_AFTER_LIMIT": 0
     }
