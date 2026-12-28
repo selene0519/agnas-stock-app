@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:03:28.070001+00:00",
+  "generatedAt": "2026-12-28T14:15:03.242129+00:00",
   "source": "us_ohlcv_quant_scanner",
   "symbols": 158,
   "liveSymbols": 111,
@@ -33,44 +33,44 @@
     "balanced_mid": 1,
     "aggressive_short": 1,
     "aggressive_swing": 2,
-    "aggressive_mid": 8
+    "aggressive_mid": 9
   },
   "filterStages": {
     "conservative_short": {
       "PROFILE_MISMATCH": 64,
-      "A_ma_align": 17,
+      "A_ma_align": 18,
       "C_volume": 11,
-      "REGIME_SCORE_FLOOR": 49,
+      "REGIME_SCORE_FLOOR": 48,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
       "PROFILE_MISMATCH": 76,
       "C_volume": 10,
-      "A_ma_align": 23,
-      "REGIME_SCORE_FLOOR": 30,
+      "A_ma_align": 22,
+      "REGIME_SCORE_FLOOR": 31,
       "PUBLISHED": 2,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
       "C_volume": 12,
       "A_ma_align": 7,
-      "PROFILE_MISMATCH": 93,
+      "PROFILE_MISMATCH": 95,
       "D_distance_ma20": 1,
-      "REGIME_SCORE_FLOOR": 28,
+      "REGIME_SCORE_FLOOR": 26,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_short": {
-      "PROFILE_MISMATCH": 53,
-      "REGIME_SCORE_FLOOR": 88,
+      "PROFILE_MISMATCH": 55,
+      "REGIME_SCORE_FLOOR": 86,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
-      "PROFILE_MISMATCH": 74,
+      "PROFILE_MISMATCH": 73,
       "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 66,
+      "REGIME_SCORE_FLOOR": 67,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
@@ -84,10 +84,10 @@
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_short": {
-      "PROFILE_MISMATCH": 44,
+      "PROFILE_MISMATCH": 47,
       "A_ma_align": 3,
       "C_volume": 1,
-      "REGIME_SCORE_FLOOR": 92,
+      "REGIME_SCORE_FLOOR": 89,
       "PUBLISHED": 1,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
@@ -104,8 +104,8 @@
       "B_rsi": 2,
       "PROFILE_MISMATCH": 74,
       "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 52,
-      "PUBLISHED": 8,
+      "REGIME_SCORE_FLOOR": 51,
+      "PUBLISHED": 9,
       "NOT_REACHED_AFTER_LIMIT": 0
     }
   }
