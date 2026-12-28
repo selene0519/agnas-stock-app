@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-28T02:59:46.776916+00:00",
+  "generatedAt": "2026-12-28T23:50:44.352659+00:00",
   "policy": {
     "version": "champion-challenger-v1.4.0",
     "champion": "TOP_3_RAW_CANDIDATES",
@@ -30,21 +30,21 @@
     "fingerprint": "2cc1dea4ccc330c31cb9"
   },
   "recording": {
-    "appended": 0,
-    "conflicts": 14,
+    "appended": 2,
+    "conflicts": 0,
     "skipped": 0,
-    "total": 2345
+    "total": 2347
   },
   "policyCohort": {
     "activeFingerprint": "2cc1dea4ccc330c31cb9",
     "activeMetaPolicyFingerprint": "0bb3379dfc7bec772798",
     "activeRiskPolicyFingerprint": "e35273b1243c0e38f6ce",
-    "activeRows": 2205,
-    "validActiveRows": 2205,
+    "activeRows": 2207,
+    "validActiveRows": 2207,
     "excludedPriorPolicyRows": 140
   },
   "integrity": {
-    "immutableConflicts": 14,
+    "immutableConflicts": 0,
     "timeIntegrityViolations": 0,
     "recordHashViolations": 0,
     "invalidRecordIds": [],
@@ -90,7 +90,7 @@
   },
   "comparison": {
     "completedSignalDates": 7,
-    "incompleteSignalDates": 70,
+    "incompleteSignalDates": 71,
     "champion": {
       "completeSignalDates": 7,
       "selectedEvaluatedTrades": 21,
@@ -202,7 +202,6 @@
     "promotionEligible": false,
     "decision": "KEEP_CHALLENGER_SHADOW",
     "blockingReasons": [
-      "IMMUTABLE_DECISION_CONFLICT",
       "LOW_COMPLETE_SIGNAL_DATES",
       "LOW_EVALUATED_CHALLENGER_TRADES",
       "NON_POSITIVE_CHALLENGER_RETURN",
