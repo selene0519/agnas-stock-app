@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:15:03.242129+00:00",
+  "generatedAt": "2026-12-28T22:07:56.648856+00:00",
   "source": "us_ohlcv_quant_scanner",
   "symbols": 158,
   "liveSymbols": 111,
@@ -12,101 +12,68 @@
     "minimumHistoryRows": 30
   },
   "marketRegime": {
-    "regime": "SIDE",
-    "label": "횡보장",
-    "scoreAdjust": 0.0,
-    "description": "US SPY 60일 추세 -2.9%, 거래량비 1.01",
+    "regime": "BEAR",
+    "label": "약세장",
+    "scoreAdjust": -15.0,
+    "description": "US SPY 60일 추세 -3.3%, 거래량비 1.01",
     "benchmark": "SPY",
-    "trend60": -2.94,
+    "trend60": -3.33,
     "volRatio": 1.009,
     "definition": "trend60+거래량(약추세만)",
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-28",
     "source": "us_SPY_daily.csv"
   },
   "evFiltered": 0,
   "results": {
     "conservative_short": 0,
-    "conservative_swing": 2,
-    "conservative_mid": 0,
+    "conservative_swing": 0,
+    "conservative_mid": 1,
     "balanced_short": 0,
     "balanced_swing": 0,
-    "balanced_mid": 1,
-    "aggressive_short": 1,
-    "aggressive_swing": 2,
-    "aggressive_mid": 9
+    "balanced_mid": 0,
+    "aggressive_short": 0,
+    "aggressive_swing": 0,
+    "aggressive_mid": 0
   },
   "filterStages": {
     "conservative_short": {
-      "PROFILE_MISMATCH": 64,
-      "A_ma_align": 18,
-      "C_volume": 11,
-      "REGIME_SCORE_FLOOR": 48,
+      "REGIME_SCORE_FLOOR": 141,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_swing": {
-      "PROFILE_MISMATCH": 76,
-      "C_volume": 10,
-      "A_ma_align": 22,
-      "REGIME_SCORE_FLOOR": 31,
-      "PUBLISHED": 2,
-      "NOT_REACHED_AFTER_LIMIT": 0
-    },
-    "conservative_mid": {
-      "C_volume": 12,
-      "A_ma_align": 7,
-      "PROFILE_MISMATCH": 95,
-      "D_distance_ma20": 1,
-      "REGIME_SCORE_FLOOR": 26,
+      "REGIME_SCORE_FLOOR": 141,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
+    "conservative_mid": {
+      "REGIME_SCORE_FLOOR": 140,
+      "PUBLISHED": 1,
+      "NOT_REACHED_AFTER_LIMIT": 0
+    },
     "balanced_short": {
-      "PROFILE_MISMATCH": 55,
-      "REGIME_SCORE_FLOOR": 86,
+      "REGIME_SCORE_FLOOR": 141,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_swing": {
-      "PROFILE_MISMATCH": 73,
-      "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 67,
+      "REGIME_SCORE_FLOOR": 141,
       "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_mid": {
-      "PROFILE_MISMATCH": 79,
-      "B_rsi": 3,
-      "C_volume": 1,
-      "A_ma_align": 3,
-      "REGIME_SCORE_FLOOR": 54,
-      "PUBLISHED": 1,
+      "REGIME_SCORE_FLOOR": 141,
+      "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "aggressive_short": {
-      "PROFILE_MISMATCH": 47,
-      "A_ma_align": 3,
-      "C_volume": 1,
-      "REGIME_SCORE_FLOOR": 89,
-      "PUBLISHED": 1,
-      "NOT_REACHED_AFTER_LIMIT": 0
+      "MARKET_MODE_DISABLED": 141
     },
     "aggressive_swing": {
-      "PROFILE_MISMATCH": 66,
-      "C_volume": 2,
-      "A_ma_align": 2,
-      "REGIME_SCORE_FLOOR": 69,
-      "PUBLISHED": 2,
-      "NOT_REACHED_AFTER_LIMIT": 0
+      "MARKET_MODE_DISABLED": 141
     },
     "aggressive_mid": {
-      "C_volume": 4,
-      "B_rsi": 2,
-      "PROFILE_MISMATCH": 74,
-      "A_ma_align": 1,
-      "REGIME_SCORE_FLOOR": 51,
-      "PUBLISHED": 9,
-      "NOT_REACHED_AFTER_LIMIT": 0
+      "MARKET_MODE_DISABLED": 141
     }
   }
 }
