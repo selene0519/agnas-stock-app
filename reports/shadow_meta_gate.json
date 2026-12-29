@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-29T04:55:35.696845+00:00",
+  "generatedAt": "2026-12-29T20:49:56.064691+00:00",
   "policy": {
     "version": "shadow-meta-v1.2.3",
     "maxTake": 3,
@@ -35,56 +35,21 @@
     "source": "reports/shadow_residual_alpha.json"
   },
   "summary": {
-    "candidates": 2,
+    "candidates": 1,
     "take": 0,
     "wait": 0,
-    "reject": 2,
+    "reject": 1,
     "abstain": true
   },
   "take": [],
   "decisions": [
-    {
-      "decisionId": "8c2fc77d72af3611f8946b4a",
-      "policyVersion": "shadow-meta-v1.2.3",
-      "policyFingerprint": "0bb3379dfc7bec772798",
-      "candidateKey": "2513384be116a32e1c2bb073",
-      "signalDate": "2026-12-28",
-      "generatedAt": "2026-12-29T04:47:27.568669+00:00",
-      "market": "kr",
-      "mode": "conservative",
-      "horizon": "mid",
-      "symbol": "088980",
-      "name": "088980",
-      "decision": "REJECT",
-      "reasons": [
-        "DATA_NOT_NORMAL",
-        "RESIDUAL_ALPHA_MODEL_NOT_PROVEN"
-      ],
-      "score": 73.1,
-      "expectedValue": 0.58,
-      "riskRewardRatio": 2.75,
-      "entryPrice": 9620.0,
-      "stopPrice": 9336.0,
-      "targetPrice": 10402.0,
-      "sector": "UNKNOWN",
-      "beta": null,
-      "modelProbabilityDisplayOnly": 35.0,
-      "residualAlphaModelEvidence": "WAIT",
-      "predictedResidualAlphaPct": 22.2797,
-      "residualAlphaLower90Pct": 4.229728,
-      "residualAlphaModelFingerprint": "7f3642213237690bb880",
-      "residualAlphaModelInstanceFingerprint": "96c420fd4cb5a11671c8ef1b",
-      "residualAlphaPredictionId": "fcb97d2f5b89edb27acdf63d051f",
-      "residualAlphaForwardSealStatus": "UNSEALED",
-      "recommendationSource": "mone_v36_final_recommendations_kr_conservative_mid.csv"
-    },
     {
       "decisionId": "07890a53a60b00043d8e78a1",
       "policyVersion": "shadow-meta-v1.2.3",
       "policyFingerprint": "0bb3379dfc7bec772798",
       "candidateKey": "ec4f7e797a54439f760c34cc",
       "signalDate": "2026-12-28",
-      "generatedAt": "2026-12-29T04:47:32.363891+00:00",
+      "generatedAt": "2026-12-29T19:38:42.150875+00:00",
       "market": "us",
       "mode": "conservative",
       "horizon": "mid",
