@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-29T21:11:20.662386+00:00",
+  "generatedAt": "2026-12-29T22:08:26.618177+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -146,7 +146,7 @@
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "none",
+      "recordMarket": "all",
       "candidateRowsConsidered": 0
     },
     "settlementJournal": {
@@ -162,35 +162,12 @@
     "integrityBlockingReasons": []
   },
   "summary": {
-    "candidates": 1,
-    "predicted": 1,
-    "positiveLower90": 1,
+    "candidates": 0,
+    "predicted": 0,
+    "positiveLower90": 0,
     "evidenceStatus": "WAIT"
   },
-  "predictions": [
-    {
-      "candidateKey": "ec4f7e797a54439f760c34cc",
-      "economicEventKey": "afe4bd7ddabfb1a2daa889a5",
-      "signalDate": "2026-12-28",
-      "generatedAt": "2026-12-29T19:38:42.150875+00:00",
-      "market": "us",
-      "mode": "conservative",
-      "horizon": "mid",
-      "symbol": "MCD",
-      "modelFingerprint": "7f3642213237690bb880",
-      "trainingDataFingerprint": "e148d7d187d6eb9c6d3ed8844a16569ac5f8871c08900564d0704a36bb4cf2e2",
-      "modelInstanceFingerprint": "96c420fd4cb5a11671c8ef1b",
-      "trainRows": 506,
-      "trainDates": 27,
-      "status": "PREDICTED",
-      "trainMaxLabelAvailableDate": "2026-12-14",
-      "predictedResidualAlphaPct": 22.2797,
-      "predictionLower90Pct": 4.229728,
-      "baselinePredictionPct": -3.218025,
-      "predictionId": "9d3c4baae4230e007b388b6ae74a",
-      "forwardSealStatus": "UNSEALED"
-    }
-  ],
+  "predictions": [],
   "forwardOosAudit": [],
   "researchOosAudit": [
     {
