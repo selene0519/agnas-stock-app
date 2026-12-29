@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-29T04:49:45.306504+00:00",
-  "asOfDate": "2026-12-28",
+  "generatedAt": "2026-12-29T12:36:00.216737+00:00",
+  "asOfDate": "2026-12-29",
   "market": "kr",
   "marketRegime": "BEAR",
   "modelType": "ridge_regression",
   "featureCount": 14,
   "provenEdge": {
     "split": "2025-09-01",
-    "oosTrades": 69158,
-    "topQuintileNetPct": -0.416,
+    "oosTrades": 69160,
+    "topQuintileNetPct": -0.417,
     "bottomQuintileNetPct": -0.741,
     "spreadPct": 0.325,
     "ic": 0.02,
     "topQuintileByRegime": {
       "BULL": -1.079,
       "SIDE": 0.236,
-      "BEAR": -0.18
+      "BEAR": -0.181
     }
   },
   "featureWeights": {
@@ -29,7 +29,7 @@
     "revbar": -0.048,
     "rsi2": -0.036,
     "volratio": -0.024,
-    "maalign": -0.02,
+    "maalign": -0.021,
     "atrpct": 0.019,
     "nearhigh": -0.017,
     "mdd20": 0.007
@@ -41,12 +41,12 @@
     {
       "symbol": "KOSDAQ",
       "name": "KOSDAQ",
-      "modelScore": -0.361,
-      "close": 737.7,
-      "rsi14": 60.0,
-      "entryRef": 737.7,
-      "stop": 708,
-      "target": 797,
+      "modelScore": -0.331,
+      "close": 761.8,
+      "rsi14": 60.5,
+      "entryRef": 761.8,
+      "stop": 731,
+      "target": 823,
       "supplySignal": "",
       "rankBucket": "TOP20",
       "actionable": false
@@ -54,12 +54,12 @@
     {
       "symbol": "KOSPI",
       "name": "KOSPI",
-      "modelScore": -0.368,
-      "close": 5139.09,
-      "rsi14": 46.8,
-      "entryRef": 5139.09,
-      "stop": 4934,
-      "target": 5550,
+      "modelScore": -0.351,
+      "close": 5238.44,
+      "rsi14": 46.6,
+      "entryRef": 5238.44,
+      "stop": 5029,
+      "target": 5658,
       "supplySignal": "",
       "rankBucket": "LOWER",
       "actionable": false

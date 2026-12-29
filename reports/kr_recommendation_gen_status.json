@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T04:47:27.568669+00:00",
+  "generatedAt": "2026-12-29T12:32:55.293000+00:00",
   "source": "ohlcv_quant_scanner",
   "symbols": 935,
   "kisSymbols": 0,
-  "newsSentimentSymbols": 16,
+  "newsSentimentSymbols": 35,
   "financialSymbols": 5,
   "supplySymbols": 742,
   "scanCoverage": {
@@ -18,21 +18,21 @@
     "regime": "BEAR",
     "label": "약세장",
     "scoreAdjust": -15.0,
-    "description": "KOSPI 60일 추세 -24.9%, 거래량비 0.92",
-    "kospiLatest": 5139.0,
-    "distToMa20": -1.55,
-    "trend60": -24.85,
-    "volRatio": 0.92,
+    "description": "KOSPI 60일 추세 -24.9%, 거래량비 0.91",
+    "kospiLatest": 5238.0,
+    "distToMa20": 0.34,
+    "trend60": -24.86,
+    "volRatio": 0.913,
     "definition": "trend60+거래량(약추세만)",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "source": "kr_KOSPI_daily.csv"
   },
   "evFiltered": 0,
-  "regimeFiltered": 5608,
+  "regimeFiltered": 5609,
   "results": {
     "conservative_short": 0,
     "conservative_swing": 0,
-    "conservative_mid": 1,
+    "conservative_mid": 0,
     "balanced_short": 0,
     "balanced_swing": 0,
     "balanced_mid": 0,
@@ -52,9 +52,9 @@
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "conservative_mid": {
-      "MA_TREND": 1,
-      "REGIME_SCORE_FLOOR": 933,
-      "PUBLISHED": 1,
+      "PROFILE_MISMATCH": 1,
+      "REGIME_SCORE_FLOOR": 934,
+      "PUBLISHED": 0,
       "NOT_REACHED_AFTER_LIMIT": 0
     },
     "balanced_short": {

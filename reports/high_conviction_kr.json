@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-29T04:49:47.243316+00:00",
+  "generatedAt": "2026-12-29T12:36:02.720795+00:00",
   "market": "kr",
   "marketRegime": "BEAR",
   "marketRegimeLabel": "약세장",
   "regimeDetail": {
-    "asOf": "2026-12-28",
-    "distToMa20": -1.55,
-    "mom5": -0.22,
-    "trend60": -24.85,
-    "volRatio": 0.92,
+    "asOf": "2026-12-29",
+    "distToMa20": 0.34,
+    "mom5": -0.98,
+    "trend60": -24.86,
+    "volRatio": 0.913,
     "definition": "trend60+거래량(약추세만)",
-    "kospi": 5139.09
+    "kospi": 5238.44
   },
   "favorableRegime": false,
   "finalScoreThreshold": 84.0,
@@ -29,21 +29,7 @@
     "winRate": null
   },
   "note": "앱이 지는 이유=전부 거래. 실측상 (+)인 유일 구성(강세장+finalScore≥84)만 실전. 약세/횡보/저점수는 실전 없음(현금 보존). 이게 −1.92%→+0.72%의 차이.",
-  "candidateCount": 1,
+  "candidateCount": 0,
   "actionableCount": 0,
-  "candidates": [
-    {
-      "symbol": "088980",
-      "name": "088980",
-      "finalScore": 73.1,
-      "entry": null,
-      "stop": null,
-      "target": null,
-      "decisionBucket": "오늘 진입",
-      "supplySignal": "FOREIGN_BUY",
-      "eventBadges": "이격도수렴 | 외국인 순매수",
-      "highConviction": false,
-      "gateReason": "관찰만 — 약세장(실전 게이트 OFF)"
-    }
-  ]
+  "candidates": []
 }
