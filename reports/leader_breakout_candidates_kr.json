@@ -1,7 +1,7 @@
 {
   "version": "leader-breakout-v1",
   "market": "kr",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "status": "US_BACKDROP_UNFAVORABLE",
   "usBackdropFavorable": false,
   "scanned": 100,
@@ -9,6 +9,19 @@
     "note": "leader breakout only holds up on SPY>MA50; deep 2014-2026 train+OOS forward-return, not cost/trade-sim"
   },
   "candidates": [],
-  "heldForUnfavorableBackdrop": [],
+  "heldForUnfavorableBackdrop": [
+    {
+      "symbol": "121600",
+      "asOf": "2026-12-30",
+      "entry": 96200.0,
+      "stop": 75500.0,
+      "target": 137600.0,
+      "rrRatio": 2.0,
+      "ret60Pct": 61.95,
+      "posRange250": 1.0,
+      "volRatio50": 1.6,
+      "setup": "LEADER_BREAKOUT"
+    }
+  ],
   "note": "Research/paper only. Feed the paper loop for live proof before promotion."
 }
