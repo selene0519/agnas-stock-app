@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-29T21:11:20.742080+00:00",
+  "generatedAt": "2026-12-30T03:33:53.370021+00:00",
   "policy": {
     "version": "shadow-meta-v1.2.3",
     "maxTake": 3,
@@ -35,50 +35,14 @@
     "source": "reports/shadow_residual_alpha.json"
   },
   "summary": {
-    "candidates": 1,
+    "candidates": 0,
     "take": 0,
     "wait": 0,
-    "reject": 1,
+    "reject": 0,
     "abstain": true
   },
   "take": [],
-  "decisions": [
-    {
-      "decisionId": "07890a53a60b00043d8e78a1",
-      "policyVersion": "shadow-meta-v1.2.3",
-      "policyFingerprint": "0bb3379dfc7bec772798",
-      "candidateKey": "ec4f7e797a54439f760c34cc",
-      "signalDate": "2026-12-28",
-      "generatedAt": "2026-12-29T19:38:42.150875+00:00",
-      "market": "us",
-      "mode": "conservative",
-      "horizon": "mid",
-      "symbol": "MCD",
-      "name": "MCD",
-      "decision": "REJECT",
-      "reasons": [
-        "DATA_NOT_NORMAL",
-        "RESIDUAL_ALPHA_MODEL_NOT_PROVEN"
-      ],
-      "score": 61.7,
-      "expectedValue": 0.31,
-      "riskRewardRatio": 2.84,
-      "entryPrice": 287.81,
-      "stopPrice": 280.0,
-      "targetPrice": 310.0,
-      "sector": "UNKNOWN",
-      "beta": null,
-      "modelProbabilityDisplayOnly": 32.3,
-      "residualAlphaModelEvidence": "WAIT",
-      "predictedResidualAlphaPct": 22.2797,
-      "residualAlphaLower90Pct": 4.229728,
-      "residualAlphaModelFingerprint": "7f3642213237690bb880",
-      "residualAlphaModelInstanceFingerprint": "96c420fd4cb5a11671c8ef1b",
-      "residualAlphaPredictionId": "9d3c4baae4230e007b388b6ae74a",
-      "residualAlphaForwardSealStatus": "UNSEALED",
-      "recommendationSource": "mone_v36_final_recommendations_us_conservative_mid.csv"
-    }
-  ],
+  "decisions": [],
   "cellEvidence": {
     "kr|aggressive|mid": {
       "independentDecisions": 27,
