@@ -1,17 +1,17 @@
 {
-  "runAt": "2026-12-31T23:17:29.619514+09:00",
+  "runAt": "2027-01-01T04:35:00.237154+09:00",
   "status": "OK",
-  "precondition": "OK — 최신 봉 2026-12-30 (1일 전)",
+  "precondition": "OK — 최신 봉 2026-12-30 (2일 전)",
   "forced": false,
   "markets": [
     "kr",
     "us"
   ],
   "ledgerRowsBefore": 4324,
-  "ledgerRowsAfter": 4324,
-  "rowsAdded": 0,
+  "ledgerRowsAfter": 4325,
+  "rowsAdded": 1,
   "capturedToday": 1,
-  "capturedTodayBefore": 1,
+  "capturedTodayBefore": 0,
   "comboCount": 18,
   "errorCount": 0,
   "steps": [
@@ -605,6 +605,22 @@
       "date": "2026-12-31",
       "market": "us",
       "runAt": "2026-12-31T23:17:29.619514+09:00",
+      "status": "OK",
+      "eligible": 0,
+      "skipReason": ""
+    },
+    {
+      "date": "2027-01-01",
+      "market": "kr",
+      "runAt": "2027-01-01T04:35:00.237154+09:00",
+      "status": "OK",
+      "eligible": 1,
+      "skipReason": ""
+    },
+    {
+      "date": "2027-01-01",
+      "market": "us",
+      "runAt": "2027-01-01T04:35:00.237154+09:00",
       "status": "OK",
       "eligible": 0,
       "skipReason": ""
