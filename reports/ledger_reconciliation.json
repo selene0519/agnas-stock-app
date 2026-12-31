@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T03:37:04.480894+00:00",
+  "generatedAt": "2026-12-31T20:35:55.158219+00:00",
   "cleanWindowStart": "2026-07-10",
   "verdict": "두 원장은 서로 다른 모집단이다. A=서빙 추천 전체(limit 50, 필터 없음), B=상위 5개 페이퍼 매매(_reject_reason + 심볼 중복제거). 같은 줄에 놓고 비교하면 안 된다.",
   "ledgerA": {
@@ -11,16 +11,16 @@
       "factor_attribution.py",
       "update_strategy_sleeve_nav.py"
     ],
-    "uniquePredictions": 4322,
+    "uniquePredictions": 4323,
     "allTime": {
-      "trades": 3728,
-      "winRate": 0.3581,
-      "avgPnlPct": -0.9691
+      "trades": 3742,
+      "winRate": 0.3586,
+      "avgPnlPct": -0.9697
     },
     "cleanWindow": {
-      "trades": 3068,
-      "winRate": 0.3875,
-      "avgPnlPct": -0.3442
+      "trades": 3082,
+      "winRate": 0.3881,
+      "avgPnlPct": -0.3478
     }
   },
   "ledgerB": {
@@ -47,7 +47,7 @@
   },
   "overlap": {
     "sharedPredictions": 89,
-    "onlyA": 4233,
+    "onlyA": 4234,
     "onlyB": 799,
     "note": "교집합이 작은 것은 버그가 아니다 — B는 조합당 상위 5개만 심볼 중복 없이 고르고, A는 최대 50개를 그대로 담는다."
   },

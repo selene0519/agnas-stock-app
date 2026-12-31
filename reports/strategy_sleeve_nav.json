@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T03:37:02.709900+00:00",
+  "generatedAt": "2026-12-31T20:35:53.242930+00:00",
   "basis": {
     "positionFraction": 0.1,
     "startNav": 100.0,
@@ -9,11 +9,11 @@
     "forwardSourcesOnly": true
   },
   "dataQuality": {
-    "totalTrades": 3068,
-    "estimatedTimingTrades": 3068,
+    "totalTrades": 3082,
+    "estimatedTimingTrades": 3082,
     "estimatedTimingNote": "exitDate가 없는 과거 정산분은 만기일로 실현 시점을 근사했다. 곡선의 시점 정확도만 영향받고 최종 NAV는 영향받지 않는다.",
     "excluded": {
-      "nonRealized": 295,
+      "nonRealized": 297,
       "replaySource": 0,
       "beforeCleanWindow": 660,
       "unknownSleeve": 0,
@@ -26,9 +26,9 @@
   },
   "byRegime": {
     "UNRECORDED": {
-      "trades": 3068,
-      "winRate": 0.3875,
-      "avgReturnPct": -0.3442,
+      "trades": 3082,
+      "winRate": 0.3881,
+      "avgReturnPct": -0.3478,
       "sampleWarning": null
     }
   },
@@ -46,16 +46,16 @@
   ],
   "sleeves": {
     "conservative_short": {
-      "trades": 252,
-      "nav": 85.8812,
-      "totalReturnPct": -14.1188,
-      "winRate": 0.2976,
-      "avgReturnPct": -0.6017,
-      "avgGainPct": 1.4303,
-      "avgLossPct": -1.4627,
-      "payoffRatio": 0.978,
-      "maxDrawdownPct": 14.96,
-      "estimatedTimingTrades": 252,
+      "trades": 259,
+      "nav": 84.5125,
+      "totalReturnPct": -15.4875,
+      "winRate": 0.2973,
+      "avgReturnPct": -0.6473,
+      "avgGainPct": 1.399,
+      "avgLossPct": -1.513,
+      "payoffRatio": 0.925,
+      "maxDrawdownPct": 16.31,
+      "estimatedTimingTrades": 259,
       "curve": [
         {
           "date": "2026-08-06",
@@ -1568,6 +1568,48 @@
           "nav": 85.8812,
           "symbol": "454910",
           "returnPct": -1.9819
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.9161,
+          "symbol": "CELH",
+          "returnPct": 0.4057
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.7946,
+          "symbol": "COHR",
+          "returnPct": -1.414
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.7711,
+          "symbol": "ETN",
+          "returnPct": -0.2743
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.7746,
+          "symbol": "GS",
+          "returnPct": 0.0409
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.3634,
+          "symbol": "KTOS",
+          "returnPct": -4.7936
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.1878,
+          "symbol": "MS",
+          "returnPct": -2.0574
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 84.5125,
+          "symbol": "RKLB",
+          "returnPct": -7.9268
         }
       ]
     },
@@ -5902,16 +5944,16 @@
       ]
     },
     "balanced_short": {
-      "trades": 273,
-      "nav": 86.0135,
-      "totalReturnPct": -13.9865,
-      "winRate": 0.4103,
-      "avgReturnPct": -0.5492,
-      "avgGainPct": 1.196,
-      "avgLossPct": -1.7632,
-      "payoffRatio": 0.678,
-      "maxDrawdownPct": 14.13,
-      "estimatedTimingTrades": 273,
+      "trades": 279,
+      "nav": 86.0101,
+      "totalReturnPct": -13.9899,
+      "winRate": 0.4158,
+      "avgReturnPct": -0.5375,
+      "avgGainPct": 1.1749,
+      "avgLossPct": -1.7561,
+      "payoffRatio": 0.669,
+      "maxDrawdownPct": 14.23,
+      "estimatedTimingTrades": 279,
       "curve": [
         {
           "date": "2026-08-04",
@@ -7550,6 +7592,42 @@
           "nav": 86.0135,
           "symbol": "454910",
           "returnPct": -2.7176
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 86.0726,
+          "symbol": "GOOGL",
+          "returnPct": 0.6864
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 86.0768,
+          "symbol": "ISRG",
+          "returnPct": 0.0488
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.9235,
+          "symbol": "LI",
+          "returnPct": -1.7799
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.9624,
+          "symbol": "LUNR",
+          "returnPct": 0.4525
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 85.9116,
+          "symbol": "TSLA",
+          "returnPct": -0.5913
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 86.0101,
+          "symbol": "TXN",
+          "returnPct": 1.1468
         }
       ]
     },
@@ -11122,16 +11200,16 @@
       ]
     },
     "aggressive_short": {
-      "trades": 216,
-      "nav": 95.2709,
-      "totalReturnPct": -4.7291,
-      "winRate": 0.4722,
-      "avgReturnPct": -0.2225,
-      "avgGainPct": 0.8472,
+      "trades": 217,
+      "nav": 95.28,
+      "totalReturnPct": -4.72,
+      "winRate": 0.4747,
+      "avgReturnPct": -0.2211,
+      "avgGainPct": 0.8399,
       "avgLossPct": -1.1797,
-      "payoffRatio": 0.718,
+      "payoffRatio": 0.712,
       "maxDrawdownPct": 6.1,
-      "estimatedTimingTrades": 216,
+      "estimatedTimingTrades": 217,
       "curve": [
         {
           "date": "2026-08-04",
@@ -12428,6 +12506,12 @@
           "nav": 95.2709,
           "symbol": "KO",
           "returnPct": -0.3071
+        },
+        {
+          "date": "2027-01-01",
+          "nav": 95.28,
+          "symbol": "DIS",
+          "returnPct": 0.0951
         }
       ]
     },
