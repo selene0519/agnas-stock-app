@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2026-12-31T20:53:11.586952+00:00",
+  "generatedAt": "2027-01-01T03:36:08.549271+00:00",
   "policy": {
     "version": "shadow-meta-v1.2.3",
     "maxTake": 3,
@@ -35,10 +35,10 @@
     "source": "reports/shadow_residual_alpha.json"
   },
   "summary": {
-    "candidates": 1,
+    "candidates": 2,
     "take": 0,
     "wait": 0,
-    "reject": 1,
+    "reject": 2,
     "abstain": true
   },
   "take": [],
@@ -49,7 +49,7 @@
       "policyFingerprint": "0bb3379dfc7bec772798",
       "candidateKey": "a67afe66929dfe41323efc60",
       "signalDate": "2026-12-30",
-      "generatedAt": "2026-12-31T19:32:08.760054+00:00",
+      "generatedAt": "2027-01-01T03:26:13.109475+00:00",
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
@@ -77,6 +77,41 @@
       "residualAlphaPredictionId": "a0395bc08f4aab1ebf8591713dce",
       "residualAlphaForwardSealStatus": "UNSEALED",
       "recommendationSource": "mone_v36_final_recommendations_kr_conservative_mid.csv"
+    },
+    {
+      "decisionId": "af4896742e2f777b07d7d90c",
+      "policyVersion": "shadow-meta-v1.2.3",
+      "policyFingerprint": "0bb3379dfc7bec772798",
+      "candidateKey": "6baeb7c3378f14c0704273b3",
+      "signalDate": "2026-12-31",
+      "generatedAt": "2027-01-01T03:26:18.206777+00:00",
+      "market": "us",
+      "mode": "conservative",
+      "horizon": "mid",
+      "symbol": "MCD",
+      "name": "MCD",
+      "decision": "REJECT",
+      "reasons": [
+        "DATA_NOT_NORMAL",
+        "RESIDUAL_ALPHA_MODEL_NOT_PROVEN"
+      ],
+      "score": 61.7,
+      "expectedValue": 0.29,
+      "riskRewardRatio": 2.84,
+      "entryPrice": 288.55,
+      "stopPrice": 281.0,
+      "targetPrice": 310.0,
+      "sector": "UNKNOWN",
+      "beta": null,
+      "modelProbabilityDisplayOnly": 32.3,
+      "residualAlphaModelEvidence": "WAIT",
+      "predictedResidualAlphaPct": 22.2797,
+      "residualAlphaLower90Pct": 4.229728,
+      "residualAlphaModelFingerprint": "7f3642213237690bb880",
+      "residualAlphaModelInstanceFingerprint": "96c420fd4cb5a11671c8ef1b",
+      "residualAlphaPredictionId": "534223288b4f51f18bab344afaf0",
+      "residualAlphaForwardSealStatus": "UNSEALED",
+      "recommendationSource": "mone_v36_final_recommendations_us_conservative_mid.csv"
     }
   ],
   "cellEvidence": {
