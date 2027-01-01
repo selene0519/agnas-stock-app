@@ -1,6 +1,6 @@
 {
   "status": "SHADOW_ONLY",
-  "generatedAt": "2027-01-01T03:36:08.448623+00:00",
+  "generatedAt": "2027-01-01T13:05:29.748703+00:00",
   "policy": {
     "version": "shadow-residual-alpha-v1.1.2",
     "label": "POST_SIGNAL_PRE_EVENT_MARKET_MODEL_CAR_BY_HORIZON",
@@ -57,7 +57,7 @@
     "fingerprint": "7f3642213237690bb880"
   },
   "data": {
-    "rawJournalRows": 7578,
+    "rawJournalRows": 7579,
     "forwardIndependentRows": 533,
     "labeledIndependentDecisions": 506,
     "distinctSignalDates": 27,
@@ -111,7 +111,7 @@
   },
   "forwardEvidence": {
     "modelFingerprint": "7f3642213237690bb880",
-    "predictionJournalRows": 0,
+    "predictionJournalRows": 2,
     "settlementJournalRows": 0,
     "settledCurrentModelEconomicEvents": 0,
     "journalIntegrity": {
@@ -139,23 +139,23 @@
     "predictionJournal": {
       "path": "data/shadow_residual_alpha_predictions.csv",
       "existingRows": 0,
-      "appendedRows": 0,
+      "appendedRows": 2,
       "duplicateRows": 0,
       "lateCandidatesSkipped": 0,
       "missingGeneratedAtSkipped": 0,
       "futureGeneratedAtSkipped": 0,
       "immutableConflicts": 0,
       "schemaError": null,
-      "recordMarket": "none",
-      "candidateRowsConsidered": 0
+      "recordMarket": "all",
+      "candidateRowsConsidered": 2
     },
     "settlementJournal": {
       "path": "data/shadow_residual_alpha_settlements.csv",
-      "predictionRows": 0,
+      "predictionRows": 2,
       "existingRows": 0,
       "appendedRows": 0,
       "duplicateRows": 0,
-      "unresolvedPredictions": 0,
+      "unresolvedPredictions": 2,
       "immutableConflicts": 0,
       "schemaError": null
     },
@@ -172,7 +172,7 @@
       "candidateKey": "a67afe66929dfe41323efc60",
       "economicEventKey": "a1eacf930e0689dfaf87d316",
       "signalDate": "2026-12-30",
-      "generatedAt": "2027-01-01T03:26:13.109475+00:00",
+      "generatedAt": "2027-01-01T13:05:15.109128+00:00",
       "market": "kr",
       "mode": "conservative",
       "horizon": "mid",
@@ -188,13 +188,13 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "a0395bc08f4aab1ebf8591713dce",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     },
     {
       "candidateKey": "6baeb7c3378f14c0704273b3",
       "economicEventKey": "ed30a68d4d5d6be6c416ae5d",
       "signalDate": "2026-12-31",
-      "generatedAt": "2027-01-01T03:26:18.206777+00:00",
+      "generatedAt": "2027-01-01T13:05:22.182816+00:00",
       "market": "us",
       "mode": "conservative",
       "horizon": "mid",
@@ -210,7 +210,7 @@
       "predictionLower90Pct": 4.229728,
       "baselinePredictionPct": -3.218025,
       "predictionId": "534223288b4f51f18bab344afaf0",
-      "forwardSealStatus": "UNSEALED"
+      "forwardSealStatus": "SEALED_FORWARD"
     }
   ],
   "forwardOosAudit": [],
